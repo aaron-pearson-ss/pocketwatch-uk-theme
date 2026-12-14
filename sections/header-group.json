@@ -120,7 +120,7 @@
         "bubble_style": "custom",
         "bubble_background_color": "#242424",
         "bubble_text_color": "#ffffff",
-        "enable_transparent_header_home": false,
+        "enable_transparent_header_home": true,
         "home_inverse_logo": false,
         "text_color_transparent_home": "{{ settings.color_palette.background }}",
         "enable_transparent_header_product": false,
