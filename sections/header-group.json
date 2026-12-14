@@ -36,7 +36,7 @@
       "settings": {
         "speed": 5,
         "section_width": "page-width",
-        "background_color": "{{ settings.color_palette.color1 }}",
+        "background_color": "{{ settings.color_palette.color2 }}",
         "divider_width": 0,
         "divider_color": "#b9bec1",
         "padding-block-start": 8,
