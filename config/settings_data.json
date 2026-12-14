@@ -31,7 +31,7 @@
     "type_accent_font": "cormorant_n5",
     "type_size_paragraph": "16",
     "type_line_height_paragraph": "body-loose",
-    "type_font_h1": "heading",
+    "type_font_h1": "accent",
     "type_size_h1": "40",
     "type_line_height_h1": "display-loose",
     "type_letter_spacing_h1": "heading-loose",
