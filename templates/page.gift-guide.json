@@ -34,28 +34,32 @@
           "type": "link",
           "settings": {
             "label": "Weddings",
-            "caption": "For the groom, best man and ushers."
+            "caption": "For the groom, best man and ushers.",
+            "collection": "wedding-gifts"
           }
         },
         "bday": {
           "type": "link",
           "settings": {
             "label": "Milestone birthdays",
-            "caption": "18th, 21st, 50th and beyond."
+            "caption": "18th, 21st, 50th and beyond.",
+            "collection": "birthday-gifts"
           }
         },
         "ret": {
           "type": "link",
           "settings": {
             "label": "Retirement",
-            "caption": "A thank-you to keep for years."
+            "caption": "A thank-you to keep for years.",
+            "collection": "retirement-gifts"
           }
         },
         "grad": {
           "type": "link",
           "settings": {
             "label": "Graduation",
-            "caption": "For the next chapter."
+            "caption": "For the next chapter.",
+            "collection": "graduation-gifts"
           }
         }
       },
@@ -83,7 +87,7 @@
         "heading": "Make it personal",
         "text": "<p>Most of our watches include free diamond engraving. Add a name, a date or a few words on the product page.</p>",
         "button_label": "Engraving guide",
-        "button_link": "",
+        "button_link": "shopify://pages/engraving-guide",
         "button_style": "secondary",
         "image_position": "left",
         "show_placeholder": true,
@@ -99,7 +103,7 @@
           "type": "button",
           "settings": {
             "label": "Shop gifts",
-            "link": "shopify://collections/all",
+            "link": "shopify://collections/gifts",
             "style": "primary"
           }
         }

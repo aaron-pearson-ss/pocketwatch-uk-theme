@@ -599,7 +599,7 @@ class PwEngraving extends HTMLElement {
   #insertMobileLink(signal) {
     const section = this.closest('.shopify-section') || document;
     const media = section.querySelector('.product-information__media');
-    if (!media || media.parentElement?.querySelector('[data-pw-engrave-jump]')) return;
+    if (!media || media.querySelector('[data-pw-engrave-jump]')) return;
     const link = document.createElement('button');
     link.type = 'button';
     link.className = 'pw-engrave-jump';
@@ -610,7 +610,7 @@ class PwEngraving extends HTMLElement {
       const top = this.getBoundingClientRect().top + window.scrollY;
       link.hidden = !(window.innerWidth < 750 && top > window.innerHeight * 0.9) || !this.variantEligible;
     };
-    media.after(link);
+    media.append(link);
     signal.addEventListener('abort', () => link.remove());
     update();
     window.addEventListener('resize', update, { signal, passive: true });

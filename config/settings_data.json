@@ -130,7 +130,7 @@
     "pw_color_silver": "#B9BEC1",
     "pw_use_master_logo": true,
     "pw_logo_width": 250,
-    "pw_logo_width_mobile": 220,
+    "pw_logo_width_mobile": 150,
     "color_schemes": {
       "scheme-white": {
         "settings": {
@@ -304,7 +304,7 @@
       "pw_color_silver": "#B9BEC1",
       "pw_use_master_logo": true,
       "pw_logo_width": 250,
-      "pw_logo_width_mobile": 220,
+      "pw_logo_width_mobile": 150,
       "color_schemes": {
         "scheme-white": {
           "settings": {

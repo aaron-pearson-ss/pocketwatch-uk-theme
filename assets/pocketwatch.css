@@ -645,9 +645,3 @@ product-card,
   font-size: 22px;
 }
 
-@media screen and (min-width: 990px) {
-  .product-information__grid,
-  .product-information .product-information__grid {
-    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-  }
-}
