@@ -20,10 +20,10 @@
         "text_tone": "light",
         "mobile_copy": "below",
         "eyebrow": "",
-        "heading": "Pocket watches",
-        "heading_is_h1": true,
-        "text": "A personal gift, engraved with your words.",
-        "button_label": "Shop best sellers",
+        "heading": "A Moment in Time.",
+        "heading_is_h1": false,
+        "text": "A timeless pocket watch. A personal inscription. A gift to treasure forever.",
+        "button_label": "Shop pocket watches",
         "button_link": "shopify://collections/all",
         "color_scheme": "scheme-white"
       }
