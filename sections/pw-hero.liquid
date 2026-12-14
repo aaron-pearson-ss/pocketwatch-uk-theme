@@ -112,6 +112,11 @@
     display: flex;
   }
 
+  /* Keep the copy clear of a transparent header when the hero is the first section. */
+  main > .shopify-section:first-child .pw-hero__content {
+    padding-block-start: calc(var(--header-height, 0px) * var(--transparent-header-offset-boolean, 0));
+  }
+
   .pw-hero--align-center .pw-hero__inner {
     justify-content: center;
     text-align: center;
@@ -159,6 +164,7 @@
       object-position: var(--pw-focal-mobile, center);
     }
 
+    main > .shopify-section .pw-hero--mobile-below .pw-hero__content,
     .pw-hero--mobile-below .pw-hero__content {
       grid-area: auto;
       padding-block: 24px 8px;
