@@ -200,7 +200,7 @@
         <nav
           class="menu-list"
           aria-label="{{ 'accessibility.header_navigation_label' | t }}"
-          style="{% render 'menu-font-styles', settings: block_settings, menu_type: 'mega_menu' %}"
+          style="{% render 'menu-font-styles', settings: block_settings, menu_type: 'mega_menu' %} --pw-menu-item-gap: {{ block_settings.pw_menu_item_gap | default: 22 }}px;"
         >
           {% assign class = 'overflow-menu' | append: background_color_classes %}
           {% render 'overflow-list',
@@ -1074,6 +1074,16 @@
         }
       ],
       "default": "none"
+    },
+    {
+      "type": "range",
+      "id": "pw_menu_item_gap",
+      "label": "Space between menu items",
+      "min": 0,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "default": 22
     },
     {
       "type": "header",
