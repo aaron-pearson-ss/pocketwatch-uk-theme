@@ -1,0 +1,457 @@
+/*
+ * Pocketwatch free engraving panel and editor.
+ *
+ * Preview faces (illustrative only, pending the engraving team's licensed production fonts):
+ * - Cormorant Garamond 500, Copyright 2015 The Cormorant Project Authors. SIL Open Font License 1.1.
+ * - Pinyon Script, Copyright 2011 Nicole Fally. SIL Open Font License 1.1.
+ */
+@font-face {
+  font-family: 'PW Engraving Serif';
+  src: url('pw-engraving-serif.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'PW Engraving Script';
+  src: url('pw-engraving-script.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+.pw-engrave,
+.pw-engrave *,
+.pw-engrave *::before,
+.pw-engrave *::after {
+  box-sizing: border-box;
+}
+
+.pw-engrave {
+  display: block;
+  margin-block-end: 20px;
+}
+
+/* ---------- A · Offer panel ---------- */
+.pw-engrave__panel {
+  background: var(--pw-ivory, #f8f6f0);
+  border-inline-start: 2px solid var(--pw-olive, #2c2f26);
+  border-radius: 0;
+  padding: 20px 22px;
+  color: var(--pw-charcoal, #242424);
+  --color-secondary-button-text: var(--pw-olive);
+  --color-secondary-button-border: var(--pw-olive);
+  --color-secondary-button-hover-background: var(--pw-olive);
+  --color-secondary-button-hover-text: #fff;
+}
+
+.pw-engrave__heading {
+  margin: 0;
+  font-family: var(--font-subheading--family);
+  font-weight: 500;
+  font-size: 22px;
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  color: var(--pw-olive, #2c2f26);
+}
+
+.pw-engrave__copy {
+  margin: 6px 0 16px;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.pw-engrave__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+}
+
+.pw-engrave__open {
+  min-width: 220px;
+}
+
+@media screen and (max-width: 749px) {
+  .pw-engrave__panel {
+    padding: 18px;
+  }
+
+  .pw-engrave__open {
+    width: 100%;
+  }
+}
+
+.pw-engrave__saved {
+  margin: 0 0 16px;
+  padding: 12px 14px;
+  background: #fff;
+  border: 1px solid color-mix(in srgb, var(--pw-silver) 70%, white);
+}
+
+.pw-engrave__saved-label {
+  margin: 0 0 6px;
+  font-family: var(--font-subheading--family);
+  font-weight: 500;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.pw-engrave__saved-text {
+  margin: 0;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  text-align: center;
+  font-family: 'PW Engraving Serif', Georgia, serif;
+  font-size: 20px;
+  line-height: 1.3;
+}
+
+.pw-engrave__saved-text[data-face='script'] {
+  font-family: 'PW Engraving Script', 'Snell Roundhand', cursive;
+  font-size: 24px;
+}
+
+.pw-engrave__notice {
+  margin: 0 0 14px;
+  padding: 10px 12px;
+  background: #fff;
+  border-inline-start: 2px solid var(--pw-sangria);
+  font-size: 15px;
+}
+
+.pw-engrave--unavailable .pw-engrave__open {
+  display: none;
+}
+
+.pw-inline-confirm {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin-block-start: 14px;
+  padding: 12px 14px;
+  background: #fff;
+  border: 1px solid var(--pw-silver);
+}
+
+.pw-inline-confirm p {
+  flex-basis: 100%;
+  margin: 0;
+}
+
+.pw-inline-confirm .pw-button {
+  min-height: 44px;
+  padding: 10px 18px;
+}
+
+.pw-engrave-jump {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  margin: 8px 0 0;
+  padding: 0 2px;
+  background: none;
+  border: 0;
+  color: var(--pw-olive);
+  font-family: var(--font-subheading--family);
+  font-weight: 500;
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+.pw-engrave-jump[hidden] {
+  display: none;
+}
+
+/* ---------- B · Editor ---------- */
+html.pw-scroll-locked {
+  overflow: hidden;
+}
+
+.pw-engrave-dialog {
+  width: min(870px, calc(100vw - 24px));
+  max-width: none;
+  max-height: calc(100dvh - 24px);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: #fff;
+  color: var(--pw-charcoal);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.pw-engrave-dialog::backdrop {
+  background: rgb(36 36 36 / 0.6);
+}
+
+.pw-engrave-dialog__inner {
+  padding: 24px;
+}
+
+.pw-engrave-dialog__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.pw-engrave-dialog__top .pw-eyebrow {
+  margin: 0;
+  color: var(--pw-olive);
+}
+
+.pw-engrave-dialog__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-inline-end: -10px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--pw-charcoal);
+  cursor: pointer;
+}
+
+.pw-engrave-dialog__title {
+  margin: 4px 0 20px;
+  font-family: var(--font-subheading--family);
+  font-weight: 500;
+  font-size: var(--font-h2--size);
+  line-height: 1.3;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.pw-engrave-dialog__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.pw-engrave-dialog__preview-col {
+  position: sticky;
+  top: 0;
+}
+
+@media screen and (max-width: 749px) {
+  .pw-engrave-dialog {
+    width: 100vw;
+    max-height: 100dvh;
+    height: 100dvh;
+    margin: 0;
+  }
+
+  .pw-engrave-dialog__inner {
+    padding: 12px 16px 24px;
+  }
+
+  .pw-engrave-dialog__title {
+    margin-bottom: 12px;
+  }
+
+  .pw-engrave-dialog__grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .pw-engrave-dialog__preview-col {
+    position: static;
+    width: 230px;
+    max-width: 70vw;
+    margin-inline: auto;
+  }
+}
+
+/* Live preview */
+.pw-engrave-preview {
+  position: relative;
+  container-type: inline-size;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: #f2f2f0;
+}
+
+.pw-engrave-preview__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pw-engrave-preview__proof {
+  position: absolute;
+  inset: 6%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #ffffff 0%, #eeeeec 55%, #dedfdf 100%);
+  box-shadow: inset 0 0 0 1px var(--pw-silver);
+}
+
+.pw-engrave-preview--proof {
+  --pw-text-x: 50% !important;
+  --pw-text-y: 50% !important;
+  --pw-text-w: 66% !important;
+  background: var(--pw-ivory);
+}
+
+.pw-engrave-preview__text {
+  position: absolute;
+  left: var(--pw-text-x, 48%); /* stylelint-disable-line csstools/use-logical -- positioned on the photo */
+  top: var(--pw-text-y, 61%);
+  width: var(--pw-text-w, 60%);
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  font-family: 'PW Engraving Serif', Georgia, serif;
+  font-weight: 500;
+  font-size: calc(6.2cqw * var(--pw-fit, 1));
+  line-height: 1.18;
+  /* Subtle etched-metal effect: dark cut with a light lower edge. */
+  color: #4f4c48;
+  text-shadow: 0 0.5px 0 rgb(255 255 255 / 0.9), 0 -0.5px 0 rgb(0 0 0 / 0.25);
+  pointer-events: none;
+}
+
+.pw-engrave-preview[data-face='script'] .pw-engrave-preview__text {
+  font-family: 'PW Engraving Script', 'Snell Roundhand', cursive;
+  font-weight: 400;
+  font-size: calc(5.8cqw * var(--pw-fit, 1));
+  line-height: 1.3;
+}
+
+.pw-engrave-preview__line {
+  display: block;
+  min-height: 1.18em;
+  white-space: pre;
+  max-width: 100%;
+  overflow: visible;
+}
+
+.pw-engrave-preview__caption {
+  margin: 8px 0 0;
+  font-size: 13px;
+  line-height: 1.4;
+  color: rgb(var(--pw-charcoal-rgb) / 0.8);
+}
+
+/* Controls */
+.pw-field {
+  margin-block-end: 16px;
+}
+
+.pw-field label,
+.pw-engrave-lines__legend {
+  display: block;
+  margin-block-end: 6px;
+  font-family: var(--font-subheading--family);
+  font-weight: 500;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.pw-field select,
+.pw-engrave-line input {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--pw-silver);
+  border-radius: 0;
+  background-color: #fff;
+  color: var(--pw-charcoal);
+  font-family: var(--font-body--family);
+  font-size: 16px; /* 16px stops iOS zooming on focus */
+}
+
+.pw-field select {
+  appearance: none;
+  padding-inline-end: 36px;
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position: calc(100% - 18px) 50%, calc(100% - 13px) 50%;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+}
+
+.pw-engrave-line input[aria-invalid='true'] {
+  border-color: var(--pw-sangria);
+  box-shadow: inset 0 0 0 1px var(--pw-sangria);
+}
+
+.pw-engrave-lines {
+  margin: 0 0 16px;
+  padding: 0;
+  border: 0;
+}
+
+.pw-engrave-lines__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 12px;
+}
+
+@media screen and (max-width: 359px) {
+  .pw-engrave-lines__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.pw-engrave-line__top {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  margin-block-end: 4px;
+  font-size: 13px;
+}
+
+.pw-engrave-line__label {
+  font-weight: 700;
+}
+
+.pw-engrave-line__count {
+  font-variant-numeric: tabular-nums;
+  color: rgb(var(--pw-charcoal-rgb) / 0.8);
+}
+
+.pw-engrave-line__count.is-over {
+  color: var(--pw-sangria);
+  font-weight: 700;
+}
+
+.pw-engrave-line__error,
+.pw-engrave-dialog__error {
+  margin: 4px 0 0;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--pw-sangria);
+}
+
+.pw-engrave-dialog__error {
+  margin-block-end: 12px;
+  font-size: 14px;
+}
+
+.pw-engrave-dialog__save {
+  margin-block-start: 4px;
+}
+
+.pw-engrave-dialog__skip {
+  display: block;
+  margin-inline: auto;
+}
+
+.pw-engrave-dialog__skip[hidden] {
+  display: none;
+}

@@ -1,0 +1,69 @@
+{%- doc -%}
+  Editorial promotion tile placed inside the collection grid.
+  Outputs a marker (`<!--pw-tile:N-->`) that sections/main-collection.liquid uses to insert
+  the tile after the Nth product on page one. Hidden without a valid link and image, and
+  when the optional collection targeting does not include the current collection.
+{%- enddoc -%}
+{%- liquid
+  assign b = block.settings
+  assign show = true
+  if b.link == blank or b.image == blank
+    assign show = false
+  endif
+  if b.collections != blank and collection != blank
+    assign handles = b.collections | map: 'handle'
+    unless handles contains collection.handle
+      assign show = false
+    endunless
+  endif
+  if request.design_mode and b.image == blank
+    assign show = true
+  endif
+-%}
+{%- if show -%}
+  <!--pw-tile:{{ b.position }}-->
+  <li
+    class="product-grid__item pw-tile pw-tile--pos-{{ b.text_position }} pw-tile--{{ b.text_tone }}{% if b.mobile_span == '2' %} pw-tile--mobile-wide{% endif %}{% if b.desktop_span == '2' %} pw-tile--desktop-wide{% endif %}"
+    style="--pw-tile-overlay: {{ b.overlay | divided_by: 100.0 }};"
+    {{ block.shopify_attributes }}
+  >
+    <a class="pw-tile__link" href="{{ b.link | default: '#' }}">
+      <span class="pw-tile__media">
+        {%- if b.image != blank -%}
+          {% render 'pw-responsive-image', image: b.image, mobile_image: b.image_mobile, sizes: '(min-width: 990px) 25vw, 50vw', class: 'pw-tile__img', alt: '' %}
+        {%- else -%}
+          {{ 'image' | placeholder_svg_tag: 'pw-tile__img' }}
+        {%- endif -%}
+        <span class="pw-tile__overlay" aria-hidden="true"></span>
+      </span>
+      <span class="pw-tile__copy">
+        <span class="pw-tile__heading">{{ b.heading | escape }}</span>
+        {%- if b.text != blank -%}<span class="pw-tile__text">{{ b.text | escape }}</span>{%- endif -%}
+        {%- if b.link_label != blank -%}<span class="pw-tile__cta">{{ b.link_label | escape }}</span>{%- endif -%}
+      </span>
+    </a>
+  </li>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Promotion tile",
+  "tag": null,
+  "settings": [
+    { "type": "paragraph", "content": "Shows on page one of unfiltered collections, after the chosen product. Hidden without an image and a link." },
+    { "type": "range", "id": "position", "label": "Insert after product", "min": 1, "max": 47, "step": 1, "default": 5 },
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "image_picker", "id": "image_mobile", "label": "Mobile image" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Free engraving included" },
+    { "type": "text", "id": "text", "label": "Text", "default": "On eligible watches" },
+    { "type": "text", "id": "link_label", "label": "Link label", "default": "How it works" },
+    { "type": "url", "id": "link", "label": "Link" },
+    { "type": "collection_list", "id": "collections", "label": "Only show on these collections", "info": "Leave empty to show on every collection." },
+    { "type": "select", "id": "text_position", "label": "Text position", "options": [{ "value": "bottom", "label": "Bottom" }, { "value": "top", "label": "Top" }, { "value": "center", "label": "Centre" }], "default": "bottom" },
+    { "type": "select", "id": "text_tone", "label": "Text colour", "options": [{ "value": "light", "label": "White" }, { "value": "dark", "label": "Charcoal" }], "default": "light" },
+    { "type": "range", "id": "overlay", "label": "Overlay strength", "min": 0, "max": 70, "step": 5, "unit": "%", "default": 35 },
+    { "type": "select", "id": "desktop_span", "label": "Width on desktop", "options": [{ "value": "1", "label": "One card" }, { "value": "2", "label": "Two cards" }], "default": "1" },
+    { "type": "select", "id": "mobile_span", "label": "Width on mobile", "options": [{ "value": "1", "label": "One card" }, { "value": "2", "label": "Full row" }], "default": "1" }
+  ]
+}
+{% endschema %}

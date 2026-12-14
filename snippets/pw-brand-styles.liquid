@@ -1,0 +1,54 @@
+{% doc %}
+  Pocketwatch brand tokens and colour scheme classes.
+
+  Outputs CSS custom properties from the "Pocketwatch brand" theme settings and one
+  `.color-scheme-<id>` class per colour scheme, mapped onto the variables Horizon's
+  components already read (--color-background, button colours and so on). Rendered in
+  layout/theme.liquid after Horizon's own palette so these values win.
+{% enddoc %}
+<style>
+  :root {
+    --pw-charcoal: {{ settings.pw_color_charcoal | default: '#242424' }};
+    --pw-charcoal-rgb: {{ settings.pw_color_charcoal.rgb | default: '36 36 36' }};
+    --pw-sangria: {{ settings.pw_color_sangria | default: '#2C0E11' }};
+    --pw-olive: {{ settings.pw_color_olive | default: '#2C2F26' }};
+    --pw-gold: {{ settings.pw_color_gold | default: '#B38B64' }};
+    --pw-ivory: {{ settings.pw_color_ivory | default: '#F8F6F0' }};
+    --pw-silver: {{ settings.pw_color_silver | default: '#B9BEC1' }};
+    --pw-white: #ffffff;
+    /* The master logo colour is fixed by the brand guide and deliberately not a setting. */
+    --pw-logo-gold: #b38b64;
+    --pw-logo-width: {{ settings.pw_logo_width | default: 250 }}px;
+    --pw-logo-width-mobile: {{ settings.pw_logo_width_mobile | default: 220 }}px;
+  }
+
+  {%- for scheme in settings.color_schemes %}
+    .color-scheme-{{ scheme.id }} {
+      --color-background: {{ scheme.settings.background }};
+      --color-background-rgb: {{ scheme.settings.background.rgb }};
+      --color-foreground: {{ scheme.settings.text }};
+      --color-foreground-rgb: {{ scheme.settings.text.rgb }};
+      --color-border: {{ scheme.settings.divider }};
+      --color-border-rgb: {{ scheme.settings.divider.rgb }};
+      --color-primary-button-background: {{ scheme.settings.button }};
+      --color-primary-button-text: {{ scheme.settings.button_label }};
+      --color-primary-button-border: {{ scheme.settings.button }};
+      --color-primary-button-hover-background: {{ scheme.settings.button | color_mix: scheme.settings.background, 88 }};
+      --color-primary-button-hover-text: {{ scheme.settings.button_label }};
+      --color-primary-button-hover-border: {{ scheme.settings.button | color_mix: scheme.settings.background, 88 }};
+      --color-primary-button-focus-outline: {{ scheme.settings.text }};
+      --color-secondary-button-background: transparent;
+      --color-secondary-button-text: {{ scheme.settings.secondary_button }};
+      --color-secondary-button-border: {{ scheme.settings.secondary_button }};
+      --color-secondary-button-hover-background: {{ scheme.settings.secondary_button }};
+      --color-secondary-button-hover-text: {{ scheme.settings.secondary_button_hover_label }};
+      --color-secondary-button-hover-border: {{ scheme.settings.secondary_button }};
+      --pw-accent: {{ scheme.settings.accent }};
+      --pw-divider: {{ scheme.settings.divider }};
+      --pw-focus: {{ scheme.settings.text }};
+
+      background-color: var(--color-background);
+      color: var(--color-foreground);
+    }
+  {%- endfor %}
+</style>

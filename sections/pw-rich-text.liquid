@@ -1,0 +1,157 @@
+{%- comment -%}
+  Restrained-width editorial text, used below collection grids for longer guidance and on
+  guide pages. Optional FAQ rows render as accessible disclosures with FAQPage data.
+  On collections it can show collection.metafields.custom.guide (rich text) instead.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign body = s.text
+  if s.source == 'collection_guide' and collection.metafields.custom.guide != blank
+    assign body = collection.metafields.custom.guide | metafield_tag
+  elsif s.source == 'page' and page.content != blank
+    assign body = page.content
+  endif
+  assign faqs = section.blocks | where: 'type', 'faq'
+-%}
+{%- if body != blank or s.heading != blank or faqs.size > 0 -%}
+  <div
+    class="pw-section pw-rich-text pw-rich-text--{{ s.alignment }} color-scheme-{{ s.color_scheme.id }}"
+    style="--pw-pad-top: {{ s.padding_top }}px; --pw-pad-bottom: {{ s.padding_bottom }}px;"
+  >
+    <div class="pw-container">
+      <div class="pw-rich-text__inner">
+        {%- if s.eyebrow != blank -%}<p class="pw-eyebrow">{{ s.eyebrow | escape }}</p>{%- endif -%}
+        {%- if s.heading != blank -%}
+          {%- if s.heading_is_h1 -%}
+            <h1 class="pw-rich-text__heading">{{ s.heading | escape }}</h1>
+          {%- else -%}
+            <h2 class="pw-rich-text__heading">{{ s.heading | escape }}</h2>
+          {%- endif -%}
+        {%- endif -%}
+        {%- if body != blank -%}<div class="pw-rte rte">{{ body }}</div>{%- endif -%}
+
+        {%- if faqs.size > 0 -%}
+          <div class="pw-faq">
+            {%- for block in faqs -%}
+              <details class="pw-disclosure" {{ block.shopify_attributes }}>
+                <summary>{{ block.settings.question | escape }}</summary>
+                <div class="pw-rte rte">{{ block.settings.answer }}</div>
+              </details>
+            {%- endfor -%}
+          </div>
+          <script type="application/ld+json">
+            {
+              "@context": "https://schema.org",
+              "@type": "FAQPage",
+              "mainEntity": [
+                {%- for block in faqs -%}
+                  { "@type": "Question", "name": {{ block.settings.question | json }}, "acceptedAnswer": { "@type": "Answer", "text": {{ block.settings.answer | strip_html | json }} } }{% unless forloop.last %},{% endunless %}
+                {%- endfor -%}
+              ]
+            }
+          </script>
+        {%- endif -%}
+
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'button' and block.settings.label != blank and block.settings.link != blank -%}
+            <a class="pw-button{% if block.settings.style == 'secondary' %} pw-button--secondary{% endif %} pw-rich-text__button" href="{{ block.settings.link }}" {{ block.shopify_attributes }}>{{ block.settings.label | escape }}</a>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+{%- endif -%}
+
+{% stylesheet %}
+  .pw-rich-text__inner {
+    max-width: 720px;
+  }
+
+  .pw-rich-text--center .pw-rich-text__inner {
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  .pw-rich-text__heading {
+    margin: 0 0 16px;
+    text-transform: uppercase;
+  }
+
+  .pw-rich-text .pw-faq {
+    margin-block-start: 24px;
+    text-align: start;
+  }
+
+  .pw-rich-text__button {
+    margin-block-start: 24px;
+    margin-inline-end: 12px;
+  }
+
+  .pw-rich-text .pw-disclosure {
+    border-block-end: 1px solid color-mix(in srgb, var(--pw-silver) 75%, white);
+  }
+
+  .pw-rich-text .pw-disclosure:first-of-type {
+    border-block-start: 1px solid color-mix(in srgb, var(--pw-silver) 75%, white);
+  }
+
+  .pw-rich-text .pw-disclosure summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    min-height: 52px;
+    cursor: pointer;
+    list-style: none;
+    font-weight: 700;
+  }
+
+  .pw-rich-text .pw-disclosure summary::after {
+    content: '+';
+    font-size: 20px;
+    font-weight: 400;
+  }
+
+  .pw-rich-text .pw-disclosure[open] summary::after {
+    content: '–';
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Text and FAQs",
+  "tag": "section",
+  "class": "pw-rich-text-section",
+  "settings": [
+    { "type": "select", "id": "source", "label": "Text source", "options": [{ "value": "custom", "label": "Text below" }, { "value": "collection_guide", "label": "Collection guide metafield (custom.guide)" }, { "value": "page", "label": "Page content" }], "default": "custom" },
+    { "type": "text", "id": "eyebrow", "label": "Small label" },
+    { "type": "text", "id": "heading", "label": "Heading" },
+    { "type": "checkbox", "id": "heading_is_h1", "label": "Use as the page heading (H1)", "default": false },
+    { "type": "richtext", "id": "text", "label": "Text" },
+    { "type": "select", "id": "alignment", "label": "Alignment", "options": [{ "value": "left", "label": "Left" }, { "value": "center", "label": "Centre" }], "default": "left" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Colour scheme", "default": "scheme-white" },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 48 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 48 }
+  ],
+  "blocks": [
+    {
+      "type": "faq",
+      "name": "Question",
+      "settings": [
+        { "type": "text", "id": "question", "label": "Question", "default": "Question" },
+        { "type": "richtext", "id": "answer", "label": "Answer", "default": "<p>Answer</p>" }
+      ]
+    },
+    {
+      "type": "button",
+      "name": "Button",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "Shop watches" },
+        { "type": "url", "id": "link", "label": "Link" },
+        { "type": "select", "id": "style", "label": "Style", "options": [{ "value": "primary", "label": "Primary" }, { "value": "secondary", "label": "Secondary outline" }], "default": "primary" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Text and FAQs" }]
+}
+{% endschema %}

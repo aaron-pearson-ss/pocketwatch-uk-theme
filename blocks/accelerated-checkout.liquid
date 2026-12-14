@@ -17,7 +17,8 @@
 %}
 
 {% capture accelerated_checkout_button %}
-  {% if product != blank and form_obj != blank %}
+  {%- comment -%} Pocketwatch: honour the theme's accelerated checkout setting so express buttons can't bypass engraving. {%- endcomment -%}
+  {% if product != blank and form_obj != blank and settings.show_accelerated_checkout_buttons %}
     {{ form_obj | payment_button }}
   {% endif %}
 {% endcapture %}

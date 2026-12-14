@@ -58,6 +58,23 @@
       {% endif %}
 
       {% paginate collection.products by products_per_page %}
+        {%- liquid
+          # Pocketwatch editorial tiles: page one of unfiltered results only.
+          assign pw_filtered = false
+          for filter in collection.filters
+            if filter.active_values.size > 0 or filter.min_value.value != null or filter.max_value.value != null
+              assign pw_filtered = true
+            endif
+          endfor
+          assign pw_tiles = ''
+          if paginate.current_page == 1 and pw_filtered == false
+            capture pw_tiles
+              content_for 'blocks'
+            endcapture
+          endif
+          assign pw_tile_chunks = pw_tiles | split: '<!--pw-tile:'
+          assign pw_page_count = collection.products.size
+        -%}
         {% capture children %}
           {% for product in collection.products %}
             <li
@@ -74,6 +91,17 @@
                 product_view_context: 'collection'
               %}
             </li>
+            {%- comment -%} Insert tiles after the Nth real product; never after the last one on the page. {%- endcomment -%}
+            {%- if forloop.index < pw_page_count -%}
+              {%- assign pw_index = forloop.index -%}
+              {%- for chunk in pw_tile_chunks offset: 1 -%}
+                {%- assign pw_pos_text = chunk | split: '-->' | first -%}
+                {%- assign pw_pos = pw_pos_text | strip | plus: 0 -%}
+                {%- if pw_pos == pw_index -%}
+                  {{ chunk | remove_first: pw_pos_text | remove_first: '-->' }}
+                {%- endif -%}
+              {%- endfor -%}
+            {%- endif -%}
           {% endfor %}
         {% endcapture %}
 
@@ -95,6 +123,7 @@
   "enabled_on": {
     "templates": ["collection"]
   },
+  "blocks": [{ "type": "_pw-collection-tile" }],
   "settings": [
     {
       "type": "select",
@@ -164,7 +193,7 @@
       "id": "products_per_page",
       "label": "t:settings.products_per_page",
       "min": 8,
-      "max": 36,
+      "max": 48,
       "step": 4,
       "default": 24,
       "visible_if": "{{ section.settings.enable_infinite_scroll == false }}"

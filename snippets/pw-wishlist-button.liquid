@@ -1,0 +1,29 @@
+{%- doc -%}
+  Wishlist heart. State is shared across cards, product pages and the header through
+  assets/pw-wishlist.js (browser-local storage, "Saved on this device").
+
+  @param {object} product - The product
+  @param {string} [style] - overlay (on card images), outlined (square), text (icon with label)
+
+  @example
+  {% render 'pw-wishlist-button', product: product, style: 'overlay' %}
+{%- enddoc -%}
+{%- if product != blank -%}
+  <pw-wishlist-button data-handle="{{ product.handle }}" data-product-id="{{ product.id }}">
+    <button
+      type="button"
+      class="pw-wishlist-button pw-wishlist-button--{{ style | default: 'overlay' }}"
+      aria-pressed="false"
+      aria-label="{{ 'pocketwatch.wishlist.add' | t: title: product.title | escape }}"
+      data-label-add="{{ 'pocketwatch.wishlist.add' | t: title: product.title | escape }}"
+      data-label-remove="{{ 'pocketwatch.wishlist.remove' | t: title: product.title | escape }}"
+    >
+      {% render 'pw-icon', icon: 'heart' %}
+      {%- if style == 'text' -%}
+        <span class="pw-wishlist-button__text" data-text-add="{{ 'pocketwatch.wishlist.header_label' | t }}" data-text-saved="{{ 'pocketwatch.wishlist.saved_on_device' | t }}">
+          {{- 'pocketwatch.wishlist.header_label' | t -}}
+        </span>
+      {%- endif -%}
+    </button>
+  </pw-wishlist-button>
+{%- endif -%}

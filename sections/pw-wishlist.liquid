@@ -1,0 +1,131 @@
+{%- comment -%}
+  Wishlist page. Products are saved in this browser by assets/pw-wishlist.js.
+{%- endcomment -%}
+<pw-wishlist-page
+  class="pw-section pw-wishlist color-scheme-{{ section.settings.color_scheme.id }}"
+  style="--pw-pad-top: {{ section.settings.padding_top }}px; --pw-pad-bottom: {{ section.settings.padding_bottom }}px;"
+  data-count-one="{{ 'pocketwatch.wishlist.count_one' | t }}"
+  data-count-other="{{ 'pocketwatch.wishlist.count_other' | t }}"
+  data-unavailable="{{ 'pocketwatch.wishlist.unavailable' | t | escape }}"
+  data-remove-label="{{ 'pocketwatch.wishlist.remove_short' | t | escape }}"
+  data-removed-status="{{ 'pocketwatch.wishlist.removed_status' | t | escape }}"
+>
+  <div class="pw-container">
+    <h1 tabindex="-1">{{ section.settings.heading | default: page.title | escape }}</h1>
+    <p class="pw-wishlist__meta">
+      <span data-count></span>
+      <span aria-hidden="true">·</span>
+      {{ 'pocketwatch.wishlist.saved_on_device' | t }}
+    </p>
+    {%- if section.settings.intro != blank -%}
+      <div class="pw-rte">{{ section.settings.intro }}</div>
+    {%- endif -%}
+
+    <p class="pw-wishlist__blocked" data-blocked role="alert" hidden>{{ 'pocketwatch.wishlist.storage_blocked' | t }}</p>
+
+    <ul class="pw-wishlist__grid" role="list" data-grid hidden></ul>
+
+    <div class="pw-wishlist__empty" data-empty>
+      <h2>{{ 'pocketwatch.wishlist.empty_heading' | t }}</h2>
+      <p>{{ 'pocketwatch.wishlist.empty_text' | t }}</p>
+      <a class="pw-button" href="{{ section.settings.empty_link | default: routes.all_products_collection_url }}">
+        {{- 'pocketwatch.wishlist.browse' | t -}}
+      </a>
+    </div>
+  </div>
+</pw-wishlist-page>
+
+{% stylesheet %}
+  .pw-wishlist h1 {
+    margin: 0 0 8px;
+    text-transform: uppercase;
+  }
+
+  .pw-wishlist h1:focus {
+    outline: none;
+  }
+
+  .pw-wishlist__meta {
+    margin: 0 0 24px;
+    font-size: 14px;
+  }
+
+  .pw-wishlist__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media screen and (min-width: 750px) {
+    .pw-wishlist__grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 40px 24px;
+    }
+  }
+
+  @media screen and (min-width: 1100px) {
+    .pw-wishlist__grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  .pw-wishlist-card__media {
+    display: block;
+    aspect-ratio: 1;
+    background: #fff;
+    margin-block-end: 12px;
+  }
+
+  .pw-wishlist-card__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .pw-wishlist-card__title {
+    display: block;
+    margin: 2px 0;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .pw-wishlist-card__price {
+    margin: 0;
+  }
+
+  .pw-wishlist__empty {
+    padding: 48px 0;
+    max-width: 560px;
+  }
+
+  .pw-wishlist__empty[hidden],
+  .pw-wishlist__grid[hidden] {
+    display: none;
+  }
+
+  .pw-wishlist__blocked {
+    padding: 12px 14px;
+    background: var(--pw-ivory);
+    border-inline-start: 2px solid var(--pw-sangria);
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Wishlist",
+  "tag": "section",
+  "enabled_on": { "templates": ["page"] },
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Wishlist" },
+    { "type": "richtext", "id": "intro", "label": "Introduction" },
+    { "type": "url", "id": "empty_link", "label": "Empty state link" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Colour scheme", "default": "scheme-white" },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 40 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 64 }
+  ],
+  "presets": [{ "name": "Wishlist" }]
+}
+{% endschema %}

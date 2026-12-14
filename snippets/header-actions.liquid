@@ -113,6 +113,19 @@
     </div>
   {% endif %}
 
+  {%- liquid
+    assign pw_wishlist_url = settings.pw_wishlist_url | default: '/pages/wishlist'
+  -%}
+  <a
+    href="{{ pw_wishlist_url }}"
+    class="pw-header-wishlist header-actions__action"
+    aria-label="{{ 'pocketwatch.wishlist.header_label' | t }}"
+    data-pw-wishlist-link
+  >
+    {% render 'pw-icon', icon: 'heart' %}
+    <span class="pw-header-wishlist__count" data-pw-wishlist-count aria-hidden="true"></span>
+  </a>
+
   {% if settings.cart_type == 'drawer' and template.name != 'cart' %}
     <button
       class="header-actions__action button-unstyled{% if display_style == 'text' %} header-actions__text-style{% endif %}"

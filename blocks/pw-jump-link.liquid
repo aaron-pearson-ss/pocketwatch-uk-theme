@@ -1,0 +1,31 @@
+{%- doc -%}
+  Small in-page link, e.g. to the specifications for shoppers comparing watches.
+{%- enddoc -%}
+<p class="pw-jump-link" {{ block.shopify_attributes }}>
+  <a class="pw-link" href="{{ block.settings.target | default: '#specifications' }}">{{ block.settings.label | escape }}</a>
+</p>
+
+{% stylesheet %}
+  .pw-jump-link {
+    margin: 0;
+    font-size: 15px;
+  }
+
+  .pw-jump-link a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Jump link",
+  "tag": null,
+  "settings": [
+    { "type": "text", "id": "label", "label": "Label", "default": "Description and specifications" },
+    { "type": "text", "id": "target", "label": "Target anchor", "default": "#description" }
+  ],
+  "presets": [{ "name": "Jump link" }]
+}
+{% endschema %}

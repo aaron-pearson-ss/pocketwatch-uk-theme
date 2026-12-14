@@ -1,0 +1,13 @@
+{%- doc -%} Wishlist heart over the product card image. {%- enddoc -%}
+<div class="pw-card-wishlist" {{ block.shopify_attributes }}>
+  {% render 'pw-wishlist-button', product: closest.product, style: 'overlay' %}
+</div>
+
+{% schema %}
+{
+  "name": "Wishlist heart",
+  "tag": null,
+  "settings": [],
+  "presets": [{ "name": "Wishlist heart" }]
+}
+{% endschema %}

@@ -1,0 +1,76 @@
+{%- comment -%}
+  Breadcrumbs with BreadcrumbList structured data. Product pages use the collection the
+  shopper came from when available, otherwise the merchant's default collection.
+{%- endcomment -%}
+{%- liquid
+  assign home_label = 'pocketwatch.collection.breadcrumb_home' | t
+  assign current = ''
+  case template.name
+    when 'product'
+      if collection != blank
+        assign parent = collection
+      else
+        assign parent = section.settings.fallback_collection
+      endif
+      assign current = product.title
+    when 'collection'
+      assign current = collection.title
+    when 'page'
+      assign current = page.title
+    when 'blog'
+      assign current = blog.title
+    when 'article'
+      assign parent_url = blog.url
+      assign parent_title = blog.title
+      assign current = article.title
+    when 'search'
+      assign current = 'content.search_results' | t
+    else
+      assign current = page_title
+  endcase
+  if parent != blank
+    assign parent_url = parent.url
+    assign parent_title = parent.title
+  endif
+-%}
+<nav
+  class="pw-breadcrumbs pw-container"
+  aria-label="{{ 'pocketwatch.collection.breadcrumb_label' | t }}"
+  style="padding-block: {{ section.settings.padding_top }}px {{ section.settings.padding_bottom }}px;"
+>
+  <ol>
+    <li><a href="{{ routes.root_url }}">{{ home_label }}</a></li>
+    {%- if parent_url != blank -%}
+      <li><a href="{{ parent_url }}">{{ parent_title | escape }}</a></li>
+    {%- endif -%}
+    <li><span aria-current="page">{{ current | escape }}</span></li>
+  </ol>
+</nav>
+
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": {{ home_label | json }}, "item": {{ shop.url | append: routes.root_url | json }} }
+      {%- if parent_url != blank -%}
+        ,{ "@type": "ListItem", "position": 2, "name": {{ parent_title | json }}, "item": {{ shop.url | append: parent_url | json }} }
+      {%- endif -%}
+      ,{ "@type": "ListItem", "position": {% if parent_url != blank %}3{% else %}2{% endif %}, "name": {{ current | json }}, "item": {{ canonical_url | json }} }
+    ]
+  }
+</script>
+
+{% schema %}
+{
+  "name": "Breadcrumbs",
+  "tag": "div",
+  "class": "pw-breadcrumbs-section",
+  "settings": [
+    { "type": "collection", "id": "fallback_collection", "label": "Product page parent collection", "info": "Used when a shopper lands directly on a product." },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 48, "step": 2, "unit": "px", "default": 16 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 48, "step": 2, "unit": "px", "default": 8 }
+  ],
+  "presets": [{ "name": "Breadcrumbs" }]
+}
+{% endschema %}

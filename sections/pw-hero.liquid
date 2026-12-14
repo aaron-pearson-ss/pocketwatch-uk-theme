@@ -1,0 +1,219 @@
+{%- comment -%}
+  Homepage hero: one macro photograph spanning the viewport, live HTML copy and one action.
+  Separate desktop (around 2.4:1) and mobile (around 4:5) crops with focal points set on
+  each image in the editor. On phones, copy can sit below the photo when there is no calm space.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign desktop_ratio = s.desktop_ratio | default: 2.4
+-%}
+<div
+  class="pw-hero pw-hero--align-{{ s.alignment }} pw-hero--mobile-{{ s.mobile_copy }} pw-hero--text-{{ s.text_tone }} color-scheme-{{ s.color_scheme.id }}"
+  style="--pw-hero-ratio: {{ desktop_ratio }}; --pw-hero-ratio-mobile: {{ s.mobile_ratio }}; --pw-hero-overlay: {{ s.overlay | divided_by: 100.0 }};"
+>
+  <div class="pw-hero__media">
+    {%- if s.image != blank -%}
+      {% render 'pw-responsive-image',
+        image: s.image,
+        mobile_image: s.image_mobile,
+        eager: true,
+        sizes: '100vw',
+        class: 'pw-hero__img'
+      %}
+    {%- else -%}
+      <div class="pw-hero__placeholder">
+        {{ 'hero-apparel-1' | placeholder_svg_tag: 'pw-hero__img' }}
+      </div>
+    {%- endif -%}
+    <span class="pw-hero__overlay" aria-hidden="true"></span>
+  </div>
+
+  <div class="pw-hero__content">
+    <div class="pw-container pw-hero__inner">
+      <div class="pw-hero__copy">
+        {%- if s.eyebrow != blank -%}
+          <p class="pw-eyebrow">{{ s.eyebrow | escape }}</p>
+        {%- endif -%}
+        {%- if s.heading != blank -%}
+          {%- if s.heading_is_h1 -%}
+            <h1 class="pw-hero__heading">{{ s.heading | escape }}</h1>
+          {%- else -%}
+            <h2 class="pw-hero__heading h1">{{ s.heading | escape }}</h2>
+          {%- endif -%}
+        {%- endif -%}
+        {%- if s.text != blank -%}
+          <p class="pw-hero__text">{{ s.text | escape }}</p>
+        {%- endif -%}
+        {%- if s.button_label != blank and s.button_link != blank -%}
+          <a class="pw-button pw-hero__button" href="{{ s.button_link }}">{{ s.button_label | escape }}</a>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% stylesheet %}
+  .pw-hero {
+    position: relative;
+    display: grid;
+    overflow: hidden;
+    background: var(--color-background);
+  }
+
+  .pw-hero__media,
+  .pw-hero__content {
+    grid-area: 1 / 1;
+  }
+
+  .pw-hero__media {
+    position: relative;
+    aspect-ratio: var(--pw-hero-ratio);
+    max-height: min(78vh, 720px);
+    width: 100%;
+  }
+
+  .pw-hero__media .pw-picture,
+  .pw-hero__img,
+  .pw-hero__placeholder,
+  .pw-hero__placeholder svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .pw-hero__img {
+    object-fit: cover;
+    object-position: var(--pw-focal-desktop, center);
+  }
+
+  .pw-hero__placeholder {
+    background: var(--pw-ivory);
+  }
+
+  .pw-hero__overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(90deg, rgb(0 0 0 / var(--pw-hero-overlay)) 0%, rgb(0 0 0 / calc(var(--pw-hero-overlay) * 0.4)) 45%, transparent 70%);
+  }
+
+  .pw-hero--text-dark .pw-hero__overlay {
+    background: linear-gradient(90deg, rgb(255 255 255 / var(--pw-hero-overlay)) 0%, transparent 60%);
+  }
+
+  .pw-hero__content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+  }
+
+  .pw-hero__inner {
+    display: flex;
+  }
+
+  .pw-hero--align-center .pw-hero__inner {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .pw-hero__copy {
+    max-width: 440px;
+  }
+
+  .pw-hero--text-light .pw-hero__copy {
+    color: #ffffff;
+    --color-primary-button-background: #ffffff;
+    --color-primary-button-text: var(--pw-charcoal);
+    --color-primary-button-hover-background: var(--pw-ivory);
+    --color-primary-button-hover-border: var(--pw-ivory);
+    --pw-focus: #ffffff;
+  }
+
+  .pw-hero--text-light .pw-hero__copy .pw-button {
+    border-color: #fff;
+  }
+
+  .pw-hero__heading {
+    margin: 0 0 12px;
+    font-family: var(--font-heading--family);
+    font-weight: 400;
+    font-size: var(--font-h1--size);
+    line-height: 1.2;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .pw-hero__text {
+    margin: 0 0 24px;
+    font-size: 17px;
+  }
+
+  @media screen and (max-width: 749px) {
+    .pw-hero__media {
+      aspect-ratio: var(--pw-hero-ratio-mobile);
+      max-height: 72vh;
+    }
+
+    .pw-hero__img {
+      object-position: var(--pw-focal-mobile, center);
+    }
+
+    .pw-hero--mobile-below .pw-hero__content {
+      grid-area: auto;
+      padding-block: 24px 8px;
+    }
+
+    .pw-hero--mobile-below .pw-hero__overlay {
+      display: none;
+    }
+
+    .pw-hero--mobile-below .pw-hero__copy {
+      color: var(--color-foreground);
+      --color-primary-button-background: var(--pw-sangria);
+      --color-primary-button-text: #fff;
+      --pw-focus: var(--pw-charcoal);
+    }
+
+    .pw-hero--mobile-below .pw-hero__copy .pw-button {
+      border-color: var(--pw-sangria);
+    }
+
+    .pw-hero--mobile-overlay .pw-hero__content {
+      align-items: flex-end;
+      padding-block-end: 28px;
+    }
+
+    .pw-hero--mobile-overlay .pw-hero__overlay {
+      background: linear-gradient(0deg, rgb(0 0 0 / var(--pw-hero-overlay)) 0%, transparent 60%);
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Pocketwatch hero",
+  "tag": "section",
+  "class": "pw-hero-section",
+  "settings": [
+    { "type": "header", "content": "Photography" },
+    { "type": "image_picker", "id": "image", "label": "Desktop image", "info": "A macro shot of a real pocket watch. Around 2.4:1, focal detail to the right with calm space on the left. Set the focal point on the image." },
+    { "type": "image_picker", "id": "image_mobile", "label": "Mobile image", "info": "Independent crop, around 4:5. Keep hands and engraving clear of the copy." },
+    { "type": "range", "id": "desktop_ratio", "label": "Desktop shape (width ÷ height)", "min": 1.6, "max": 3, "step": 0.1, "default": 2.4 },
+    { "type": "select", "id": "mobile_ratio", "label": "Mobile shape", "options": [{ "value": "0.8", "label": "4:5" }, { "value": "1", "label": "Square" }, { "value": "1.333", "label": "4:3" }], "default": "0.8" },
+    { "type": "range", "id": "overlay", "label": "Overlay strength", "min": 0, "max": 70, "step": 5, "unit": "%", "default": 35 },
+    { "type": "header", "content": "Copy" },
+    { "type": "select", "id": "alignment", "label": "Copy position", "options": [{ "value": "left", "label": "Left" }, { "value": "center", "label": "Centre" }], "default": "left" },
+    { "type": "select", "id": "text_tone", "label": "Copy colour", "options": [{ "value": "light", "label": "White on dark photo" }, { "value": "dark", "label": "Charcoal on light photo" }], "default": "light" },
+    { "type": "select", "id": "mobile_copy", "label": "Mobile copy placement", "options": [{ "value": "below", "label": "Below the photo" }, { "value": "overlay", "label": "Over the photo" }], "default": "below" },
+    { "type": "text", "id": "eyebrow", "label": "Small label" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Pocket watches" },
+    { "type": "checkbox", "id": "heading_is_h1", "label": "Use as the page heading (H1)", "default": true, "info": "Keep one H1 per page." },
+    { "type": "text", "id": "text", "label": "Text", "default": "A personal gift, engraved with your words." },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Shop best sellers" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Colour scheme", "default": "scheme-white" }
+  ],
+  "presets": [{ "name": "Pocketwatch hero" }]
+}
+{% endschema %}

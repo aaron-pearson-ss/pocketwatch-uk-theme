@@ -1,0 +1,131 @@
+{%- doc -%}
+  Product brand, title (the page H1) and genuine review summary.
+  The rating row reads Shopify's standard reviews metafields, written by a reviews app.
+  It is hidden when no app has supplied a rating.
+{%- enddoc -%}
+{%- liquid
+  assign product = closest.product
+  assign rating = product.metafields.reviews.rating.value
+  assign rating_count = product.metafields.reviews.rating_count.value | default: 0
+  assign title = product.title
+  assign title_length = title | size
+-%}
+<div class="pw-product-heading" {{ block.shopify_attributes }}>
+  {%- if block.settings.show_vendor and product.vendor != blank -%}
+    {%- assign vendor_url = product.vendor | url_for_vendor -%}
+    <p class="pw-eyebrow pw-product-heading__vendor">
+      {%- if block.settings.link_vendor -%}
+        <a href="{{ vendor_url }}">{{ product.vendor | escape }}</a>
+      {%- else -%}
+        {{ product.vendor | escape }}
+      {%- endif -%}
+    </p>
+  {%- endif -%}
+
+  <h1 class="pw-product-title{% if title_length > 48 %} pw-product-title--long{% endif %}">{{ title | escape }}</h1>
+
+  {%- if block.settings.show_rating and rating != blank and rating_count > 0 -%}
+    {%- liquid
+      assign rating_value = rating.rating | times: 1.0
+      assign scale_max = rating.scale_max | default: 5 | times: 1.0
+      assign fill = rating_value | divided_by: scale_max | times: 100 | round: 1
+      assign rating_display = rating_value | round: 1
+    -%}
+    <a
+      class="pw-rating"
+      href="{{ block.settings.reviews_anchor | default: '#reviews' }}"
+      aria-label="{{ 'pocketwatch.product.rating_label' | t: rating: rating_display, max: rating.scale_max, count: rating_count }}"
+    >
+      <span class="pw-rating__stars" style="--pw-fill: {{ fill }}%;" aria-hidden="true">
+        <span class="pw-rating__stars-base">★★★★★</span>
+        <span class="pw-rating__stars-fill">★★★★★</span>
+      </span>
+      <span class="pw-rating__value" aria-hidden="true">{{ rating_display }}/{{ rating.scale_max }}</span>
+      <span class="pw-rating__count" aria-hidden="true">{{ 'pocketwatch.product.reviews_count' | t: count: rating_count }}</span>
+    </a>
+  {%- endif -%}
+</div>
+
+{% stylesheet %}
+  .pw-product-heading {
+    display: grid;
+    gap: 6px;
+  }
+
+  .pw-product-heading__vendor {
+    margin: 0;
+  }
+
+  .pw-product-heading__vendor a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .pw-product-heading .pw-product-title {
+    margin: 0;
+    font-family: var(--font-heading--family);
+    font-weight: 400;
+    font-size: var(--font-h1--size);
+    line-height: 1.2;
+  }
+
+  .pw-product-title--long {
+    font-size: calc(var(--font-h1--size) * 0.8);
+    letter-spacing: 0.01em;
+  }
+
+  .pw-rating {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 10px;
+    min-height: 44px;
+    color: var(--pw-charcoal);
+    font-size: 15px;
+    text-decoration: none;
+  }
+
+  .pw-rating__stars {
+    position: relative;
+    display: inline-block;
+    font-size: 17px;
+    letter-spacing: 0.08em;
+    line-height: 1;
+  }
+
+  .pw-rating__stars-base {
+    color: color-mix(in srgb, var(--pw-silver) 70%, white);
+  }
+
+  .pw-rating__stars-fill {
+    position: absolute;
+    inset: 0;
+    width: var(--pw-fill);
+    overflow: hidden;
+    white-space: nowrap;
+    color: var(--pw-gold);
+  }
+
+  .pw-rating__value {
+    font-weight: 700;
+  }
+
+  .pw-rating__count {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Product heading",
+  "tag": null,
+  "settings": [
+    { "type": "checkbox", "id": "show_vendor", "label": "Show brand", "default": true },
+    { "type": "checkbox", "id": "link_vendor", "label": "Link brand to its products", "default": true },
+    { "type": "checkbox", "id": "show_rating", "label": "Show review rating", "default": true, "info": "Needs a reviews app that writes Shopify's standard reviews metafields. Hidden when there are no reviews." },
+    { "type": "text", "id": "reviews_anchor", "label": "Link to reviews", "default": "#reviews" }
+  ],
+  "presets": [{ "name": "Product heading" }]
+}
+{% endschema %}

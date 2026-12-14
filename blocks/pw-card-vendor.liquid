@@ -1,0 +1,14 @@
+{%- doc -%} Brand label on product cards. Hidden when the product has no vendor. {%- enddoc -%}
+{%- assign product = closest.product -%}
+{%- if product.vendor != blank -%}
+  <p class="pw-card-vendor" {{ block.shopify_attributes }}>{{ product.vendor | escape }}</p>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Brand",
+  "tag": null,
+  "settings": [],
+  "presets": [{ "name": "Brand" }]
+}
+{% endschema %}
