@@ -186,9 +186,12 @@ h2,
   cursor: pointer;
 }
 
-/* ---------- Header ---------- */
-#header-component,
-#header-component .header__row {
+/* ---------- Header ----------
+   Solid white header from the brief. Skipped while the header is in its
+   transparent state, so the customizer's transparent header option works;
+   Horizon restores the solid colours on scroll and when a menu opens. */
+#header-component:not([transparent]),
+#header-component:not([transparent]) .header__row {
   background-color: #ffffff;
   --color-background: #ffffff;
   --color-background-rgb: 255 255 255;
@@ -196,11 +199,11 @@ h2,
   --color-foreground-rgb: var(--pw-charcoal-rgb);
 }
 
-#header-component .header__row--top {
+#header-component:not([transparent]) .header__row--top {
   border-block-end: 1px solid var(--pw-silver);
 }
 
-#header-component .header__row--bottom {
+#header-component:not([transparent]) .header__row--bottom {
   border-block-end: 1px solid color-mix(in srgb, var(--pw-silver) 60%, white);
 }
 
@@ -249,7 +252,7 @@ h2,
   justify-content: center;
   min-width: 44px;
   min-height: 44px;
-  color: var(--pw-charcoal);
+  color: var(--color-foreground);
 }
 
 .pw-header-wishlist svg {
@@ -278,7 +281,8 @@ h2,
 }
 
 /* Cart count bubble in charcoal, never gold. */
-#header-component .cart-bubble {
+#header-component:not([transparent]) .cart-bubble,
+#header-component[transparent][data-sticky-state='active'] .cart-bubble {
   --cart-bubble-background: var(--pw-charcoal);
   --cart-bubble-text: #ffffff;
 }
