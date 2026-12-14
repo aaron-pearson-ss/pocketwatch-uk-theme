@@ -103,7 +103,7 @@
         "divider_width": 0,
         "divider_size": "full-width",
         "divider_color": "",
-        "border_width": 1,
+        "border_width": 0,
         "bottom_border_color": "",
         "actions_display_style": "icon",
         "actions_font_size": "0.875rem",
