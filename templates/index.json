@@ -303,7 +303,7 @@
           "type": "point",
           "settings": {
             "icon": "engrave",
-            "title": "Free on eligible watches",
+            "title": "Free on eligible watches:",
             "text": "Look for the Free diamond engraving panel."
           }
         },
@@ -311,7 +311,7 @@
           "type": "point",
           "settings": {
             "icon": "clock",
-            "title": "Up to six lines",
+            "title": "Up to six lines:",
             "text": "Names, dates or a few words of your own."
           }
         }
