@@ -240,6 +240,11 @@ h2,
   }
 }
 
+/* Desktop menu: "Space between menu items" setting on the Menu block (22px matches Horizon's default). */
+#header-component .menu-list__list-item:not([slot='overflow']) .menu-list__link-title {
+  padding-inline: calc(var(--pw-menu-item-gap, 1.4rem) / 2);
+}
+
 #header-component .menu-list__link,
 #header-component .menu-list__link-title {
   font-family: var(--font-subheading--family);
