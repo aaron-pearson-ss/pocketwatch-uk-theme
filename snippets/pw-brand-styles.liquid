@@ -2,7 +2,7 @@
   Pocketwatch brand tokens and colour scheme classes.
 
   Outputs CSS custom properties from the "Pocketwatch brand" theme settings and one
-  `.color-scheme-<id>` class per colour scheme, mapped onto the variables Horizon's
+  `.color-scheme-<id>` class per brand scheme (white, ivory, sangria, olive), mapped onto the variables Horizon's
   components already read (--color-background, button colours and so on). Rendered in
   layout/theme.liquid after Horizon's own palette so these values win.
 {% enddoc %}
@@ -22,30 +22,50 @@
     --pw-logo-width-mobile: {{ settings.pw_logo_width_mobile | default: 220 }}px;
   }
 
-  {%- for scheme in settings.color_schemes %}
-    .color-scheme-{{ scheme.id }} {
-      --color-background: {{ scheme.settings.background }};
-      --color-background-rgb: {{ scheme.settings.background.rgb }};
-      --color-foreground: {{ scheme.settings.text }};
-      --color-foreground-rgb: {{ scheme.settings.text.rgb }};
-      --color-border: {{ scheme.settings.divider }};
-      --color-border-rgb: {{ scheme.settings.divider.rgb }};
-      --color-primary-button-background: {{ scheme.settings.button }};
-      --color-primary-button-text: {{ scheme.settings.button_label }};
-      --color-primary-button-border: {{ scheme.settings.button }};
-      --color-primary-button-hover-background: {{ scheme.settings.button | color_mix: scheme.settings.background, 88 }};
-      --color-primary-button-hover-text: {{ scheme.settings.button_label }};
-      --color-primary-button-hover-border: {{ scheme.settings.button | color_mix: scheme.settings.background, 88 }};
-      --color-primary-button-focus-outline: {{ scheme.settings.text }};
+  {%- liquid
+    assign c_charcoal = settings.pw_color_charcoal | default: '#242424'
+    assign c_sangria = settings.pw_color_sangria | default: '#2C0E11'
+    assign c_olive = settings.pw_color_olive | default: '#2C2F26'
+    assign c_gold = settings.pw_color_gold | default: '#B38B64'
+    assign c_ivory = settings.pw_color_ivory | default: '#F8F6F0'
+    assign c_silver = settings.pw_color_silver | default: '#B9BEC1'
+  -%}
+  {%- comment -%}
+    Four fixed brand schemes, chosen per section with a "Colour scheme" select.
+    Each entry: id | background | text | primary button | primary label | secondary outline | secondary hover label
+  {%- endcomment -%}
+  {%- capture scheme_rows -%}
+    white|#FFFFFF|{{ c_charcoal }}|{{ c_sangria }}|#FFFFFF|{{ c_olive }}|#FFFFFF
+    ivory|{{ c_ivory }}|{{ c_charcoal }}|{{ c_sangria }}|#FFFFFF|{{ c_olive }}|#FFFFFF
+    sangria|{{ c_sangria }}|#FFFFFF|#FFFFFF|{{ c_sangria }}|#FFFFFF|{{ c_sangria }}
+    olive|{{ c_olive }}|#FFFFFF|#FFFFFF|{{ c_olive }}|#FFFFFF|{{ c_olive }}
+  {%- endcapture -%}
+  {%- assign rows = scheme_rows | strip | newline_to_br | split: '<br />' -%}
+  {%- for row in rows %}
+    {%- assign c = row | strip | split: '|' %}
+    .color-scheme-scheme-{{ c[0] }} {
+      --color-background: {{ c[1] }};
+      --color-background-rgb: {{ c[1] | color_extract: 'red' }} {{ c[1] | color_extract: 'green' }} {{ c[1] | color_extract: 'blue' }};
+      --color-foreground: {{ c[2] }};
+      --color-foreground-rgb: {{ c[2] | color_extract: 'red' }} {{ c[2] | color_extract: 'green' }} {{ c[2] | color_extract: 'blue' }};
+      --color-border: {{ c_silver }};
+      --color-border-rgb: {{ c_silver | color_extract: 'red' }} {{ c_silver | color_extract: 'green' }} {{ c_silver | color_extract: 'blue' }};
+      --color-primary-button-background: {{ c[3] }};
+      --color-primary-button-text: {{ c[4] }};
+      --color-primary-button-border: {{ c[3] }};
+      --color-primary-button-hover-background: {{ c[3] | color_mix: c[1], 88 }};
+      --color-primary-button-hover-text: {{ c[4] }};
+      --color-primary-button-hover-border: {{ c[3] | color_mix: c[1], 88 }};
+      --color-primary-button-focus-outline: {{ c[2] }};
       --color-secondary-button-background: transparent;
-      --color-secondary-button-text: {{ scheme.settings.secondary_button }};
-      --color-secondary-button-border: {{ scheme.settings.secondary_button }};
-      --color-secondary-button-hover-background: {{ scheme.settings.secondary_button }};
-      --color-secondary-button-hover-text: {{ scheme.settings.secondary_button_hover_label }};
-      --color-secondary-button-hover-border: {{ scheme.settings.secondary_button }};
-      --pw-accent: {{ scheme.settings.accent }};
-      --pw-divider: {{ scheme.settings.divider }};
-      --pw-focus: {{ scheme.settings.text }};
+      --color-secondary-button-text: {{ c[5] }};
+      --color-secondary-button-border: {{ c[5] }};
+      --color-secondary-button-hover-background: {{ c[5] }};
+      --color-secondary-button-hover-text: {{ c[6] }};
+      --color-secondary-button-hover-border: {{ c[5] }};
+      --pw-accent: {{ c_gold }};
+      --pw-divider: {{ c_silver }};
+      --pw-focus: {{ c[2] }};
 
       background-color: var(--color-background);
       color: var(--color-foreground);

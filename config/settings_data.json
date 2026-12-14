@@ -130,57 +130,7 @@
     "pw_color_silver": "#B9BEC1",
     "pw_use_master_logo": true,
     "pw_logo_width": 250,
-    "pw_logo_width_mobile": 150,
-    "color_schemes": {
-      "scheme-white": {
-        "settings": {
-          "background": "#FFFFFF",
-          "text": "#242424",
-          "button": "#2C0E11",
-          "button_label": "#FFFFFF",
-          "secondary_button": "#2C2F26",
-          "secondary_button_hover_label": "#FFFFFF",
-          "accent": "#B38B64",
-          "divider": "#B9BEC1"
-        }
-      },
-      "scheme-ivory": {
-        "settings": {
-          "background": "#F8F6F0",
-          "text": "#242424",
-          "button": "#2C0E11",
-          "button_label": "#FFFFFF",
-          "secondary_button": "#2C2F26",
-          "secondary_button_hover_label": "#FFFFFF",
-          "accent": "#B38B64",
-          "divider": "#B9BEC1"
-        }
-      },
-      "scheme-sangria": {
-        "settings": {
-          "background": "#2C0E11",
-          "text": "#FFFFFF",
-          "button": "#FFFFFF",
-          "button_label": "#2C0E11",
-          "secondary_button": "#FFFFFF",
-          "secondary_button_hover_label": "#2C0E11",
-          "accent": "#B38B64",
-          "divider": "#B9BEC1"
-        }
-      },
-      "scheme-olive": {
-        "settings": {
-          "background": "#2C2F26",
-          "text": "#FFFFFF",
-          "button": "#FFFFFF",
-          "button_label": "#2C2F26",
-          "secondary_button": "#FFFFFF",
-          "secondary_button_hover_label": "#2C2F26",
-          "accent": "#B38B64",
-          "divider": "#B9BEC1"
-        }
-      }
-    }
+    "pw_logo_width_mobile": 150
   },
   "presets": {
     "Pocketwatch": {
@@ -304,57 +254,7 @@
       "pw_color_silver": "#B9BEC1",
       "pw_use_master_logo": true,
       "pw_logo_width": 250,
-      "pw_logo_width_mobile": 150,
-      "color_schemes": {
-        "scheme-white": {
-          "settings": {
-            "background": "#FFFFFF",
-            "text": "#242424",
-            "button": "#2C0E11",
-            "button_label": "#FFFFFF",
-            "secondary_button": "#2C2F26",
-            "secondary_button_hover_label": "#FFFFFF",
-            "accent": "#B38B64",
-            "divider": "#B9BEC1"
-          }
-        },
-        "scheme-ivory": {
-          "settings": {
-            "background": "#F8F6F0",
-            "text": "#242424",
-            "button": "#2C0E11",
-            "button_label": "#FFFFFF",
-            "secondary_button": "#2C2F26",
-            "secondary_button_hover_label": "#FFFFFF",
-            "accent": "#B38B64",
-            "divider": "#B9BEC1"
-          }
-        },
-        "scheme-sangria": {
-          "settings": {
-            "background": "#2C0E11",
-            "text": "#FFFFFF",
-            "button": "#FFFFFF",
-            "button_label": "#2C0E11",
-            "secondary_button": "#FFFFFF",
-            "secondary_button_hover_label": "#2C0E11",
-            "accent": "#B38B64",
-            "divider": "#B9BEC1"
-          }
-        },
-        "scheme-olive": {
-          "settings": {
-            "background": "#2C2F26",
-            "text": "#FFFFFF",
-            "button": "#FFFFFF",
-            "button_label": "#2C2F26",
-            "secondary_button": "#FFFFFF",
-            "secondary_button_hover_label": "#2C2F26",
-            "accent": "#B38B64",
-            "divider": "#B9BEC1"
-          }
-        }
-      }
+      "pw_logo_width_mobile": 150
     }
   }
 }

@@ -6,7 +6,7 @@
   assign s = section.settings
 -%}
 <div
-  class="pw-section pw-image-links color-scheme-{{ s.color_scheme.id }}"
+  class="pw-section pw-image-links color-scheme-{{ s.color_scheme }}"
   style="--pw-pad-top: {{ s.padding_top }}px; --pw-pad-bottom: {{ s.padding_bottom }}px; --pw-cols: {{ s.columns_desktop }}; --pw-cols-mobile: {{ s.columns_mobile }}; --pw-tile-ratio: {{ s.image_ratio }};"
 >
   <div class="pw-container">
@@ -147,7 +147,7 @@
     { "type": "range", "id": "columns_desktop", "label": "Columns on desktop", "min": 2, "max": 4, "step": 1, "default": 4 },
     { "type": "select", "id": "columns_mobile", "label": "Columns on mobile", "options": [{ "value": "1", "label": "1" }, { "value": "2", "label": "2" }], "default": "2" },
     { "type": "select", "id": "image_ratio", "label": "Image shape", "options": [{ "value": "1", "label": "Square" }, { "value": "0.8", "label": "Portrait 4:5" }, { "value": "1.333", "label": "Landscape 4:3" }], "default": "1" },
-    { "type": "color_scheme", "id": "color_scheme", "label": "Colour scheme", "default": "scheme-white" },
+    { "type": "select", "id": "color_scheme", "label": "Colour scheme", "options": [{ "value": "scheme-white", "label": "White" }, { "value": "scheme-ivory", "label": "Ivory" }, { "value": "scheme-sangria", "label": "Sangria" }, { "value": "scheme-olive", "label": "Olive" }], "default": "scheme-white" },
     { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 56 },
     { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 56 }
   ],
