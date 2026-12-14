@@ -277,7 +277,7 @@
       },
       "name": "t:names.featured_collection",
       "settings": {
-        "collection": "all",
+        "collection": "pocket-watches",
         "layout_type": "grid",
         "carousel_on_mobile": false,
         "max_products": 4,
