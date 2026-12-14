@@ -225,7 +225,12 @@ h2,
 @media screen and (min-width: 750px) {
   .pw-header-logo {
     width: var(--pw-logo-width);
-    margin-block: 10px;
+    margin-block: 10px var(--pw-logo-menu-gap, 10px);
+  }
+
+  /* Uploaded logo image: same "Space between logo and menu" setting (10px is the default look). */
+  #header-component .header__row--top .header-logo:not(:has(.pw-header-logo)) {
+    margin-block-end: calc(var(--pw-logo-menu-gap, 10px) - 10px);
   }
 }
 

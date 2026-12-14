@@ -144,6 +144,17 @@
         "default": 150
       },
       {
+        "type": "range",
+        "id": "pw_logo_menu_gap",
+        "label": "Space between logo and menu",
+        "min": 0,
+        "max": 80,
+        "step": 2,
+        "unit": "px",
+        "default": 10,
+        "info": "Desktop, when the menu sits on the row below the logo."
+      },
+      {
         "type": "header",
         "content": "Colour schemes"
       },
