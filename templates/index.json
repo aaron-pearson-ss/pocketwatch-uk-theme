@@ -323,7 +323,7 @@
       "settings": {
         "image": "shopify://shop_images/Screenshot_2026-12-14_at_17.57.45.png",
         "show_placeholder": true,
-        "image_position": "left",
+        "image_position": "right",
         "eyebrow": "",
         "heading": "In your own words",
         "text": "<p>Add a message on the product page before you buy. Preview it on the case back, save it, and change it at any time before checkout.</p>",
