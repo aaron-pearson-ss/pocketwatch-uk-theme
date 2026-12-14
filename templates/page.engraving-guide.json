@@ -1,0 +1,129 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "breadcrumbs": {
+      "type": "pw-breadcrumbs",
+      "settings": {}
+    },
+    "intro": {
+      "type": "pw-rich-text",
+      "blocks": {},
+      "block_order": [],
+      "settings": {
+        "source": "page",
+        "heading": "Engraving guide",
+        "heading_is_h1": true,
+        "alignment": "left",
+        "color_scheme": "scheme-white",
+        "padding_top": 24,
+        "padding_bottom": 24
+      }
+    },
+    "how": {
+      "type": "pw-image-text",
+      "blocks": {
+        "s1": {
+          "type": "point",
+          "settings": {
+            "icon": "engrave",
+            "title": "1. Choose an eligible watch",
+            "text": "Look for Free diamond engraving under the price."
+          }
+        },
+        "s2": {
+          "type": "point",
+          "settings": {
+            "icon": "clock",
+            "title": "2. Add your message",
+            "text": "Up to six centred lines, previewed on the case back."
+          }
+        },
+        "s3": {
+          "type": "point",
+          "settings": {
+            "icon": "gift",
+            "title": "3. Save and add to basket",
+            "text": "Your words and lettering style travel with the order."
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "settings": {
+        "heading": "How it works",
+        "image_position": "left",
+        "show_placeholder": true,
+        "color_scheme": "scheme-ivory",
+        "button_label": "Shop engravable watches",
+        "button_link": "shopify://collections/all",
+        "button_style": "primary",
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    },
+    "faq": {
+      "type": "pw-rich-text",
+      "blocks": {
+        "q1": {
+          "type": "faq",
+          "settings": {
+            "question": "How many characters can I engrave?",
+            "answer": "<p>Placeholder: the engraving team to confirm. The editor shows the limit for each line as you type.</p>"
+          }
+        },
+        "q2": {
+          "type": "faq",
+          "settings": {
+            "question": "Which lettering styles are available?",
+            "answer": "<p>Placeholder: Classic serif and Script, pending confirmation of the production fonts.</p>"
+          }
+        },
+        "q3": {
+          "type": "faq",
+          "settings": {
+            "question": "How long does engraving take?",
+            "answer": "<p>Placeholder: add the agreed engraving lead time before dispatch.</p>"
+          }
+        },
+        "q4": {
+          "type": "faq",
+          "settings": {
+            "question": "Can I return an engraved watch?",
+            "answer": "<p>Placeholder: add the agreed returns wording for personalised items.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3",
+        "q4"
+      ],
+      "settings": {
+        "source": "custom",
+        "heading": "Questions",
+        "alignment": "left",
+        "color_scheme": "scheme-white",
+        "padding_top": 56,
+        "padding_bottom": 72
+      }
+    }
+  },
+  "order": [
+    "breadcrumbs",
+    "intro",
+    "how",
+    "faq"
+  ]
+}

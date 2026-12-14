@@ -1,0 +1,97 @@
+{%- doc -%}
+  Sits directly beneath the buy buttons: wishlist heart, accurate stock line and a delivery
+  information link. No countdown is shown: the merchant has not supplied a reliable cut-off,
+  fulfilment calendar, engraving lead time and destination rules.
+{%- enddoc -%}
+{%- liquid
+  assign product = closest.product
+  assign variant = product.selected_or_first_available_variant
+  assign delivery_url = block.settings.delivery_link | default: settings.pw_delivery_url
+  assign show_stock = false
+  if variant.available
+    if variant.inventory_management == blank or variant.inventory_quantity > 0
+      assign show_stock = true
+    endif
+  endif
+-%}
+<div class="pw-purchase-extras" {{ block.shopify_attributes }}>
+  <div class="pw-purchase-extras__row">
+    {%- if block.settings.show_stock -%}
+      <p class="pw-stock" data-pw-stock {% unless show_stock %}hidden{% endunless %}>
+        {% render 'pw-icon', icon: 'tick' %}
+        <span>{{ 'pocketwatch.product.in_stock' | t }}</span>
+      </p>
+    {%- endif -%}
+    {%- if block.settings.show_wishlist -%}
+      {% render 'pw-wishlist-button', product: product, style: 'text' %}
+    {%- endif -%}
+  </div>
+  {%- if delivery_url != blank and block.settings.delivery_text != blank -%}
+    <p class="pw-purchase-extras__delivery">
+      {% render 'pw-icon', icon: 'truck' %}
+      <a class="pw-link" href="{{ delivery_url }}">{{ block.settings.delivery_text | escape }}</a>
+    </p>
+  {%- endif -%}
+</div>
+
+{% stylesheet %}
+  .pw-purchase-extras {
+    display: grid;
+    gap: 6px;
+    margin-block-start: 4px;
+  }
+
+  .pw-purchase-extras__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px 16px;
+  }
+
+  .pw-stock {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    color: var(--pw-olive);
+    font-weight: 700;
+  }
+
+  .pw-stock[hidden] {
+    display: none;
+  }
+
+  .pw-stock svg,
+  .pw-purchase-extras__delivery svg {
+    width: 20px;
+    height: 20px;
+    flex: none;
+  }
+
+  .pw-stock svg {
+    stroke-width: 2;
+  }
+
+  .pw-purchase-extras__delivery {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    font-size: 15px;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Stock and delivery",
+  "tag": null,
+  "settings": [
+    { "type": "checkbox", "id": "show_stock", "label": "Show In stock when accurate", "default": true, "info": "Shows only for available variants with tracked stock above zero, or untracked stock." },
+    { "type": "checkbox", "id": "show_wishlist", "label": "Show wishlist", "default": true },
+    { "type": "text", "id": "delivery_text", "label": "Delivery link text", "default": "Delivery and engraving times" },
+    { "type": "url", "id": "delivery_link", "label": "Delivery link", "info": "Defaults to the delivery page in theme settings." }
+  ],
+  "presets": [{ "name": "Stock and delivery" }]
+}
+{% endschema %}

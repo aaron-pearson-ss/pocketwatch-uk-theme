@@ -70,6 +70,179 @@
     ]
   },
   {
+    "name": "Pocketwatch brand",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Brand colours from the Pocketwatch v2 guidelines. The master logo always stays Antique Gold #B38B64 and is never recoloured by these settings."
+      },
+      {
+        "type": "color",
+        "id": "pw_color_charcoal",
+        "label": "Charcoal (text, icons, prices)",
+        "default": "#242424"
+      },
+      {
+        "type": "color",
+        "id": "pw_color_sangria",
+        "label": "Dark Sangria (primary actions)",
+        "default": "#2C0E11"
+      },
+      {
+        "type": "color",
+        "id": "pw_color_olive",
+        "label": "Espresso Olive (secondary actions, footer)",
+        "default": "#2C2F26"
+      },
+      {
+        "type": "color",
+        "id": "pw_color_gold",
+        "label": "Antique Gold (decorative accents)",
+        "default": "#B38B64"
+      },
+      {
+        "type": "color",
+        "id": "pw_color_ivory",
+        "label": "Warm ivory (engraving panel)",
+        "default": "#F8F6F0"
+      },
+      {
+        "type": "color",
+        "id": "pw_color_silver",
+        "label": "Platinum silver (dividers)",
+        "default": "#B9BEC1"
+      },
+      {
+        "type": "header",
+        "content": "Logo"
+      },
+      {
+        "type": "checkbox",
+        "id": "pw_use_master_logo",
+        "label": "Use master SVG logo in header",
+        "default": true,
+        "info": "Renders assets/pocketwatch-logo.svg inline. Untick only to use the image logo above."
+      },
+      {
+        "type": "range",
+        "id": "pw_logo_width",
+        "label": "Logo width on desktop",
+        "min": 180,
+        "max": 320,
+        "step": 10,
+        "unit": "px",
+        "default": 250
+      },
+      {
+        "type": "range",
+        "id": "pw_logo_width_mobile",
+        "label": "Logo width on mobile",
+        "min": 150,
+        "max": 260,
+        "step": 10,
+        "unit": "px",
+        "default": 220
+      },
+      {
+        "type": "header",
+        "content": "Colour schemes"
+      },
+      {
+        "type": "color_scheme_group",
+        "id": "color_schemes",
+        "definition": [
+          {
+            "type": "color",
+            "id": "background",
+            "label": "Background",
+            "default": "#FFFFFF"
+          },
+          {
+            "type": "color",
+            "id": "text",
+            "label": "Text",
+            "default": "#242424"
+          },
+          {
+            "type": "color",
+            "id": "button",
+            "label": "Primary button",
+            "default": "#2C0E11"
+          },
+          {
+            "type": "color",
+            "id": "button_label",
+            "label": "Primary button label",
+            "default": "#FFFFFF"
+          },
+          {
+            "type": "color",
+            "id": "secondary_button",
+            "label": "Secondary button outline and label",
+            "default": "#2C2F26"
+          },
+          {
+            "type": "color",
+            "id": "secondary_button_hover_label",
+            "label": "Secondary button hover label",
+            "default": "#FFFFFF"
+          },
+          {
+            "type": "color",
+            "id": "accent",
+            "label": "Decorative accent",
+            "default": "#B38B64"
+          },
+          {
+            "type": "color",
+            "id": "divider",
+            "label": "Dividers",
+            "default": "#B9BEC1"
+          }
+        ],
+        "role": {
+          "background": {
+            "solid": "background",
+            "gradient": "background"
+          },
+          "text": "text",
+          "primary_button": "button",
+          "on_primary_button": "button_label",
+          "primary_button_border": "button",
+          "secondary_button": "background",
+          "on_secondary_button": "secondary_button",
+          "secondary_button_border": "secondary_button",
+          "icons": "text",
+          "links": "text"
+        }
+      },
+      {
+        "type": "header",
+        "content": "Wishlist"
+      },
+      {
+        "type": "url",
+        "id": "pw_wishlist_url",
+        "label": "Wishlist page",
+        "info": "Create a page using the page.wishlist template, then select it here."
+      },
+      {
+        "type": "header",
+        "content": "Delivery and service"
+      },
+      {
+        "type": "url",
+        "id": "pw_delivery_url",
+        "label": "Delivery information page"
+      },
+      {
+        "type": "url",
+        "id": "pw_engraving_guide_url",
+        "label": "Engraving guide page"
+      }
+    ]
+  },
+  {
     "name": "t:names.typography",
     "settings": [
       {

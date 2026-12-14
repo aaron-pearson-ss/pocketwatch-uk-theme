@@ -1,0 +1,223 @@
+{%- comment -%}
+  Below the gallery and buy column: full description, delivery and returns, guarantee and
+  the Specifications table. Specs come from the native vendor and SKU, then `custom`
+  product metafields from the import (see the data dictionary). Blank rows are hidden,
+  explicit Yes/No values are kept, and units are shown once.
+{%- endcomment -%}
+{%- liquid
+  assign product = closest.product | default: product
+  assign mf = product.metafields.custom
+  assign variant = product.selected_or_first_available_variant
+  assign yes = 'pocketwatch.product.yes' | t
+  assign no = 'pocketwatch.product.no' | t
+-%}
+
+{%- capture spec_rows -%}
+  {%- if product.vendor != blank -%}<tr><th scope="row">Brand</th><td>{{ product.vendor | escape }}</td></tr>{%- endif -%}
+  {%- if variant.sku != blank -%}<tr><th scope="row">Model</th><td data-pw-sku>{{ variant.sku | escape }}</td></tr>{%- endif -%}
+  {%- if mf.case_style != blank -%}<tr><th scope="row">Case style</th><td>{{ mf.case_style.value | escape }}</td></tr>{%- endif -%}
+  {%- if mf.case_material != blank -%}<tr><th scope="row">Material</th><td>{{ mf.case_material.value | escape }}</td></tr>{%- endif -%}
+  {%- if mf.case_colour != blank -%}<tr><th scope="row">Finish</th><td>{{ mf.case_colour.value | join: ', ' | escape }}</td></tr>{%- endif -%}
+  {%- if mf.case_diameter != blank -%}<tr><th scope="row">Case diameter</th><td>{{ mf.case_diameter.value.value }} {{ mf.case_diameter.value.unit | replace: 'MILLIMETERS', 'mm' | replace: 'CENTIMETERS', 'cm' | downcase }}</td></tr>{%- endif -%}
+  {%- if mf.case_thickness != blank -%}<tr><th scope="row">Case thickness</th><td>{{ mf.case_thickness.value.value }} {{ mf.case_thickness.value.unit | replace: 'MILLIMETERS', 'mm' | replace: 'CENTIMETERS', 'cm' | downcase }}</td></tr>{%- endif -%}
+  {%- if mf.case_back != blank -%}<tr><th scope="row">Case back</th><td>{{ mf.case_back.value | escape }}</td></tr>{%- endif -%}
+  {%- if mf.movement_detail != blank -%}
+    <tr><th scope="row">Movement</th><td>{{ mf.movement_detail.value | escape }}</td></tr>
+  {%- elsif mf.movement != blank -%}
+    <tr><th scope="row">Movement</th><td>{{ mf.movement.value | escape }}</td></tr>
+  {%- endif -%}
+  {%- if mf.dial_colour != blank -%}<tr><th scope="row">Dial colour</th><td>{{ mf.dial_colour.value | escape }}</td></tr>{%- endif -%}
+  {%- if mf.dial_style != blank -%}<tr><th scope="row">Dial style</th><td>{{ mf.dial_style.value | join: ', ' | escape }}</td></tr>{%- endif -%}
+  {%- if mf.numerals != blank -%}<tr><th scope="row">Numerals</th><td>{{ mf.numerals.value | join: ', ' | escape }}</td></tr>{%- endif -%}
+  {%- if mf.winder_position != blank -%}<tr><th scope="row">Crown position</th><td>{{ mf.winder_position.value | escape }}</td></tr>{%- endif -%}
+  {%- if mf.features != blank -%}<tr><th scope="row">Features</th><td>{{ mf.features.value | escape }}</td></tr>{%- endif -%}
+  {%- if mf.chain_included != blank -%}<tr><th scope="row">Chain included</th><td>{% if mf.chain_included.value %}{{ yes }}{% else %}{{ no }}{% endif %}</td></tr>{%- endif -%}
+  {%- if mf.chain_included.value and mf.chain_type != blank -%}<tr><th scope="row">Chain</th><td>{{ mf.chain_type.value | escape }}</td></tr>{%- endif -%}
+  {%- if mf.chain_length != blank -%}<tr><th scope="row">Chain length</th><td>{{ mf.chain_length.value | escape }}</td></tr>{%- endif -%}
+  {%- if mf.dimensions != blank -%}
+    {%- assign dim_lines = mf.dimensions.value | newline_to_br | split: '<br />' -%}
+    {%- for line in dim_lines -%}
+      {%- assign line = line | strip -%}
+      {%- if line contains ':' -%}
+        {%- assign label = line | split: ':' | first | strip -%}
+        {%- assign value = line | remove_first: label | remove_first: ':' | strip -%}
+        {%- if value != blank -%}<tr><th scope="row">{{ label | escape }}</th><td>{{ value | escape }}</td></tr>{%- endif -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endif -%}
+  {%- if mf.engraving_enabled.value == true -%}
+    <tr><th scope="row">Engraving</th><td>{% if mf.engraving_area != blank %}{{ mf.engraving_area.value | join: ', ' | escape }}, {% endif %}{{ section.settings.engraving_value | escape }}</td></tr>
+  {%- elsif mf.engraving_enabled != blank -%}
+    <tr><th scope="row">Engraving</th><td>{{ no }}</td></tr>
+  {%- endif -%}
+  {%- if section.settings.show_rrp and mf.rrp != blank -%}<tr><th scope="row">{{ 'pocketwatch.product.rrp' | t }}</th><td>{{ mf.rrp.value | money }}</td></tr>{%- endif -%}
+{%- endcapture -%}
+
+<div
+  class="pw-section pw-product-details color-scheme-{{ section.settings.color_scheme.id }}"
+  style="--pw-pad-top: {{ section.settings.padding_top }}px; --pw-pad-bottom: {{ section.settings.padding_bottom }}px;"
+>
+  <div class="pw-container pw-product-details__grid">
+    <div class="pw-product-details__text">
+      <h2 id="description">{{ section.settings.description_heading | escape }}</h2>
+      {%- if product.description != blank -%}
+        <div class="pw-rte rte">{{ product.description }}</div>
+      {%- endif -%}
+
+      {%- for block in section.blocks -%}
+        {%- case block.type -%}
+          {%- when 'disclosure' -%}
+            {%- liquid
+              assign body = block.settings.text
+              if block.settings.page != blank
+                assign body = block.settings.page.content
+              endif
+            -%}
+            {%- if body != blank -%}
+              <details class="pw-disclosure" {{ block.shopify_attributes }}>
+                <summary>{{ block.settings.heading | escape }}</summary>
+                <div class="pw-rte rte">{{ body }}</div>
+              </details>
+            {%- endif -%}
+          {%- when '@app' -%}
+            {% render block %}
+        {%- endcase -%}
+      {%- endfor -%}
+    </div>
+
+    {%- if spec_rows != blank -%}
+      <div class="pw-product-details__specs" id="specifications">
+        <h2>{{ 'pocketwatch.product.specifications' | t }}</h2>
+        <table class="pw-spec-table">
+          <caption class="pw-visually-hidden">{{ 'pocketwatch.product.specifications' | t }}: {{ product.title | escape }}</caption>
+          <tbody>
+            {{ spec_rows }}
+          </tbody>
+        </table>
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+{% stylesheet %}
+  .pw-product-details {
+    border-block-start: 1px solid color-mix(in srgb, var(--pw-silver) 70%, white);
+  }
+
+  .pw-product-details__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  @media screen and (min-width: 990px) {
+    .pw-product-details__grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 8%;
+    }
+  }
+
+  .pw-product-details h2 {
+    margin: 0 0 20px;
+    text-transform: uppercase;
+    scroll-margin-top: calc(var(--header-height, 120px) + 16px);
+  }
+
+  .pw-product-details__specs {
+    scroll-margin-top: calc(var(--header-height, 120px) + 16px);
+  }
+
+  .pw-spec-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    font-size: 15px;
+  }
+
+  .pw-spec-table th,
+  .pw-spec-table td {
+    padding: 11px 0;
+    border-block-end: 1px solid color-mix(in srgb, var(--pw-silver) 75%, white);
+    text-align: start;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+  }
+
+  .pw-spec-table th {
+    width: 44%;
+    padding-inline-end: 16px;
+    font-weight: 400;
+    color: rgb(var(--pw-charcoal-rgb) / 0.8);
+  }
+
+  .pw-spec-table td {
+    color: var(--pw-charcoal);
+  }
+
+  .pw-disclosure {
+    border-block-end: 1px solid color-mix(in srgb, var(--pw-silver) 75%, white);
+  }
+
+  .pw-disclosure:first-of-type {
+    border-block-start: 1px solid color-mix(in srgb, var(--pw-silver) 75%, white);
+    margin-block-start: 24px;
+  }
+
+  .pw-disclosure summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 52px;
+    cursor: pointer;
+    list-style: none;
+    font-family: var(--font-subheading--family);
+    font-weight: 500;
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .pw-disclosure summary::after {
+    content: '+';
+    font-size: 20px;
+    font-weight: 400;
+  }
+
+  .pw-disclosure[open] summary::after {
+    content: '–';
+  }
+
+  .pw-disclosure .rte {
+    padding-block-end: 16px;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Description and specs",
+  "tag": "section",
+  "class": "pw-product-details-section",
+  "enabled_on": { "templates": ["product"] },
+  "settings": [
+    { "type": "text", "id": "description_heading", "label": "Description heading", "default": "The finer details" },
+    { "type": "text", "id": "engraving_value", "label": "Engraving row text", "default": "free diamond engraving" },
+    { "type": "checkbox", "id": "show_rrp", "label": "Show RRP row", "default": false, "info": "Only enable once custom.rrp values are confirmed as genuine RRPs." },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Colour scheme", "default": "scheme-white" },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 48 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 48 }
+  ],
+  "blocks": [
+    {
+      "type": "disclosure",
+      "name": "Expandable row",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Delivery and returns" },
+        { "type": "richtext", "id": "text", "label": "Text" },
+        { "type": "page", "id": "page", "label": "Or show a page", "info": "Keeps delivery, returns and guarantee wording in one place." }
+      ]
+    },
+    { "type": "@app" }
+  ],
+  "presets": [{ "name": "Description and specs" }]
+}
+{% endschema %}

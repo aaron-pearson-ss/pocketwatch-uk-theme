@@ -1,0 +1,53 @@
+{%- doc -%}
+  Responsive <picture> with an optional separate mobile crop and focal points.
+
+  @param {object} image - Desktop image
+  @param {object} [mobile_image] - Mobile image (falls back to image)
+  @param {string} [sizes] - sizes attribute
+  @param {boolean} [eager] - true for the first visible image (fetchpriority high)
+  @param {string} [class] - Class for the img
+  @param {string} [alt] - Alt text override
+
+  @example
+  {% render 'pw-responsive-image', image: section.settings.image, mobile_image: section.settings.image_mobile, eager: true %}
+{%- enddoc -%}
+{%- liquid
+  assign desktop = image
+  assign mobile = mobile_image | default: image
+  assign alt_text = alt | default: desktop.alt | default: mobile.alt | escape
+  assign widths = '375, 550, 750, 1100, 1500, 1920, 2400, 2880'
+  if eager
+    assign loading = 'eager'
+    assign priority = 'high'
+  else
+    assign loading = 'lazy'
+    assign priority = 'auto'
+  endif
+  assign focal_desktop = desktop.presentation.focal_point | default: 'center'
+  assign focal_mobile = mobile.presentation.focal_point | default: focal_desktop
+-%}
+<picture class="pw-picture">
+  {%- if mobile_image != blank -%}
+    <source
+      media="(max-width: 749px)"
+      srcset="{{ mobile | image_url: width: 375 }} 375w, {{ mobile | image_url: width: 750 }} 750w, {{ mobile | image_url: width: 1100 }} 1100w, {{ mobile | image_url: width: 1500 }} 1500w"
+      sizes="100vw"
+      width="{{ mobile.width }}"
+      height="{{ mobile.height }}"
+    >
+  {%- endif -%}
+  {{
+    desktop
+    | image_url: width: 2880
+    | image_tag:
+      widths: widths,
+      sizes: sizes,
+      loading: loading,
+      fetchpriority: priority,
+      alt: alt_text,
+      class: class,
+      style: '--pw-focal-desktop: [d]; --pw-focal-mobile: [m];'
+    | replace: '[d]', focal_desktop
+    | replace: '[m]', focal_mobile
+  }}
+</picture>

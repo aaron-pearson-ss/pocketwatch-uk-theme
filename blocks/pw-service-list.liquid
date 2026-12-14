@@ -1,0 +1,82 @@
+{%- doc -%}
+  Short verified service promises with simple icons. Leave an item's title empty to hide it.
+  Only list promises the business has confirmed.
+{%- enddoc -%}
+<ul class="pw-service-list" role="list" {{ block.shopify_attributes }}>
+  {%- for i in (1..3) -%}
+    {%- liquid
+      assign t_key = 'item_' | append: i | append: '_title'
+      assign d_key = 'item_' | append: i | append: '_text'
+      assign i_key = 'item_' | append: i | append: '_icon'
+    -%}
+    {%- if block.settings[t_key] != blank -%}
+      <li>
+        {% render 'pw-icon', icon: block.settings[i_key] %}
+        <span>
+          <strong>{{ block.settings[t_key] | escape }}</strong>
+          {%- if block.settings[d_key] != blank -%}
+            <small>{{ block.settings[d_key] | escape }}</small>
+          {%- endif -%}
+        </span>
+      </li>
+    {%- endif -%}
+  {%- endfor -%}
+</ul>
+
+{% stylesheet %}
+  .pw-service-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 0;
+    margin: 8px 0 0;
+    padding: 14px 0;
+    list-style: none;
+    border-block: 1px solid color-mix(in srgb, var(--pw-silver) 70%, white);
+  }
+
+  .pw-service-list li {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    padding: 4px 12px 4px 0;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+
+  .pw-service-list svg {
+    width: 24px;
+    height: 24px;
+    flex: none;
+    color: var(--pw-olive);
+  }
+
+  .pw-service-list strong {
+    display: block;
+    font-weight: 700;
+  }
+
+  .pw-service-list small {
+    display: block;
+    font-size: 13px;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Service promises",
+  "tag": null,
+  "settings": [
+    { "type": "paragraph", "content": "Only list promises the business has verified. Placeholder wording must be confirmed before launch." },
+    { "type": "select", "id": "item_1_icon", "label": "Item 1 icon", "options": [{"value":"truck","label":"Delivery"},{"value":"gift","label":"Gift"},{"value":"shield","label":"Guarantee"},{"value":"return","label":"Returns"},{"value":"engrave","label":"Engraving"},{"value":"box","label":"Box"}], "default": "truck" },
+    { "type": "text", "id": "item_1_title", "label": "Item 1 title", "default": "Free UK delivery" },
+    { "type": "text", "id": "item_1_text", "label": "Item 1 detail", "default": "Standard service" },
+    { "type": "select", "id": "item_2_icon", "label": "Item 2 icon", "options": [{"value":"truck","label":"Delivery"},{"value":"gift","label":"Gift"},{"value":"shield","label":"Guarantee"},{"value":"return","label":"Returns"},{"value":"engrave","label":"Engraving"},{"value":"box","label":"Box"}], "default": "gift" },
+    { "type": "text", "id": "item_2_title", "label": "Item 2 title", "default": "Gift box included" },
+    { "type": "text", "id": "item_2_text", "label": "Item 2 detail", "default": "Presentation box" },
+    { "type": "select", "id": "item_3_icon", "label": "Item 3 icon", "options": [{"value":"truck","label":"Delivery"},{"value":"gift","label":"Gift"},{"value":"shield","label":"Guarantee"},{"value":"return","label":"Returns"},{"value":"engrave","label":"Engraving"},{"value":"box","label":"Box"}], "default": "shield" },
+    { "type": "text", "id": "item_3_title", "label": "Item 3 title", "default": "Guarantee" },
+    { "type": "text", "id": "item_3_text", "label": "Item 3 detail", "default": "Manufacturer-backed" }
+  ],
+  "presets": [{ "name": "Service promises" }]
+}
+{% endschema %}

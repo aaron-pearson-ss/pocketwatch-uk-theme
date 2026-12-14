@@ -332,8 +332,11 @@ export class CartItemsComponent extends createViewEventElement(Component) {
         sectionRenderer.abortRender(sectionId);
       }
 
+      // Pocketwatch: update by line item key so two of the same watch with different
+      // engravings stay independent. Falls back to the line index if no key is present.
+      const lineKey = this.refs.cartItemRows[line - 1]?.dataset.key ?? '';
       const body = JSON.stringify({
-        line: line,
+        ...(lineKey ? { id: lineKey } : { line: line }),
         quantity: quantity,
         sections: Array.from(sectionsToUpdate).join(','),
         sections_url: window.location.pathname,

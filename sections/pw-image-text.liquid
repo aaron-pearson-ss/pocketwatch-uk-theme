@@ -1,0 +1,176 @@
+{%- comment -%}
+  Photograph paired with a short explanation, for "In your own words" (complimentary engraving)
+  and the heritage section. Optional blocks: text, link, service point, app.
+  Review and brand blocks disappear cleanly when their app is disconnected.
+{%- endcomment -%}
+{%- assign s = section.settings -%}
+<div
+  class="pw-section pw-image-text pw-image-text--image-{{ s.image_position }} color-scheme-{{ s.color_scheme.id }}"
+  style="--pw-pad-top: {{ s.padding_top }}px; --pw-pad-bottom: {{ s.padding_bottom }}px;"
+>
+  <div class="pw-container pw-image-text__grid">
+    {%- if s.image != blank or s.show_placeholder -%}
+      <div class="pw-image-text__media">
+        {%- if s.image != blank -%}
+          {% render 'pw-responsive-image', image: s.image, mobile_image: s.image_mobile, sizes: '(min-width: 990px) 50vw, 100vw', class: 'pw-image-text__img' %}
+        {%- else -%}
+          {{ 'image' | placeholder_svg_tag: 'pw-image-text__img pw-image-text__img--placeholder' }}
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    <div class="pw-image-text__content">
+      {%- if s.eyebrow != blank -%}<p class="pw-eyebrow">{{ s.eyebrow | escape }}</p>{%- endif -%}
+      {%- if s.heading != blank -%}<h2 class="pw-image-text__heading">{{ s.heading | escape }}</h2>{%- endif -%}
+      {%- if s.text != blank -%}<div class="pw-rte pw-image-text__text">{{ s.text }}</div>{%- endif -%}
+
+      {%- assign points = section.blocks | where: 'type', 'point' -%}
+      {%- if points.size > 0 -%}
+        <ul class="pw-image-text__points" role="list">
+          {%- for block in points -%}
+            <li {{ block.shopify_attributes }}>
+              {% render 'pw-icon', icon: block.settings.icon %}
+              <span><strong>{{ block.settings.title | escape }}</strong>{% if block.settings.text != blank %} {{ block.settings.text | escape }}{% endif %}</span>
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+
+      {%- for block in section.blocks -%}
+        {%- if block.type == '@app' -%}
+          <div class="pw-image-text__app">{% render block %}</div>
+        {%- endif -%}
+      {%- endfor -%}
+
+      {%- if s.button_label != blank and s.button_link != blank -%}
+        <a class="pw-button{% if s.button_style == 'secondary' %} pw-button--secondary{% endif %}" href="{{ s.button_link }}">{{ s.button_label | escape }}</a>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% stylesheet %}
+  .pw-image-text__grid {
+    display: grid;
+    gap: 28px;
+    align-items: center;
+  }
+
+  @media screen and (min-width: 990px) {
+    .pw-image-text__grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 72px;
+    }
+
+    .pw-image-text--image-right .pw-image-text__media {
+      order: 2;
+    }
+  }
+
+  .pw-image-text__media {
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: var(--pw-ivory);
+  }
+
+  .pw-image-text__img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--pw-focal-desktop, center);
+  }
+
+  .pw-image-text__content {
+    max-width: 520px;
+  }
+
+  .pw-image-text__heading {
+    margin: 0 0 16px;
+    text-transform: uppercase;
+  }
+
+  .pw-image-text__text {
+    margin-block-end: 24px;
+  }
+
+  .pw-image-text__points {
+    display: grid;
+    gap: 12px;
+    margin: 0 0 28px;
+    padding: 0;
+    list-style: none;
+  }
+
+  .pw-image-text__points li {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .pw-image-text__points svg {
+    flex: none;
+    width: 24px;
+    height: 24px;
+    color: var(--pw-accent, var(--pw-gold));
+  }
+
+  .pw-image-text__app:empty {
+    display: none;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Image with text",
+  "tag": "section",
+  "class": "pw-image-text-section",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "image_picker", "id": "image_mobile", "label": "Mobile image" },
+    { "type": "checkbox", "id": "show_placeholder", "label": "Show placeholder when no image", "default": true },
+    { "type": "select", "id": "image_position", "label": "Image position", "options": [{ "value": "left", "label": "Left" }, { "value": "right", "label": "Right" }], "default": "left" },
+    { "type": "text", "id": "eyebrow", "label": "Small label" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "In your own words" },
+    { "type": "richtext", "id": "text", "label": "Text" },
+    { "type": "text", "id": "button_label", "label": "Button label" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "select", "id": "button_style", "label": "Button style", "options": [{ "value": "primary", "label": "Primary" }, { "value": "secondary", "label": "Secondary outline" }], "default": "secondary" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Colour scheme", "default": "scheme-ivory" },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 64 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 64 }
+  ],
+  "blocks": [
+    {
+      "type": "point",
+      "name": "Service point",
+      "settings": [
+        { "type": "select", "id": "icon", "label": "Icon", "options": [{"value":"engrave","label":"Engraving"},{"value":"truck","label":"Delivery"},{"value":"gift","label":"Gift"},{"value":"shield","label":"Guarantee"},{"value":"return","label":"Returns"},{"value":"clock","label":"Time"},{"value":"pin","label":"Location"}], "default": "engrave" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Verified promise" },
+        { "type": "text", "id": "text", "label": "Detail" }
+      ]
+    },
+    { "type": "@app" }
+  ],
+  "presets": [
+    {
+      "name": "Complimentary engraving",
+      "settings": {
+        "heading": "In your own words",
+        "text": "<p>Every eligible watch includes free diamond engraving on the case. Look for the Free diamond engraving panel on the product page, choose Add your message and preview up to six lines before you add the watch to your basket.</p>",
+        "button_label": "Shop engravable watches"
+      }
+    },
+    {
+      "name": "Heritage and service",
+      "settings": {
+        "eyebrow": "Pocketwatch",
+        "heading": "Established in 1979",
+        "image_position": "right",
+        "color_scheme": "scheme-white",
+        "text": "<p>Placeholder: a short, verified paragraph about the business and its experience with pocket watches.</p>"
+      }
+    }
+  ]
+}
+{% endschema %}

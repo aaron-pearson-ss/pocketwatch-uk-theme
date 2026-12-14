@@ -1,0 +1,465 @@
+{%- comment -%}
+  Free diamond engraving: always-visible offer panel and accessible message editor.
+
+  Place directly beneath the price and essential variant pickers, above chain selection,
+  quantity and Add to basket. Writes line item properties into the main product form
+  through the `form` attribute, so nothing is submitted until an engraving is saved.
+
+  Per-product profile (metafields, namespace `custom`):
+  - engraving_enabled (boolean)            eligibility; falls back to the block's tag rule
+  - engraving_line_limits (list.number_integer) characters per line, top to bottom
+  - engraving_max_lines (number_integer)   number of lines offered (1–6)
+  - engraving_area (list.single_line_text) from the product import; picks the supporting line
+  - engraving_surface (single_line_text)   optional exact supporting line override
+  - engraving_fonts (list.single_line_text) lettering labels allowed for this watch
+  - engraving_preview_image (file_reference) blank case-back photo for this watch only
+  - engraving_text_x / engraving_text_y / engraving_text_width (number_decimal, %)
+  Variant overrides: variant.metafields.custom.engraving_enabled, engraving_line_limits.
+{%- endcomment -%}
+{%- liquid
+  assign product = closest.product
+  assign bs = block.settings
+  assign mf = product.metafields.custom
+
+  # Product eligibility
+  assign product_eligible = false
+  if mf.engraving_enabled != blank
+    assign product_eligible = mf.engraving_enabled.value
+  elsif bs.fallback_tag != blank and product.tags contains bs.fallback_tag
+    assign product_eligible = true
+  endif
+
+  if product == blank
+    assign product_eligible = true
+  endif
+
+  # Line limits
+  assign limits_csv = bs.line_limits | default: '8,14,19,19,14,8' | remove: ' '
+  if mf.engraving_line_limits != blank
+    assign limits_csv = mf.engraving_line_limits.value | join: ','
+  endif
+  assign max_lines = 6
+  if mf.engraving_max_lines != blank
+    assign max_lines = mf.engraving_max_lines.value | at_most: 6 | at_least: 1
+  endif
+
+  # Copy: product override, then the engraving area from the import, then the default
+  assign supporting_copy = bs.supporting_copy
+  assign area_text = mf.engraving_area.value | join: ' '
+  if area_text contains 'Front' and area_text contains 'Back' and bs.supporting_copy_front_back != blank
+    assign supporting_copy = bs.supporting_copy_front_back
+  endif
+  if mf.engraving_surface != blank
+    assign supporting_copy = mf.engraving_surface.value
+  endif
+
+  # Preview positioning
+  assign preview_image = mf.engraving_preview_image.value
+  assign text_x = bs.text_x
+  assign text_y = bs.text_y
+  assign text_width = bs.text_width
+  if mf.engraving_text_x != blank
+    assign text_x = mf.engraving_text_x.value
+  endif
+  if mf.engraving_text_y != blank
+    assign text_y = mf.engraving_text_y.value
+  endif
+  if mf.engraving_text_width != blank
+    assign text_width = mf.engraving_text_width.value
+  endif
+
+  # Fonts
+  assign allowed_fonts = mf.engraving_fonts.value
+  assign form_id = 'BuyButtons-ProductForm-' | append: section.id
+  assign dialog_id = 'PwEngraving-' | append: block.id
+  assign heading_id = 'PwEngravingHeading-' | append: block.id
+  assign selected_variant = product.selected_or_first_available_variant
+-%}
+
+{%- if product_eligible -%}
+  <pw-engraving
+    class="pw-engrave"
+    data-form-id="{{ form_id }}"
+    data-product-id="{{ product.id }}"
+    data-replace-label="{{ 'pocketwatch.engraving.replace' | t | escape }}"
+    data-keep-label="{{ 'pocketwatch.engraving.keep_message' | t | escape }}"
+    data-remove-label="{{ 'pocketwatch.engraving.remove_confirm' | t | escape }}"
+    data-keep-engraving-label="{{ 'pocketwatch.engraving.keep_engraving' | t | escape }}"
+    {{ block.shopify_attributes }}
+  >
+    {%- capture pw_default_punct %} .,'’&-!?/:(){% endcapture -%}
+    <script type="application/json" data-pw-engraving-config>
+      {
+        "limits": [{{ limits_csv }}],
+        "maxLines": {{ max_lines }},
+        "punctuation": {% if bs.allowed_punctuation != blank %}{{ bs.allowed_punctuation | json }}{% else %}{{ pw_default_punct | append: '"“”+#' | json }}{% endif %},
+        "selectedVariant": {{ selected_variant.id | json }},
+        "variants": {
+          {%- for variant in product.variants -%}
+            {%- liquid
+              assign v_eligible = true
+              if variant.metafields.custom.engraving_enabled != blank
+                assign v_eligible = variant.metafields.custom.engraving_enabled.value
+              endif
+            -%}
+            "{{ variant.id }}": {
+              "eligible": {{ v_eligible | json }},
+              "available": {{ variant.available | json }},
+              "limits": {% if variant.metafields.custom.engraving_line_limits != blank %}[{{ variant.metafields.custom.engraving_line_limits.value | join: ',' }}]{% else %}null{% endif %}
+            }{% unless forloop.last %},{% endunless %}
+          {%- endfor -%}
+        },
+        "occasions": [
+          {%- assign first_occasion = true -%}
+          {%- for i in (1..4) -%}
+            {%- assign name_key = 'occasion_' | append: i | append: '_name' -%}
+            {%- assign lines_key = 'occasion_' | append: i | append: '_lines' -%}
+            {%- if bs[name_key] != blank -%}
+              {%- unless first_occasion %},{% endunless -%}
+              {%- assign first_occasion = false -%}
+              { "name": {{ bs[name_key] | json }}, "lines": {{ bs[lines_key] | newline_to_br | split: '<br />' | json }} }
+            {%- endif -%}
+          {%- endfor -%}
+        ],
+        "strings": {
+          "add": {{ 'pocketwatch.engraving.add' | t | json }},
+          "edit": {{ 'pocketwatch.engraving.edit' | t | json }},
+          "lineLabel": {{ 'pocketwatch.engraving.line_label' | t | json }},
+          "count": {{ 'pocketwatch.engraving.count' | t | json }},
+          "tooLong": {{ 'pocketwatch.engraving.too_long' | t | json }},
+          "pastedTooLong": {{ 'pocketwatch.engraving.pasted_too_long' | t | json }},
+          "badChars": {{ 'pocketwatch.engraving.bad_chars' | t | json }},
+          "noFit": {{ 'pocketwatch.engraving.no_fit' | t | json }},
+          "blank": {{ 'pocketwatch.engraving.blank' | t | json }},
+          "overwrite": {{ 'pocketwatch.engraving.overwrite' | t | json }},
+          "confirmRemove": {{ 'pocketwatch.engraving.confirm_remove' | t | json }},
+          "saved": {{ 'pocketwatch.engraving.saved_status' | t | json }},
+          "removed": {{ 'pocketwatch.engraving.removed_status' | t | json }},
+          "variantIneligible": {{ 'pocketwatch.engraving.variant_ineligible' | t | json }},
+          "variantRecheck": {{ 'pocketwatch.engraving.variant_recheck' | t | json }},
+          "unavailable": {{ 'pocketwatch.engraving.unavailable' | t | json }},
+          "fixBeforeAdding": {{ 'pocketwatch.engraving.fix_before_adding' | t | json }}
+        }
+      }
+    </script>
+
+    <div class="pw-engrave__panel" role="group" aria-labelledby="{{ heading_id }}">
+      <h2 class="pw-engrave__heading" id="{{ heading_id }}">{{ bs.heading | escape }}</h2>
+      <p class="pw-engrave__copy">{{ supporting_copy | escape }}</p>
+
+      <div class="pw-engrave__saved" data-saved hidden>
+        <p class="pw-engrave__saved-label">
+          {{ 'pocketwatch.engraving.your_engraving' | t }} · <span data-saved-font></span>
+        </p>
+        <p class="pw-engrave__saved-text" data-saved-text></p>
+      </div>
+
+      <p class="pw-engrave__notice" data-variant-message role="alert" hidden></p>
+
+      <div class="pw-engrave__actions">
+        <button
+          type="button"
+          class="pw-button pw-button--secondary pw-engrave__open"
+          aria-haspopup="dialog"
+          aria-controls="{{ dialog_id }}"
+          data-open
+        >
+          {{ 'pocketwatch.engraving.add' | t }}
+        </button>
+        <button type="button" class="pw-text-button pw-engrave__remove" data-remove hidden>
+          {{ 'pocketwatch.engraving.remove' | t }}
+        </button>
+      </div>
+      <p class="pw-visually-hidden" role="status" aria-live="polite" data-status></p>
+    </div>
+
+    {%- comment -%} Disabled until a valid engraving is saved, so no stale fields are ever submitted. {%- endcomment -%}
+    <input type="hidden" form="{{ form_id }}" name="properties[Engraving]" value="" disabled data-prop-message>
+    <input type="hidden" form="{{ form_id }}" name="properties[Engraving font]" value="" disabled data-prop-font>
+    <input type="hidden" form="{{ form_id }}" name="properties[_Engraving layout]" value="" disabled data-prop-layout>
+
+    <dialog
+      class="pw-engrave-dialog"
+      id="{{ dialog_id }}"
+      aria-labelledby="{{ dialog_id }}-title"
+      data-dialog
+    >
+      <div class="pw-engrave-dialog__inner">
+        <div class="pw-engrave-dialog__top">
+          <p class="pw-eyebrow">{{ 'pocketwatch.engraving.eyebrow' | t }}</p>
+          <button type="button" class="pw-engrave-dialog__close" data-close aria-label="{{ 'pocketwatch.engraving.close' | t }}">
+            {% render 'pw-icon', icon: 'close' %}
+          </button>
+        </div>
+        <h2 class="pw-engrave-dialog__title" id="{{ dialog_id }}-title">{{ 'pocketwatch.engraving.title' | t }}</h2>
+
+        <div class="pw-engrave-dialog__grid">
+          <div class="pw-engrave-dialog__preview-col">
+            <div
+              class="pw-engrave-preview{% if preview_image == blank %} pw-engrave-preview--proof{% endif %}"
+              style="--pw-text-x: {{ text_x }}%; --pw-text-y: {{ text_y }}%; --pw-text-w: {{ text_width }}%;"
+              data-preview
+            >
+              {%- if preview_image != blank -%}
+                {{
+                  preview_image
+                  | image_url: width: 900
+                  | image_tag:
+                    widths: '300, 460, 600, 900',
+                    sizes: '(min-width: 750px) 420px, 230px',
+                    loading: 'lazy',
+                    alt: preview_image.alt,
+                    class: 'pw-engrave-preview__image'
+                }}
+              {%- else -%}
+                <div class="pw-engrave-preview__proof" aria-hidden="true"></div>
+              {%- endif -%}
+              <div class="pw-engrave-preview__text" data-inscription aria-hidden="true"></div>
+            </div>
+            <p class="pw-engrave-preview__caption">
+              {%- if preview_image != blank -%}
+                {{ bs.preview_caption | escape }}
+              {%- else -%}
+                {{ bs.proof_caption | escape }}
+              {%- endif -%}
+            </p>
+            <p class="pw-visually-hidden" aria-live="polite" data-preview-summary></p>
+          </div>
+
+          <div class="pw-engrave-dialog__controls">
+            {%- if bs.occasion_1_name != blank or bs.occasion_2_name != blank or bs.occasion_3_name != blank or bs.occasion_4_name != blank -%}
+              <div class="pw-field">
+                <label for="{{ dialog_id }}-idea">{{ 'pocketwatch.engraving.idea_label' | t }}</label>
+                <select id="{{ dialog_id }}-idea" data-idea>
+                  <option value="">{{ 'pocketwatch.engraving.idea_placeholder' | t }}</option>
+                  {%- for i in (1..4) -%}
+                    {%- assign name_key = 'occasion_' | append: i | append: '_name' -%}
+                    {%- if bs[name_key] != blank -%}
+                      <option value="{{ bs[name_key] | escape }}">{{ bs[name_key] | escape }}</option>
+                    {%- endif -%}
+                  {%- endfor -%}
+                </select>
+              </div>
+            {%- endif -%}
+
+            <fieldset class="pw-engrave-lines">
+              <legend class="pw-engrave-lines__legend">{{ 'pocketwatch.engraving.lines_legend' | t }}</legend>
+              <div class="pw-engrave-lines__grid" data-lines></div>
+            </fieldset>
+
+            <div class="pw-field">
+              <label for="{{ dialog_id }}-font">{{ 'pocketwatch.engraving.font_label' | t }}</label>
+              <select id="{{ dialog_id }}-font" data-font>
+                {%- for i in (1..2) -%}
+                  {%- assign label_key = 'font_' | append: i | append: '_label' -%}
+                  {%- assign prod_key = 'font_' | append: i | append: '_production' -%}
+                  {%- assign face_key = 'font_' | append: i | append: '_preview' -%}
+                  {%- if bs[label_key] != blank -%}
+                    {%- if allowed_fonts == blank or allowed_fonts contains bs[label_key] -%}
+                      <option
+                        value="{{ bs[label_key] | escape }}"
+                        data-production="{{ bs[prod_key] | default: bs[label_key] | escape }}"
+                        data-face="{{ bs[face_key] }}"
+                      >
+                        {{- bs[label_key] | escape -}}
+                      </option>
+                    {%- endif -%}
+                  {%- endif -%}
+                {%- endfor -%}
+              </select>
+            </div>
+
+            <p class="pw-engrave-dialog__error" data-form-error role="alert" hidden></p>
+
+            <button type="button" class="pw-button pw-button--full pw-engrave-dialog__save" data-save disabled>
+              {{ 'pocketwatch.engraving.save' | t }}
+            </button>
+            <button type="button" class="pw-text-button pw-engrave-dialog__skip" data-skip>
+              {{ 'pocketwatch.engraving.skip' | t }}
+            </button>
+          </div>
+        </div>
+      </div>
+    </dialog>
+  </pw-engraving>
+{%- endif -%}
+
+<script src="{{ 'pw-engraving.js' | asset_url }}" type="module" fetchpriority="low"></script>
+{{ 'pw-engraving.css' | asset_url | stylesheet_tag }}
+
+{% schema %}
+{
+  "name": "Free engraving",
+  "tag": null,
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Shows on products where the metafield custom.engraving_enabled is true. While that metafield is empty, products tagged with the fallback tag below are treated as eligible."
+    },
+    {
+      "type": "text",
+      "id": "fallback_tag",
+      "label": "Fallback eligibility tag",
+      "info": "Leave empty so only products with custom.engraving_enabled = true show the offer."
+    },
+    {
+      "type": "header",
+      "content": "Offer panel"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Free diamond engraving"
+    },
+    {
+      "type": "text",
+      "id": "supporting_copy",
+      "label": "Supporting line",
+      "info": "Overridden per product by custom.engraving_surface. Describe the real surface.",
+      "default": "A name, a date or a few words, engraved on the polished case back."
+    },
+    {
+      "type": "text",
+      "id": "supporting_copy_front_back",
+      "label": "Supporting line when front and back are engravable",
+      "info": "Used when custom.engraving_area includes Front & Back.",
+      "default": "A name, a date or a few words, engraved on the case front or back."
+    },
+    {
+      "type": "header",
+      "content": "Lines and characters"
+    },
+    {
+      "type": "text",
+      "id": "line_limits",
+      "label": "Default characters per line",
+      "info": "Comma separated, top to bottom. Prototype values pending engraving team sign-off.",
+      "default": "8,14,19,19,14,8"
+    },
+    {
+      "type": "text",
+      "id": "allowed_punctuation",
+      "label": "Allowed punctuation and symbols",
+      "info": "Letters (including accents), numbers and spaces are always allowed.",
+      "default": " .,'’&-!?/:()\"“”+#"
+    },
+    {
+      "type": "header",
+      "content": "Preview"
+    },
+    {
+      "type": "range",
+      "id": "text_x",
+      "label": "Default text centre from left",
+      "min": 20,
+      "max": 80,
+      "step": 1,
+      "unit": "%",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "text_y",
+      "label": "Default text centre from top",
+      "min": 20,
+      "max": 80,
+      "step": 1,
+      "unit": "%",
+      "default": 61
+    },
+    {
+      "type": "range",
+      "id": "text_width",
+      "label": "Default safe text width",
+      "min": 30,
+      "max": 80,
+      "step": 1,
+      "unit": "%",
+      "default": 60
+    },
+    {
+      "type": "text",
+      "id": "preview_caption",
+      "label": "Caption with photograph",
+      "default": "Illustrative preview · Text is centred on the case back"
+    },
+    {
+      "type": "text",
+      "id": "proof_caption",
+      "label": "Caption without photograph",
+      "default": "Text proof · Your message is centred on the engraving area"
+    },
+    {
+      "type": "header",
+      "content": "Lettering styles"
+    },
+    {
+      "type": "text",
+      "id": "font_1_label",
+      "label": "Style 1 label",
+      "default": "Classic serif"
+    },
+    {
+      "type": "text",
+      "id": "font_1_production",
+      "label": "Style 1 production font",
+      "info": "Name the engraving team sees on the order.",
+      "default": "Classic serif"
+    },
+    {
+      "type": "select",
+      "id": "font_1_preview",
+      "label": "Style 1 preview face",
+      "options": [
+        { "value": "serif", "label": "Serif" },
+        { "value": "script", "label": "Script" }
+      ],
+      "default": "serif"
+    },
+    {
+      "type": "text",
+      "id": "font_2_label",
+      "label": "Style 2 label",
+      "default": "Script"
+    },
+    {
+      "type": "text",
+      "id": "font_2_production",
+      "label": "Style 2 production font",
+      "default": "Script"
+    },
+    {
+      "type": "select",
+      "id": "font_2_preview",
+      "label": "Style 2 preview face",
+      "options": [
+        { "value": "serif", "label": "Serif" },
+        { "value": "script", "label": "Script" }
+      ],
+      "default": "script"
+    },
+    {
+      "type": "header",
+      "content": "Occasion ideas"
+    },
+    {
+      "type": "paragraph",
+      "content": "One engraving line per row, top to bottom. Leave a row empty to keep that line blank."
+    },
+    { "type": "text", "id": "occasion_1_name", "label": "Occasion 1", "default": "Wedding" },
+    { "type": "textarea", "id": "occasion_1_lines", "label": "Occasion 1 lines", "default": "\nMy best man\nThen, now,\nalways" },
+    { "type": "text", "id": "occasion_2_name", "label": "Occasion 2", "default": "Graduation" },
+    { "type": "textarea", "id": "occasion_2_lines", "label": "Occasion 2 lines", "default": "\nFor Ella\nYour next chapter\nstarts here" },
+    { "type": "text", "id": "occasion_3_name", "label": "Occasion 3", "default": "Retirement" },
+    { "type": "textarea", "id": "occasion_3_lines", "label": "Occasion 3 lines", "default": "\nFor Brian\nYour time is\nyour own" },
+    { "type": "text", "id": "occasion_4_name", "label": "Occasion 4", "default": "Birthday" },
+    { "type": "textarea", "id": "occasion_4_lines", "label": "Occasion 4 lines", "default": "\nHappy 21st\nAll our love\nMum & Dad" }
+  ],
+  "presets": [
+    {
+      "name": "Free engraving"
+    }
+  ]
+}
+{% endschema %}

@@ -9,90 +9,19 @@
  */
 {
   "sections": {
-    "section": {
-      "type": "section",
-      "blocks": {
-        "text_tqQTNE": {
-          "type": "text",
-          "name": "t:names.title",
-          "settings": {
-            "text": "<h1>{{ closest.collection.title }}</h1>",
-            "width": "fit-content",
-            "max_width": "normal",
-            "alignment": "left",
-            "type_preset": "h2",
-            "font": "var(--font-body--family)",
-            "font_size": "",
-            "line_height": "normal",
-            "letter_spacing": "normal",
-            "case": "none",
-            "wrap": "pretty",
-            "background": false,
-            "background_color": "#00000026",
-            "corner_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {}
-        },
-        "text_twGGkJ": {
-          "type": "text",
-          "name": "t:names.description",
-          "settings": {
-            "text": "{{ closest.collection.description }}",
-            "width": "fit-content",
-            "max_width": "normal",
-            "alignment": "left",
-            "type_preset": "rte",
-            "font": "var(--font-body--family)",
-            "font_size": "",
-            "line_height": "normal",
-            "letter_spacing": "normal",
-            "case": "none",
-            "wrap": "pretty",
-            "background": false,
-            "background_color": "#00000026",
-            "corner_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {}
-        }
-      },
-      "block_order": [
-        "text_tqQTNE",
-        "text_twGGkJ"
-      ],
-      "name": "t:names.heading",
+    "breadcrumbs": {
+      "type": "pw-breadcrumbs",
       "settings": {
-        "content_direction": "column",
-        "vertical_on_mobile": true,
-        "horizontal_alignment": "flex-start",
-        "vertical_alignment": "center",
-        "align_baseline": false,
-        "horizontal_alignment_flex_direction_column": "flex-start",
-        "vertical_alignment_flex_direction_column": "center",
-        "gap": 12,
-        "section_width": "page-width",
-        "section_height": "",
-        "section_height_custom": 50,
-        "background_media": "none",
-        "video_position": "cover",
-        "background_image_position": "cover",
-        "toggle_overlay": false,
-        "overlay_color": "#00000026",
-        "overlay_style": "solid",
-        "gradient_direction": "to top",
-        "border": "none",
-        "border_width": 1,
-        "border_opacity": 100,
-        "border_radius": 0,
-        "padding-block-start": 48,
-        "padding-block-end": 48
+        "padding_top": 16,
+        "padding_bottom": 4
+      }
+    },
+    "heading": {
+      "type": "pw-collection-header",
+      "settings": {
+        "use_description": true,
+        "padding_top": 8,
+        "padding_bottom": 16
       }
     },
     "main": {
@@ -107,9 +36,9 @@
             "filter_width": "centered",
             "text_label_case": "default",
             "show_swatch_label": false,
-            "show_filter_label": false,
+            "show_filter_label": true,
             "enable_sorting": true,
-            "enable_grid_density": true,
+            "enable_grid_density": false,
             "padding-block-start": 8,
             "padding-block-end": 8,
             "padding-inline-start": 0,
@@ -137,7 +66,7 @@
             "card-gallery": {
               "type": "_product-card-gallery",
               "settings": {
-                "image_ratio": "adapt",
+                "image_ratio": "square",
                 "border": "none",
                 "border_width": 1,
                 "border_opacity": 100,
@@ -179,7 +108,7 @@
                 "show_sale_price_first": true,
                 "show_installments": false,
                 "show_tax_info": false,
-                "type_preset": "h6",
+                "type_preset": "paragraph",
                 "width": "100%",
                 "alignment": "left",
                 "font": "var(--font-body--family)",
@@ -194,24 +123,54 @@
               },
               "blocks": {}
             },
-            "swatches": {
-              "type": "swatches",
-              "name": "t:names.swatches",
-              "settings": {
-                "product_swatches_alignment": "flex-start",
-                "product_swatches_padding_top": 4,
-                "product_swatches_padding_bottom": 0,
-                "product_swatches_padding_left": 0,
-                "product_swatches_padding_right": 0
-              }
+            "pw_wishlist": {
+              "type": "pw-card-wishlist",
+              "settings": {},
+              "blocks": {}
+            },
+            "pw_vendor": {
+              "type": "pw-card-vendor",
+              "settings": {},
+              "blocks": {}
             }
           },
           "block_order": [
             "card-gallery",
+            "pw_wishlist",
+            "pw_vendor",
             "product_title_4nY4eT",
-            "price_EzJzMm",
-            "swatches"
+            "price_EzJzMm"
           ]
+        },
+        "tile_engraving": {
+          "type": "_pw-collection-tile",
+          "settings": {
+            "position": 5,
+            "heading": "Free engraving included",
+            "text": "On eligible watches",
+            "link_label": "How it works",
+            "link": "",
+            "text_position": "bottom",
+            "text_tone": "light",
+            "overlay": 35,
+            "desktop_span": "1",
+            "mobile_span": "1"
+          }
+        },
+        "tile_gifts": {
+          "type": "_pw-collection-tile",
+          "settings": {
+            "position": 14,
+            "heading": "Gift ideas",
+            "text": "",
+            "link_label": "Explore gifts",
+            "link": "",
+            "text_position": "bottom",
+            "text_tone": "light",
+            "overlay": 35,
+            "desktop_span": "1",
+            "mobile_span": "1"
+          }
         }
       },
       "settings": {
@@ -220,17 +179,38 @@
         "mobile_product_card_size": "small",
         "product_grid_width": "centered",
         "full_width_on_mobile": true,
-        "columns_gap_horizontal": 16,
-        "columns_gap_vertical": 24,
+        "columns_gap_horizontal": 24,
+        "columns_gap_vertical": 40,
         "padding-inline-start": 0,
         "padding-inline-end": 0,
         "padding-block-start": 0,
-        "padding-block-end": 32
+        "padding-block-end": 48,
+        "enable_infinite_scroll": false,
+        "products_per_page": 24
+      },
+      "block_order": [
+        "tile_engraving",
+        "tile_gifts"
+      ]
+    },
+    "guide": {
+      "type": "pw-rich-text",
+      "blocks": {},
+      "block_order": [],
+      "settings": {
+        "source": "collection_guide",
+        "heading": "",
+        "alignment": "left",
+        "color_scheme": "scheme-white",
+        "padding_top": 32,
+        "padding_bottom": 64
       }
     }
   },
   "order": [
-    "section",
-    "main"
+    "breadcrumbs",
+    "heading",
+    "main",
+    "guide"
   ]
 }

@@ -1,0 +1,188 @@
+{%- comment -%}
+  Image-led links: used for Shop by style (four across desktop, two on mobile) and
+  Gifts by occasion (three across). Captions sit outside the photographs.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+-%}
+<div
+  class="pw-section pw-image-links color-scheme-{{ s.color_scheme.id }}"
+  style="--pw-pad-top: {{ s.padding_top }}px; --pw-pad-bottom: {{ s.padding_bottom }}px; --pw-cols: {{ s.columns_desktop }}; --pw-cols-mobile: {{ s.columns_mobile }}; --pw-tile-ratio: {{ s.image_ratio }};"
+>
+  <div class="pw-container">
+    {%- if s.heading != blank or s.link_label != blank -%}
+      <div class="pw-section-heading">
+        {%- if s.heading != blank -%}<h2>{{ s.heading | escape }}</h2>{%- endif -%}
+        {%- if s.link_label != blank and s.link != blank -%}<a href="{{ s.link }}">{{ s.link_label | escape }}</a>{%- endif -%}
+      </div>
+    {%- endif -%}
+    {%- if s.intro != blank -%}
+      <div class="pw-image-links__intro pw-rte">{{ s.intro }}</div>
+    {%- endif -%}
+    <ul class="pw-image-links__grid" role="list">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign b = block.settings
+          assign url = b.link
+          if url == blank and b.collection != blank
+            assign url = b.collection.url
+          endif
+          assign label = b.label
+          if label == blank and b.collection != blank
+            assign label = b.collection.title
+          endif
+          assign img = b.image
+          if img == blank and b.collection != blank
+            assign img = b.collection.featured_image
+          endif
+        -%}
+        {%- if url != blank and label != blank -%}
+          <li class="pw-image-links__item" {{ block.shopify_attributes }}>
+            <a href="{{ url }}" class="pw-image-links__link">
+              <span class="pw-image-links__media">
+                {%- if img != blank -%}
+                  {{
+                    img
+                    | image_url: width: 1200
+                    | image_tag:
+                      widths: '300, 450, 600, 900, 1200',
+                      sizes: '(min-width: 990px) calc((100vw - 128px) / 4), 50vw',
+                      loading: 'lazy',
+                      alt: '',
+                      class: 'pw-image-links__img'
+                  }}
+                {%- else -%}
+                  {{ 'collection-1' | placeholder_svg_tag: 'pw-image-links__img pw-image-links__img--placeholder' }}
+                {%- endif -%}
+              </span>
+              <span class="pw-image-links__label">{{ label | escape }}</span>
+              {%- if b.caption != blank -%}
+                <span class="pw-image-links__caption">{{ b.caption | escape }}</span>
+              {%- endif -%}
+            </a>
+          </li>
+        {%- endif -%}
+      {%- endfor -%}
+    </ul>
+  </div>
+</div>
+
+{% stylesheet %}
+  .pw-image-links__intro {
+    margin: -12px 0 28px;
+  }
+
+  .pw-image-links__grid {
+    display: grid;
+    grid-template-columns: repeat(var(--pw-cols-mobile, 2), minmax(0, 1fr));
+    gap: 28px 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media screen and (min-width: 750px) {
+    .pw-image-links__grid {
+      grid-template-columns: repeat(var(--pw-cols, 4), minmax(0, 1fr));
+      gap: 32px 24px;
+    }
+  }
+
+  .pw-image-links__link {
+    display: grid;
+    gap: 6px;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .pw-image-links__media {
+    display: block;
+    aspect-ratio: var(--pw-tile-ratio, 1);
+    overflow: hidden;
+    background: var(--pw-ivory);
+  }
+
+  .pw-image-links__img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+  }
+
+  .pw-image-links__link:hover .pw-image-links__img {
+    transform: scale(1.03);
+  }
+
+  .pw-image-links__label {
+    margin-block-start: 8px;
+    font-family: var(--font-subheading--family);
+    font-weight: 500;
+    font-size: 14px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .pw-image-links__link:hover .pw-image-links__label {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .pw-image-links__caption {
+    font-size: 15px;
+    line-height: 1.5;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Image links",
+  "tag": "section",
+  "class": "pw-image-links-section",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Shop by style" },
+    { "type": "richtext", "id": "intro", "label": "Introduction" },
+    { "type": "text", "id": "link_label", "label": "Link label" },
+    { "type": "url", "id": "link", "label": "Link" },
+    { "type": "range", "id": "columns_desktop", "label": "Columns on desktop", "min": 2, "max": 4, "step": 1, "default": 4 },
+    { "type": "select", "id": "columns_mobile", "label": "Columns on mobile", "options": [{ "value": "1", "label": "1" }, { "value": "2", "label": "2" }], "default": "2" },
+    { "type": "select", "id": "image_ratio", "label": "Image shape", "options": [{ "value": "1", "label": "Square" }, { "value": "0.8", "label": "Portrait 4:5" }, { "value": "1.333", "label": "Landscape 4:3" }], "default": "1" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Colour scheme", "default": "scheme-white" },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 56 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 56 }
+  ],
+  "blocks": [
+    {
+      "type": "link",
+      "name": "Image link",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image", "info": "Defaults to the collection image." },
+        { "type": "collection", "id": "collection", "label": "Collection" },
+        { "type": "text", "id": "label", "label": "Label", "info": "Defaults to the collection title." },
+        { "type": "text", "id": "caption", "label": "Caption" },
+        { "type": "url", "id": "link", "label": "Link", "info": "Overrides the collection link." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Shop by style",
+      "blocks": [
+        { "type": "link", "settings": { "label": "Open Face", "caption": "No lid: the dial is always on show." } },
+        { "type": "link", "settings": { "label": "Half Hunter", "caption": "A window in the lid to read the time." } },
+        { "type": "link", "settings": { "label": "Full Hunter", "caption": "A solid lid that protects the dial." } },
+        { "type": "link", "settings": { "label": "Double Hunter", "caption": "Lids on both sides, front and back." } }
+      ]
+    },
+    {
+      "name": "Gifts by occasion",
+      "settings": { "heading": "Gifts by occasion", "columns_desktop": 3, "image_ratio": "0.8" },
+      "blocks": [
+        { "type": "link", "settings": { "label": "Weddings", "caption": "For the groom, best man and ushers." } },
+        { "type": "link", "settings": { "label": "Milestone birthdays", "caption": "18th, 21st, 50th and beyond." } },
+        { "type": "link", "settings": { "label": "Retirement", "caption": "A thank-you to keep for years." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

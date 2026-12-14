@@ -9,86 +9,75 @@
  */
 {
   "sections": {
-    "hero_jVaWmY": {
-      "type": "hero",
+    "hero": {
+      "type": "pw-hero",
+      "settings": {
+        "desktop_ratio": 2.4,
+        "mobile_ratio": "0.8",
+        "overlay": 35,
+        "alignment": "left",
+        "text_tone": "light",
+        "mobile_copy": "below",
+        "eyebrow": "",
+        "heading": "Pocket watches",
+        "heading_is_h1": true,
+        "text": "A personal gift, engraved with your words.",
+        "button_label": "Shop best sellers",
+        "button_link": "shopify://collections/all",
+        "color_scheme": "scheme-white"
+      }
+    },
+    "styles": {
+      "type": "pw-image-links",
       "blocks": {
-        "text_YLPk4p": {
-          "type": "text",
-          "name": "t:names.heading",
+        "open": {
+          "type": "link",
           "settings": {
-            "text": "<p>Browse our latest products</p>",
-            "width": "fit-content",
-            "max_width": "normal",
-            "alignment": "left",
-            "type_preset": "h2",
-            "font": "var(--font-body--family)",
-            "font_size": "1rem",
-            "line_height": "normal",
-            "letter_spacing": "normal",
-            "case": "none",
-            "wrap": "pretty",
-            "text_color": "{{ settings.color_palette.background }}",
-            "background": false,
-            "background_color": "#00000026",
-            "corner_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {}
+            "label": "Open Face",
+            "caption": "No lid: the dial is always on show."
+          }
         },
-        "button_H9gpTf": {
-          "type": "button",
-          "name": "t:names.button",
+        "half": {
+          "type": "link",
           "settings": {
-            "label": "Shop all",
-            "link": "shopify://collections/all",
-            "open_in_new_tab": false,
-            "style_class": "button-custom",
-            "custom_button_background": "rgba(0, 0, 0, 0)",
-            "custom_button_text": "{{ settings.color_palette.background }}",
-            "custom_button_border": "{{ settings.color_palette.background }}",
-            "width": "fit-content",
-            "custom_width": 100,
-            "width_mobile": "fit-content",
-            "custom_width_mobile": 100
-          },
-          "blocks": {}
+            "label": "Half Hunter",
+            "caption": "A window in the lid to read the time."
+          }
+        },
+        "full": {
+          "type": "link",
+          "settings": {
+            "label": "Full Hunter",
+            "caption": "A solid lid that protects the dial."
+          }
+        },
+        "double": {
+          "type": "link",
+          "settings": {
+            "label": "Double Hunter",
+            "caption": "Lids front and back, opening on the movement."
+          }
         }
       },
       "block_order": [
-        "text_YLPk4p",
-        "button_H9gpTf"
+        "open",
+        "half",
+        "full",
+        "double"
       ],
-      "name": "t:names.hero",
       "settings": {
-        "media_type_1": "image",
-        "media_type_2": "image",
-        "link": "",
-        "open_in_new_tab": false,
-        "content_direction": "column",
-        "vertical_on_mobile": true,
-        "horizontal_alignment": "space-between",
-        "vertical_alignment": "flex-end",
-        "align_baseline": true,
-        "horizontal_alignment_flex_direction_column": "center",
-        "vertical_alignment_flex_direction_column": "flex-end",
-        "gap": 24,
-        "section_width": "page-width",
-        "section_height": "medium",
-        "section_height_custom": 50,
-        "toggle_overlay": true,
-        "overlay_color": "#12121266",
-        "overlay_style": "solid",
-        "gradient_direction": "to bottom",
-        "blurred_reflection": false,
-        "reflection_opacity": 75,
-        "padding-block-start": 100,
-        "padding-block-end": 72
+        "heading": "Shop by style",
+        "link_label": "All pocket watches",
+        "link": "shopify://collections/all",
+        "columns_desktop": 4,
+        "columns_mobile": "2",
+        "image_ratio": "1",
+        "color_scheme": "scheme-white",
+        "padding_top": 48,
+        "padding_bottom": 32
       }
     },
-    "product_list_fa6P9H": {
+    "best_sellers": {
       "type": "product-list",
       "blocks": {
         "static-header": {
@@ -127,16 +116,16 @@
               "type": "_product-list-text",
               "name": "t:names.collection_title",
               "settings": {
-                "text": "<h3>{{ closest.collection.title }}</h3>",
+                "text": "<h2>Best sellers</h2>",
                 "width": "fit-content",
                 "max_width": "normal",
                 "alignment": "left",
-                "type_preset": "h4",
-                "font": "var(--font-body--family)",
+                "type_preset": "h2",
+                "font": "var(--font-accent--family)",
                 "font_size": "",
                 "line_height": "normal",
                 "letter_spacing": "normal",
-                "case": "none",
+                "case": "uppercase",
                 "wrap": "pretty",
                 "background": false,
                 "background_color": "#00000026",
@@ -184,11 +173,10 @@
             "padding-inline-end": 0
           },
           "blocks": {
-            "product_card_gallery_677WP3": {
+            "card-gallery": {
               "type": "_product-card-gallery",
-              "name": "t:names.product_card_media",
               "settings": {
-                "image_ratio": "adapt",
+                "image_ratio": "square",
                 "border": "none",
                 "border_width": 1,
                 "border_opacity": 100,
@@ -200,7 +188,7 @@
               },
               "blocks": {}
             },
-            "product_title_YXxMTj": {
+            "product_title_4nY4eT": {
               "type": "product-title",
               "name": "t:names.product_title",
               "settings": {
@@ -224,14 +212,13 @@
               },
               "blocks": {}
             },
-            "price_JQzVV4": {
+            "price_EzJzMm": {
               "type": "price",
-              "name": "t:names.product_price",
               "settings": {
                 "show_sale_price_first": true,
                 "show_installments": false,
                 "show_tax_info": false,
-                "type_preset": "h6",
+                "type_preset": "paragraph",
                 "width": "100%",
                 "alignment": "left",
                 "font": "var(--font-body--family)",
@@ -245,12 +232,24 @@
                 "padding-inline-end": 0
               },
               "blocks": {}
+            },
+            "pw_wishlist": {
+              "type": "pw-card-wishlist",
+              "settings": {},
+              "blocks": {}
+            },
+            "pw_vendor": {
+              "type": "pw-card-vendor",
+              "settings": {},
+              "blocks": {}
             }
           },
           "block_order": [
-            "product_card_gallery_677WP3",
-            "product_title_YXxMTj",
-            "price_JQzVV4"
+            "card-gallery",
+            "pw_wishlist",
+            "pw_vendor",
+            "product_title_4nY4eT",
+            "price_EzJzMm"
           ]
         }
       },
@@ -259,24 +258,125 @@
         "collection": "all",
         "layout_type": "grid",
         "carousel_on_mobile": false,
-        "max_products": 8,
+        "max_products": 4,
         "columns": 4,
         "mobile_columns": "2",
         "mobile_card_size": "60cqw",
-        "columns_gap": 8,
-        "rows_gap": 24,
+        "columns_gap": 24,
+        "rows_gap": 32,
         "icons_style": "arrow",
         "icons_shape": "none",
         "section_width": "page-width",
         "horizontal_alignment": "flex-start",
         "gap": 28,
         "padding-block-start": 48,
-        "padding-block-end": 48
+        "padding-block-end": 56
+      }
+    },
+    "engraving": {
+      "type": "pw-image-text",
+      "blocks": {
+        "p1": {
+          "type": "point",
+          "settings": {
+            "icon": "engrave",
+            "title": "Free on eligible watches",
+            "text": "Look for the Free diamond engraving panel."
+          }
+        },
+        "p2": {
+          "type": "point",
+          "settings": {
+            "icon": "clock",
+            "title": "Up to six lines",
+            "text": "Names, dates or a few words of your own."
+          }
+        }
+      },
+      "block_order": [
+        "p1",
+        "p2"
+      ],
+      "settings": {
+        "image_position": "left",
+        "show_placeholder": true,
+        "heading": "In your own words",
+        "text": "<p>Add a message on the product page before you buy. Preview it on the case back, save it, and change it at any time before checkout.</p>",
+        "button_label": "Shop engravable watches",
+        "button_link": "shopify://collections/all",
+        "button_style": "secondary",
+        "color_scheme": "scheme-ivory",
+        "padding_top": 64,
+        "padding_bottom": 64
+      }
+    },
+    "occasions": {
+      "type": "pw-image-links",
+      "blocks": {
+        "wed": {
+          "type": "link",
+          "settings": {
+            "label": "Weddings",
+            "caption": "For the groom, best man and ushers."
+          }
+        },
+        "bday": {
+          "type": "link",
+          "settings": {
+            "label": "Milestone birthdays",
+            "caption": "18th, 21st, 50th and beyond."
+          }
+        },
+        "ret": {
+          "type": "link",
+          "settings": {
+            "label": "Retirement",
+            "caption": "A thank-you to keep for years."
+          }
+        }
+      },
+      "block_order": [
+        "wed",
+        "bday",
+        "ret"
+      ],
+      "settings": {
+        "heading": "Gifts by occasion",
+        "link_label": "Gift guide",
+        "link": "",
+        "columns_desktop": 3,
+        "columns_mobile": "1",
+        "image_ratio": "0.8",
+        "color_scheme": "scheme-white",
+        "padding_top": 64,
+        "padding_bottom": 48
+      }
+    },
+    "heritage": {
+      "type": "pw-image-text",
+      "blocks": {},
+      "block_order": [],
+      "settings": {
+        "image_position": "right",
+        "show_placeholder": false,
+        "eyebrow": "Pocketwatch",
+        "heading": "Established in 1979",
+        "text": "<p>Placeholder: a short, verified paragraph about the business. Add only service promises you can stand behind, such as delivery, guarantee and engraving turnaround.</p>",
+        "button_label": "",
+        "button_link": "",
+        "button_style": "secondary",
+        "color_scheme": "scheme-white",
+        "padding_top": 48,
+        "padding_bottom": 72
       }
     }
   },
   "order": [
-    "hero_jVaWmY",
-    "product_list_fa6P9H"
+    "hero",
+    "styles",
+    "best_sellers",
+    "engraving",
+    "occasions",
+    "heritage"
   ]
 }
