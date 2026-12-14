@@ -13,7 +13,7 @@
       "type": "pw-hero",
       "settings": {
         "image": "shopify://shop_images/Gold_watch_against_an_olive_glow.png",
-        "desktop_ratio": 2.2,
+        "desktop_ratio": 2.5,
         "mobile_ratio": "0.8",
         "overlay": 0,
         "alignment": "left",
