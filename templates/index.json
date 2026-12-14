@@ -12,6 +12,7 @@
     "hero": {
       "type": "pw-hero",
       "settings": {
+        "image": "shopify://shop_images/1jf9hO6exuAZtznPJEaHuWVV6crX6c6keXm0DNAt_jpg.webp",
         "desktop_ratio": 2.4,
         "mobile_ratio": "0.8",
         "overlay": 35,
@@ -33,33 +34,37 @@
         "open": {
           "type": "link",
           "settings": {
+            "collection": "open-face-pocket-watches",
             "label": "Open Face",
             "caption": "No lid: the dial is always on show.",
-            "collection": "open-face-pocket-watches"
+            "link": ""
           }
         },
         "half": {
           "type": "link",
           "settings": {
+            "collection": "half-hunter-pocket-watches",
             "label": "Half Hunter",
             "caption": "A window in the lid to read the time.",
-            "collection": "half-hunter-pocket-watches"
+            "link": ""
           }
         },
         "full": {
           "type": "link",
           "settings": {
+            "collection": "full-hunter-pocket-watches",
             "label": "Full Hunter",
             "caption": "A solid lid that protects the dial.",
-            "collection": "full-hunter-pocket-watches"
+            "link": ""
           }
         },
         "double": {
           "type": "link",
           "settings": {
+            "collection": "double-hunter-pocket-watches",
             "label": "Double Hunter",
             "caption": "Lids front and back, opening on the movement.",
-            "collection": "double-hunter-pocket-watches"
+            "link": ""
           }
         }
       },
@@ -71,6 +76,7 @@
       ],
       "settings": {
         "heading": "Shop by style",
+        "intro": "",
         "link_label": "All pocket watches",
         "link": "shopify://collections/pocket-watches",
         "columns_desktop": 4,
@@ -104,11 +110,13 @@
             "height": "fit",
             "custom_height": 100,
             "background_media": "none",
+            "background_color": "",
             "video_position": "cover",
             "background_image_position": "cover",
             "border": "none",
             "border_width": 1,
             "border_opacity": 100,
+            "border_color": "",
             "border_radius": 0,
             "padding-block-start": 0,
             "padding-block-end": 0,
@@ -131,6 +139,7 @@
                 "letter_spacing": "normal",
                 "case": "uppercase",
                 "wrap": "pretty",
+                "text_color": "",
                 "background": false,
                 "background_color": "#00000026",
                 "corner_radius": 0,
@@ -148,6 +157,10 @@
                 "label": "View all",
                 "open_in_new_tab": false,
                 "style_class": "button-unstyled",
+                "custom_button_background": "{{ settings.color_palette.foreground }}",
+                "custom_button_text": "{{ settings.color_palette.background }}",
+                "custom_button_border": "{{ settings.color_palette.background }}",
+                "link_text_color": "",
                 "width": "fit-content",
                 "custom_width": 100,
                 "width_mobile": "fit-content",
@@ -167,9 +180,11 @@
           "static": true,
           "settings": {
             "product_card_gap": 4,
+            "background_color": "",
             "border": "none",
             "border_width": 1,
             "border_opacity": 100,
+            "border_color": "",
             "border_radius": 0,
             "padding-block-start": 0,
             "padding-block-end": 0,
@@ -184,12 +199,23 @@
                 "border": "none",
                 "border_width": 1,
                 "border_opacity": 100,
+                "border_color": "",
                 "border_radius": 0,
                 "padding-block-start": 0,
                 "padding-block-end": 0,
                 "padding-inline-start": 0,
                 "padding-inline-end": 0
               },
+              "blocks": {}
+            },
+            "pw_wishlist": {
+              "type": "pw-card-wishlist",
+              "settings": {},
+              "blocks": {}
+            },
+            "pw_vendor": {
+              "type": "pw-card-vendor",
+              "settings": {},
               "blocks": {}
             },
             "product_title_4nY4eT": {
@@ -206,6 +232,7 @@
                 "letter_spacing": "normal",
                 "case": "none",
                 "wrap": "pretty",
+                "text_color": "",
                 "background": false,
                 "background_color": "#00000026",
                 "corner_radius": 0,
@@ -230,21 +257,12 @@
                 "line_height": "normal",
                 "letter_spacing": "normal",
                 "case": "none",
+                "text_color": "",
                 "padding-block-start": 0,
                 "padding-block-end": 0,
                 "padding-inline-start": 0,
                 "padding-inline-end": 0
               },
-              "blocks": {}
-            },
-            "pw_wishlist": {
-              "type": "pw-card-wishlist",
-              "settings": {},
-              "blocks": {}
-            },
-            "pw_vendor": {
-              "type": "pw-card-vendor",
-              "settings": {},
               "blocks": {}
             }
           },
@@ -273,6 +291,7 @@
         "section_width": "page-width",
         "horizontal_alignment": "flex-start",
         "gap": 28,
+        "background_color": "",
         "padding-block-start": 48,
         "padding-block-end": 56
       }
@@ -302,8 +321,9 @@
         "p2"
       ],
       "settings": {
-        "image_position": "left",
         "show_placeholder": true,
+        "image_position": "left",
+        "eyebrow": "",
         "heading": "In your own words",
         "text": "<p>Add a message on the product page before you buy. Preview it on the case back, save it, and change it at any time before checkout.</p>",
         "button_label": "Shop engravable watches",
@@ -320,25 +340,28 @@
         "wed": {
           "type": "link",
           "settings": {
+            "collection": "wedding-gifts",
             "label": "Weddings",
             "caption": "For the groom, best man and ushers.",
-            "collection": "wedding-gifts"
+            "link": ""
           }
         },
         "bday": {
           "type": "link",
           "settings": {
+            "collection": "birthday-gifts",
             "label": "Milestone birthdays",
             "caption": "18th, 21st, 50th and beyond.",
-            "collection": "birthday-gifts"
+            "link": ""
           }
         },
         "ret": {
           "type": "link",
           "settings": {
+            "collection": "retirement-gifts",
             "label": "Retirement",
             "caption": "A thank-you to keep for years.",
-            "collection": "retirement-gifts"
+            "link": ""
           }
         }
       },
@@ -349,6 +372,7 @@
       ],
       "settings": {
         "heading": "Gifts by occasion",
+        "intro": "",
         "link_label": "Gift guide",
         "link": "shopify://pages/gift-guide",
         "columns_desktop": 3,
@@ -361,11 +385,9 @@
     },
     "heritage": {
       "type": "pw-image-text",
-      "blocks": {},
-      "block_order": [],
       "settings": {
-        "image_position": "right",
         "show_placeholder": false,
+        "image_position": "right",
         "eyebrow": "Pocketwatch",
         "heading": "Established in 1979",
         "text": "<p>Placeholder: a short, verified paragraph about the business. Add only service promises you can stand behind, such as delivery, guarantee and engraving turnaround.</p>",
