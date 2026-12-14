@@ -21,6 +21,7 @@
     "pw_use_master_logo": true,
     "pw_logo_width": 250,
     "pw_logo_width_mobile": 150,
+    "pw_logo_menu_gap": 20,
     "page_text_color": "#242424",
     "type_body_font": "lato_n4",
     "type_subheading_font": "jost_n5",
