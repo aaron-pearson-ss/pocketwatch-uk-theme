@@ -61,16 +61,18 @@
     text-decoration: none;
   }
 
+  .product-details .pw-product-heading .pw-product-title,
   .pw-product-heading .pw-product-title {
     margin: 0;
     font-family: var(--font-heading--family);
     font-weight: 400;
-    font-size: var(--font-h1--size);
+    font-size: clamp(1.625rem, 1.1rem + 1.1vw, 2.125rem);
     line-height: 1.2;
   }
 
+  .product-details .pw-product-heading .pw-product-title--long,
   .pw-product-title--long {
-    font-size: calc(var(--font-h1--size) * 0.8);
+    font-size: clamp(1.5rem, 1.05rem + 0.9vw, 1.75rem);
     letter-spacing: 0.01em;
   }
 

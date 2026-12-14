@@ -66,7 +66,7 @@
         "show_placeholder": true,
         "color_scheme": "scheme-ivory",
         "button_label": "Shop engravable watches",
-        "button_link": "shopify://collections/all",
+        "button_link": "shopify://collections/engraved-pocket-watches",
         "button_style": "primary",
         "padding_top": 56,
         "padding_bottom": 56

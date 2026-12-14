@@ -16,7 +16,7 @@
           "type": "button",
           "settings": {
             "label": "Shop pocket watches",
-            "link": "shopify://collections/all",
+            "link": "shopify://collections/pocket-watches",
             "style": "primary"
           }
         },
@@ -24,7 +24,7 @@
           "type": "button",
           "settings": {
             "label": "Engraving guide",
-            "link": "",
+            "link": "shopify://pages/engraving-guide",
             "style": "secondary"
           }
         }

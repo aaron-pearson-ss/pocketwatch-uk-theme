@@ -137,11 +137,11 @@
         "type": "range",
         "id": "pw_logo_width_mobile",
         "label": "Logo width on mobile",
-        "min": 150,
+        "min": 120,
         "max": 260,
         "step": 10,
         "unit": "px",
-        "default": 220
+        "default": 150
       },
       {
         "type": "header",
