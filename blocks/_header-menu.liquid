@@ -226,6 +226,14 @@
   .header__underlay {
     --color-submenu: rgb({{effective_submenu_color.rgb}});
   }
+
+  /* Pocketwatch: space above and below the menu items on desktop (Menu block settings). */
+  @media screen and (min-width: 750px) {
+    #header-component .header__row:has(header-menu) .header__columns {
+      --padding-block-start: {{ block_settings.pw_menu_pad_top | default: 0 }}px;
+      --padding-block-end: {{ block_settings.pw_menu_pad_bottom | default: 0 }}px;
+    }
+  }
 {% endstyle %}
 {% stylesheet %}
   .header__drawer {
@@ -1084,6 +1092,26 @@
       "step": 2,
       "unit": "px",
       "default": 22
+    },
+    {
+      "type": "range",
+      "id": "pw_menu_pad_top",
+      "label": "Space above menu items",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "pw_menu_pad_bottom",
+      "label": "Space below menu items",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 8
     },
     {
       "type": "header",
