@@ -340,6 +340,9 @@
   class="{{ class }}"
   data-theme-color="rgb({{ section.settings.background_color_top.rgb | default: settings.page_background_color.rgb }})"
   data-bubble-style="{{ section.settings.bubble_style }}"
+  {% unless section.settings.pw_menu_lines %}
+    data-pw-menu-lines="off"
+  {% endunless %}
   {% if transparent %}
     transparent="{{ transparent }}"
   {% endif %}
@@ -1614,6 +1617,13 @@
       "label": "t:settings.bottom_border_color",
       "placeholder": "t:settings.default",
       "visible_if": "{{ section.settings.border_width > 0 }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "pw_menu_lines",
+      "label": "Show lines above and below menu",
+      "info": "The thin silver Pocketwatch lines around the menu row.",
+      "default": true
     },
     {
       "type": "header",
