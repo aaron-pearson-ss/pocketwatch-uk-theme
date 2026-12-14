@@ -156,6 +156,28 @@
       },
       {
         "type": "header",
+        "content": "Headings"
+      },
+      {
+        "type": "checkbox",
+        "id": "pw_heading_uppercase",
+        "label": "Capitalise headings",
+        "default": true,
+        "info": "Turn off to show every heading in normal case. Product titles always keep their own case."
+      },
+      {
+        "type": "range",
+        "id": "pw_heading_letter_spacing",
+        "label": "Heading letter spacing",
+        "min": 0,
+        "max": 20,
+        "step": 1,
+        "unit": "%",
+        "default": 10,
+        "info": "Space between letters, as a percentage of the text size. Applies to all headings except product titles."
+      },
+      {
+        "type": "header",
         "content": "Colour schemes"
       },
       {

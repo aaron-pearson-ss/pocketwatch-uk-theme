@@ -361,6 +361,7 @@
     data-header-rows="single"
   {% endif %}
   style="
+    --pw-header-shade: {{ section.settings.pw_transparent_shade | default: 0 | divided_by: 100.0 }};
     --color-background-top-row: rgba({{ section.settings.background_color_top.rgba | default: settings.page_background_color.rgba }});
     --color-background-bottom-row: rgba({{ section.settings.background_color_bottom.rgba | default: settings.page_background_color.rgba }});
     {% if transparent and text_color_transparent != blank %}
@@ -1848,6 +1849,18 @@
       "label": "t:settings.text_color_transparent",
       "placeholder": "t:settings.default",
       "visible_if": "{{ section.settings.enable_transparent_header_collection }}"
+    },
+    {
+      "type": "range",
+      "id": "pw_transparent_shade",
+      "label": "Dark gradient behind transparent header",
+      "info": "A soft shade behind the transparent header that fades to clear, to help the logo and menu stand out. 0% turns it off.",
+      "min": 0,
+      "max": 60,
+      "step": 5,
+      "unit": "%",
+      "default": 20,
+      "visible_if": "{{ section.settings.enable_transparent_header_home or section.settings.enable_transparent_header_product or section.settings.enable_transparent_header_collection }}"
     }
   ],
   "presets": []

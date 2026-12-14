@@ -24,6 +24,35 @@
   }
 
   {%- liquid
+    assign pw_tracking = settings.pw_heading_letter_spacing | default: 0 | times: 0.01
+    assign pw_heading_classes = '.pw-collection-header__title, .pw-footer__heading, .pw-hero__heading, .pw-image-links__label, .pw-image-text__heading, .pw-product-details h2, .pw-reviews__heading, .pw-rich-text__heading, .pw-wishlist h1, .pw-section-heading h2, .pw-tile__heading'
+  -%}
+  /* Heading settings (Pocketwatch brand > Headings). html:root outranks the :root values in pocketwatch.css. */
+  html:root {
+    --font-h1--letter-spacing: {{ pw_tracking }}em;
+    --font-h2--letter-spacing: {{ pw_tracking }}em;
+    --font-h3--letter-spacing: {{ pw_tracking }}em;
+    --font-h4--letter-spacing: {{ pw_tracking }}em;
+    --font-h5--letter-spacing: {{ pw_tracking }}em;
+    --font-h6--letter-spacing: {{ pw_tracking }}em;
+    {%- unless settings.pw_heading_uppercase %}
+    --font-h1--case: none;
+    --font-h2--case: none;
+    --font-h3--case: none;
+    --font-h4--case: none;
+    --font-h5--case: none;
+    --font-h6--case: none;
+    {%- endunless %}
+  }
+
+  body :is({{ pw_heading_classes }}) {
+    letter-spacing: {{ pw_tracking }}em;
+    {%- unless settings.pw_heading_uppercase %}
+    text-transform: none;
+    {%- endunless %}
+  }
+
+  {%- liquid
     assign c_charcoal = settings.pw_color_charcoal | default: '#242424'
     assign c_sangria = settings.pw_color_sangria | default: '#2C0E11'
     assign c_olive = settings.pw_color_olive | default: '#2C2F26'
