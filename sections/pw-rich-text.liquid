@@ -15,7 +15,7 @@
 -%}
 {%- if body != blank or s.heading != blank or faqs.size > 0 -%}
   <div
-    class="pw-section pw-rich-text pw-rich-text--{{ s.alignment }} color-scheme-{{ s.color_scheme.id }}"
+    class="pw-section pw-rich-text pw-rich-text--{{ s.alignment }} color-scheme-{{ s.color_scheme }}"
     style="--pw-pad-top: {{ s.padding_top }}px; --pw-pad-bottom: {{ s.padding_bottom }}px;"
   >
     <div class="pw-container">
@@ -129,7 +129,7 @@
     { "type": "checkbox", "id": "heading_is_h1", "label": "Use as the page heading (H1)", "default": false },
     { "type": "richtext", "id": "text", "label": "Text" },
     { "type": "select", "id": "alignment", "label": "Alignment", "options": [{ "value": "left", "label": "Left" }, { "value": "center", "label": "Centre" }], "default": "left" },
-    { "type": "color_scheme", "id": "color_scheme", "label": "Colour scheme", "default": "scheme-white" },
+    { "type": "select", "id": "color_scheme", "label": "Colour scheme", "options": [{ "value": "scheme-white", "label": "White" }, { "value": "scheme-ivory", "label": "Ivory" }, { "value": "scheme-sangria", "label": "Sangria" }, { "value": "scheme-olive", "label": "Olive" }], "default": "scheme-white" },
     { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 48 },
     { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 48 }
   ],

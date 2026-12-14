@@ -8,7 +8,7 @@
   assign desktop_ratio = s.desktop_ratio | default: 2.4
 -%}
 <div
-  class="pw-hero pw-hero--align-{{ s.alignment }} pw-hero--mobile-{{ s.mobile_copy }} pw-hero--text-{{ s.text_tone }} color-scheme-{{ s.color_scheme.id }}"
+  class="pw-hero pw-hero--align-{{ s.alignment }} pw-hero--mobile-{{ s.mobile_copy }} pw-hero--text-{{ s.text_tone }} color-scheme-{{ s.color_scheme }}"
   style="--pw-hero-ratio: {{ desktop_ratio }}; --pw-hero-ratio-mobile: {{ s.mobile_ratio }}; --pw-hero-overlay: {{ s.overlay | divided_by: 100.0 }};"
 >
   <div class="pw-hero__media">
@@ -212,7 +212,7 @@
     { "type": "text", "id": "text", "label": "Text", "default": "A personal gift, engraved with your words." },
     { "type": "text", "id": "button_label", "label": "Button label", "default": "Shop best sellers" },
     { "type": "url", "id": "button_link", "label": "Button link" },
-    { "type": "color_scheme", "id": "color_scheme", "label": "Colour scheme", "default": "scheme-white" }
+    { "type": "select", "id": "color_scheme", "label": "Colour scheme", "options": [{ "value": "scheme-white", "label": "White" }, { "value": "scheme-ivory", "label": "Ivory" }, { "value": "scheme-sangria", "label": "Sangria" }, { "value": "scheme-olive", "label": "Olive" }], "default": "scheme-white" }
   ],
   "presets": [{ "name": "Pocketwatch hero" }]
 }

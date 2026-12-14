@@ -121,7 +121,7 @@
         "id": "pw_use_master_logo",
         "label": "Use master SVG logo in header",
         "default": true,
-        "info": "Renders assets/pocketwatch-logo.svg inline. Untick only to use the image logo above."
+        "info": "Shows the master Pocketwatch SVG when no logo image is uploaded under Logo and favicon. An uploaded logo always takes priority."
       },
       {
         "type": "range",
@@ -146,75 +146,6 @@
       {
         "type": "header",
         "content": "Colour schemes"
-      },
-      {
-        "type": "color_scheme_group",
-        "id": "color_schemes",
-        "definition": [
-          {
-            "type": "color",
-            "id": "background",
-            "label": "Background",
-            "default": "#FFFFFF"
-          },
-          {
-            "type": "color",
-            "id": "text",
-            "label": "Text",
-            "default": "#242424"
-          },
-          {
-            "type": "color",
-            "id": "button",
-            "label": "Primary button",
-            "default": "#2C0E11"
-          },
-          {
-            "type": "color",
-            "id": "button_label",
-            "label": "Primary button label",
-            "default": "#FFFFFF"
-          },
-          {
-            "type": "color",
-            "id": "secondary_button",
-            "label": "Secondary button outline and label",
-            "default": "#2C2F26"
-          },
-          {
-            "type": "color",
-            "id": "secondary_button_hover_label",
-            "label": "Secondary button hover label",
-            "default": "#FFFFFF"
-          },
-          {
-            "type": "color",
-            "id": "accent",
-            "label": "Decorative accent",
-            "default": "#B38B64"
-          },
-          {
-            "type": "color",
-            "id": "divider",
-            "label": "Dividers",
-            "default": "#B9BEC1"
-          }
-        ],
-        "role": {
-          "background": {
-            "solid": "background",
-            "gradient": "background"
-          },
-          "text": "text",
-          "primary_button": "button",
-          "on_primary_button": "button_label",
-          "primary_button_border": "button",
-          "secondary_button": "background",
-          "on_secondary_button": "secondary_button",
-          "secondary_button_border": "secondary_button",
-          "icons": "text",
-          "links": "text"
-        }
       },
       {
         "type": "header",

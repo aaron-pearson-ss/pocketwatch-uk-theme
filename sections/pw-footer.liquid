@@ -3,7 +3,7 @@
   localisation (when more than one country or language is configured), policies and payment icons.
 {%- endcomment -%}
 <div
-  class="pw-footer color-scheme-{{ section.settings.color_scheme.id }}"
+  class="pw-footer color-scheme-{{ section.settings.color_scheme }}"
   style="--pw-pad-top: {{ section.settings.padding_top }}px; --pw-pad-bottom: {{ section.settings.padding_bottom }}px;"
 >
   <div class="pw-container">
@@ -264,7 +264,7 @@
   "class": "pw-footer-section",
   "enabled_on": { "groups": ["footer"] },
   "settings": [
-    { "type": "color_scheme", "id": "color_scheme", "label": "Colour scheme", "default": "scheme-olive" },
+    { "type": "select", "id": "color_scheme", "label": "Colour scheme", "options": [{ "value": "scheme-white", "label": "White" }, { "value": "scheme-ivory", "label": "Ivory" }, { "value": "scheme-sangria", "label": "Sangria" }, { "value": "scheme-olive", "label": "Olive" }], "default": "scheme-olive" },
     { "type": "header", "content": "Newsletter" },
     { "type": "checkbox", "id": "show_newsletter", "label": "Show newsletter sign-up", "default": true, "info": "Adds subscribers as Shopify customers who accept marketing." },
     { "type": "text", "id": "newsletter_heading", "label": "Heading", "default": "Letters from Pocketwatch" },
