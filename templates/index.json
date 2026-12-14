@@ -12,8 +12,8 @@
     "hero": {
       "type": "pw-hero",
       "settings": {
-        "image": "shopify://shop_images/Swiss_gold_pocket_watch_in_burgundy_glow.png",
-        "desktop_ratio": 2.4,
+        "image": "shopify://shop_images/Gold_watch_against_an_olive_glow.png",
+        "desktop_ratio": 2.2,
         "mobile_ratio": "0.8",
         "overlay": 0,
         "alignment": "left",
