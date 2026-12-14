@@ -199,6 +199,24 @@ h2,
   --color-foreground-rgb: var(--pw-charcoal-rgb);
 }
 
+/* Subtle dark gradient behind the transparent header (Header > Dark gradient behind transparent header).
+   It fades out when Horizon turns the header solid: on scroll, or when a menu is open. */
+#header-component[transparent]::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 -48px;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgb(0 0 0 / var(--pw-header-shade, 0)) 0%, rgb(0 0 0 / 0) 100%);
+  transition: opacity var(--animation-speed-fast, 0.2s) ease;
+}
+
+#header-component[transparent][data-sticky-state='active']::before,
+#header-component[transparent]:has(.menu-list__link:hover)::before,
+#header-component[transparent]:has(header-menu[aria-expanded='true'])::before {
+  opacity: 0;
+}
+
 #header-component:not([transparent]):not([data-pw-menu-lines='off']) .header__row--top {
   border-block-end: 1px solid var(--pw-silver);
 }
