@@ -67,6 +67,7 @@
             "menu_font_style": "regular",
             "type_font_primary_link": "subheading",
             "type_case_primary_link": "uppercase",
+            "pw_menu_item_gap": 32,
             "menu_style": "text",
             "featured_products_aspect_ratio": "4 / 5",
             "featured_collections_aspect_ratio": "16 / 9",
