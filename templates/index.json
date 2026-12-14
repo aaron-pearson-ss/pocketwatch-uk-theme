@@ -13,9 +13,9 @@
       "type": "pw-hero",
       "settings": {
         "image": "shopify://shop_images/Swiss_gold_pocket_watch_in_burgundy_glow.png",
-        "desktop_ratio": 3,
+        "desktop_ratio": 2.4,
         "mobile_ratio": "0.8",
-        "overlay": 35,
+        "overlay": 0,
         "alignment": "left",
         "text_tone": "light",
         "mobile_copy": "below",
@@ -321,6 +321,7 @@
         "p2"
       ],
       "settings": {
+        "image": "shopify://shop_images/Screenshot_2026-12-14_at_17.57.45.png",
         "show_placeholder": true,
         "image_position": "left",
         "eyebrow": "",
