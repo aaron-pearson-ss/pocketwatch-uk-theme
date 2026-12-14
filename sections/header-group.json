@@ -20,9 +20,9 @@
             "text": "Free diamond engraving on eligible watches",
             "link": "",
             "font": "var(--font-subheading--family)",
-            "font_size": "0.75rem",
+            "font_size": "0.625rem",
             "weight": "",
-            "letter_spacing": "normal",
+            "letter_spacing": "loose",
             "case": "uppercase",
             "text_color": ""
           },
@@ -39,8 +39,8 @@
         "background_color": "{{ settings.color_palette.color2 }}",
         "divider_width": 0,
         "divider_color": "#b9bec1",
-        "padding-block-start": 8,
-        "padding-block-end": 8
+        "padding-block-start": 10,
+        "padding-block-end": 10
       }
     },
     "header_section": {
