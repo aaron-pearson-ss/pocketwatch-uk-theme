@@ -82,6 +82,7 @@
               "settings": {
                 "show_vendor": true,
                 "link_vendor": true,
+                "vendor_uppercase": true,
                 "show_rating": true,
                 "reviews_anchor": "#reviews"
               },
@@ -135,7 +136,10 @@
               "type": "pw-engraving",
               "settings": {
                 "fallback_tag": "",
-                "heading": "Diamond engraving",
+                "panel_background": "{{ settings.color_palette.background }}",
+                "fee_product": "",
+                "add_label": "Add for [price]",
+                "heading": "Diamond Engraving",
                 "supporting_copy": "A name, a date or a few words, engraved on the polished case back.",
                 "supporting_copy_front_back": "A name, a date or a few words, engraved on the case front or back.",
                 "line_limits": "8,14,19,19,14,8",
@@ -207,6 +211,8 @@
                   "type": "add-to-cart",
                   "static": true,
                   "settings": {
+                    "pw_show_price": true,
+                    "pw_show_wishlist": true,
                     "style_class": "button",
                     "custom_button_background": "{{ settings.color_palette.foreground }}",
                     "custom_button_text": "{{ settings.color_palette.background }}",
@@ -222,6 +228,18 @@
                 }
               },
               "block_order": []
+            },
+            "pw_gift_wrap": {
+              "type": "pw-gift-wrap",
+              "settings": {
+                "wrap_product": "",
+                "label": "Add gift wrap for [price]",
+                "added_label": "Gift wrap added to your basket",
+                "confirm_label": "Add gift wrap · [price]",
+                "sold_out_label": "Sorry, that gift wrap is out of stock.",
+                "error_label": "Sorry, gift wrap couldn't be added. Please try again."
+              },
+              "blocks": {}
             },
             "pw_extras": {
               "type": "pw-purchase-extras",
@@ -255,14 +273,6 @@
                 "target": "#description"
               },
               "blocks": {}
-            },
-            "pw_gift_wrap": {
-              "type": "pw-gift-wrap",
-              "settings": {
-                "label": "Add gift wrap for [price]",
-                "added_label": "Gift wrap added to your basket",
-            "error_label": "Sorry, gift wrap couldn't be added. Please try again."
-              }
             }
           },
           "block_order": [
