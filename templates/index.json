@@ -13,6 +13,9 @@
       "type": "pw-hero",
       "settings": {
         "image": "shopify://shop_images/Gold_watch_against_an_olive_glow.png",
+        "image_fit": "whole",
+        "below_header": true,
+        "background": "#030303",
         "desktop_ratio": 1.6,
         "max_height": 100,
         "min_height": 100,
@@ -122,7 +125,7 @@
         "double"
       ],
       "settings": {
-        "heading": "Shop By Style",
+        "heading": "Shop By Collection",
         "intro": "",
         "link_label": "All pocket watches",
         "link": "shopify://collections/pocket-watches",
@@ -257,6 +260,7 @@
             },
             "pw_wishlist": {
               "type": "pw-card-wishlist",
+              "disabled": true,
               "settings": {
                 "position": "price"
               },
@@ -277,10 +281,10 @@
                 "alignment": "center",
                 "type_preset": "custom",
                 "font": "var(--font-body--family)",
-                "font_size": "1rem",
+                "font_size": "0.625rem",
                 "line_height": "normal",
                 "letter_spacing": "normal",
-                "case": "none",
+                "case": "uppercase",
                 "wrap": "pretty",
                 "text_color": "",
                 "background": false,
@@ -299,16 +303,16 @@
                 "show_sale_price_first": true,
                 "show_installments": false,
                 "show_tax_info": false,
-                "type_preset": "paragraph",
+                "type_preset": "custom",
                 "width": "100%",
                 "alignment": "left",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
+                "font": "var(--font-subheading--family)",
+                "font_size": "0.625rem",
                 "line_height": "normal",
                 "letter_spacing": "normal",
                 "case": "none",
                 "text_color": "",
-                "padding-block-start": 0,
+                "padding-block-start": 4,
                 "padding-block-end": 0,
                 "padding-inline-start": 0,
                 "padding-inline-end": 0
