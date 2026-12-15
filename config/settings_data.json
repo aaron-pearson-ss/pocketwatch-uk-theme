@@ -10,6 +10,7 @@
 {
   "current": {
     "logo": "shopify://shop_images/Pocketwatch-Antique-Gold_ac2d5b54-d104-4263-8561-6a462b7cb12a.svg",
+    "logo_inverse": "shopify://shop_images/Pocketwatch-Pale-Champagne.svg",
     "logo_height": 68,
     "logo_height_mobile": 63,
     "pw_color_charcoal": "#242424",
