@@ -102,7 +102,7 @@
         "full": {
           "type": "link",
           "settings": {
-            "image": "shopify://shop_images/engraving-templeton-silver.webp",
+            "image": "shopify://shop_images/Screenshot_2026-12-14_at_17.57.45.png",
             "collection": "engraved-pocket-watches",
             "label": "Engraved",
             "caption": "A solid lid that protects the dial.",
@@ -112,9 +112,9 @@
         "double": {
           "type": "link",
           "settings": {
-            "image": "shopify://shop_images/Screenshot_2026-12-14_at_17.57.45.png",
+            "image": "shopify://shop_images/V5H2K26UNrUkJZQj0ZTZG6D423ZR0V7iY4FIPqQ8.png",
             "collection": "wedding-gifts",
-            "label": "Wedding",
+            "label": "Limited Edition",
             "caption": "Lids front and back, opening on the movement.",
             "link": "shopify://collections/wedding-gifts"
           }
@@ -510,7 +510,7 @@
     "heritage": {
       "type": "pw-image-text",
       "settings": {
-        "image": "shopify://shop_images/b27_2.jpg",
+        "image": "shopify://shop_images/il_fullxfull.3430935013_4mx6.jpg",
         "show_placeholder": false,
         "image_position": "right",
         "eyebrow": "POCKETWATCH",
