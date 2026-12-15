@@ -93,7 +93,7 @@
         "show_search": true,
         "search_position": "left",
         "search_row": "top",
-        "pw_search_display": "icon",
+        "pw_search_display": "box",
         "pw_search_placeholder": "Let's find the perfect pocket watch...",
         "show_country": true,
         "country_selector_style": false,

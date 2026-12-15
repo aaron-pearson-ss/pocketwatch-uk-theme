@@ -254,7 +254,9 @@
             },
             "pw_wishlist": {
               "type": "pw-card-wishlist",
-              "settings": {},
+              "settings": {
+                "position": "price"
+              },
               "blocks": {}
             },
             "pw_vendor": {
@@ -266,10 +268,11 @@
               "type": "product-title",
               "name": "t:names.product_title",
               "settings": {
-                "width": "100%",
+                "pw_use_short_title": true,
+                "width": "fit-content",
                 "max_width": "normal",
-                "alignment": "left",
-                "type_preset": "paragraph",
+                "alignment": "center",
+                "type_preset": "custom",
                 "font": "var(--font-body--family)",
                 "font_size": "1rem",
                 "line_height": "normal",
@@ -329,12 +332,12 @@
         "mobile_columns": "2",
         "mobile_card_size": "60cqw",
         "columns_gap": 24,
-        "rows_gap": 32,
+        "rows_gap": 13,
         "icons_style": "arrow",
         "icons_shape": "none",
         "section_width": "page-width",
         "horizontal_alignment": "flex-start",
-        "gap": 28,
+        "gap": 27,
         "background_color": "",
         "padding-block-start": 48,
         "padding-block-end": 56

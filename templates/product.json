@@ -11,6 +11,7 @@
   "sections": {
     "breadcrumbs": {
       "type": "pw-breadcrumbs",
+      "disabled": true,
       "settings": {
         "fallback_collection": "",
         "padding_top": 16,
@@ -275,7 +276,7 @@
         "limit_details_width": false,
         "gap": 48,
         "enable_sticky_add_to_cart": true,
-        "background_color": "#FFF8F2",
+        "background_color": "#fff8f2",
         "padding-block-start": 20,
         "padding-block-end": 20
       }
@@ -390,6 +391,7 @@
               "type": "product-title",
               "name": "t:names.product_title",
               "settings": {
+                "pw_use_short_title": true,
                 "width": "100%",
                 "max_width": "normal",
                 "alignment": "left",
@@ -532,6 +534,7 @@
               "type": "product-title",
               "name": "t:names.product_title",
               "settings": {
+                "pw_use_short_title": true,
                 "width": "100%",
                 "max_width": "normal",
                 "alignment": "left",

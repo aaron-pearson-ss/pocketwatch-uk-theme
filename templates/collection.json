@@ -69,11 +69,11 @@
             "enable_filtering": true,
             "filter_style": "horizontal",
             "filter_width": "centered",
-            "text_label_case": "default",
+            "text_label_case": "uppercase",
             "show_swatch_label": false,
             "show_filter_label": true,
             "enable_sorting": true,
-            "enable_grid_density": false,
+            "enable_grid_density": true,
             "background_color": "",
             "text_color": "",
             "padding-block-start": 8,
@@ -81,7 +81,10 @@
             "padding-inline-start": 0,
             "padding-inline-end": 0,
             "facets_margin_bottom": 8,
-            "facets_margin_right": 20
+            "facets_margin_right": 20,
+            "pw_filter_font_size": 11,
+            "pw_filter_letter_spacing": 8,
+            "pw_filter_gap": 28
           },
           "blocks": {}
         },
@@ -120,7 +123,9 @@
             },
             "pw_wishlist": {
               "type": "pw-card-wishlist",
-              "settings": {},
+              "settings": {
+                "position": "price"
+              },
               "blocks": {}
             },
             "pw_vendor": {
@@ -132,6 +137,7 @@
               "type": "product-title",
               "name": "t:names.product_title",
               "settings": {
+                "pw_use_short_title": true,
                 "width": "100%",
                 "max_width": "normal",
                 "alignment": "left",
@@ -191,7 +197,7 @@
       ],
       "settings": {
         "layout_type": "grid",
-        "product_card_size": "large",
+        "product_card_size": "medium",
         "mobile_product_card_size": "small",
         "enable_infinite_scroll": false,
         "products_per_page": 24,
