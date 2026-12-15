@@ -109,7 +109,7 @@
     {% # These elements are always rendered in the horizontal bar that's why we apply the .facets--horizontal class %}
     <div
       class="facets facets--horizontal facets-controls-wrapper spacing-style{% if has_custom_color %} color-custom-{{ block.id }}{% endif %}"
-      style="{% render 'spacing-style', settings: block_settings %}{% if block_settings.text_label_case == 'uppercase' %} --facet-label-transform: uppercase;{% endif %}"
+      style="{% render 'spacing-style', settings: block_settings %}{% if block_settings.text_label_case == 'uppercase' %} --facet-label-transform: uppercase;{% endif %} --pw-filter-size: {{ block_settings.pw_filter_font_size | default: 13 }}px; --pw-filter-tracking: {{ block_settings.pw_filter_letter_spacing | default: 0 | times: 0.01 }}em; --facets-form-horizontal-gap: {{ block_settings.pw_filter_gap | default: 28 }}px;"
     >
       {% if block_settings.enable_filtering %}
         <h4 class="facets--filters-title">{{ 'content.filters' | t }}</h4>
@@ -171,7 +171,7 @@
   >
     <div
       class="facets facets--{{ block_settings.filter_style }} spacing-style"
-      style="{% render 'spacing-style', settings: block_settings %}{% if block_settings.text_label_case == 'uppercase' %} --facet-label-transform: uppercase;{% endif %}"
+      style="{% render 'spacing-style', settings: block_settings %}{% if block_settings.text_label_case == 'uppercase' %} --facet-label-transform: uppercase;{% endif %} --pw-filter-size: {{ block_settings.pw_filter_font_size | default: 13 }}px; --pw-filter-tracking: {{ block_settings.pw_filter_letter_spacing | default: 0 | times: 0.01 }}em; --facets-form-horizontal-gap: {{ block_settings.pw_filter_gap | default: 28 }}px;"
       aria-label="{{ 'accessibility.filters' | t }}"
     >
       <facets-form-component
@@ -1474,6 +1474,41 @@
       "unit": "px",
       "default": 20,
       "visible_if": "{{ block.settings.filter_style == 'vertical' }}"
+    },
+    {
+      "type": "header",
+      "content": "Filter text"
+    },
+    {
+      "type": "range",
+      "id": "pw_filter_font_size",
+      "label": "Text size",
+      "min": 11,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "default": 13
+    },
+    {
+      "type": "range",
+      "id": "pw_filter_letter_spacing",
+      "label": "Letter spacing",
+      "min": 0,
+      "max": 20,
+      "step": 1,
+      "unit": "%",
+      "default": 8
+    },
+    {
+      "type": "range",
+      "id": "pw_filter_gap",
+      "label": "Space between filters",
+      "min": 8,
+      "max": 64,
+      "step": 2,
+      "unit": "px",
+      "default": 28,
+      "visible_if": "{{ block.settings.filter_style == 'horizontal' }}"
     }
   ]
 }
