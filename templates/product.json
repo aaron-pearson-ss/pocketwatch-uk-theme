@@ -136,7 +136,7 @@
               "type": "pw-engraving",
               "settings": {
                 "fallback_tag": "",
-                "panel_background": "{{ settings.color_palette.background }}",
+                "panel_background": "#FFF8F2",
                 "fee_product": "",
                 "add_label": "Add for [price]",
                 "heading": "Diamond Engraving",
@@ -295,7 +295,7 @@
         "limit_details_width": false,
         "gap": 48,
         "enable_sticky_add_to_cart": true,
-        "background_color": "#fff8f2",
+        "background_color": "",
         "padding-block-start": 20,
         "padding-block-end": 20
       }
