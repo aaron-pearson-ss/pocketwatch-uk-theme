@@ -1,0 +1,348 @@
+{%- comment -%}
+  Review carousel with a rating summary panel. Content is entered by hand as a placeholder
+  until the reviews provider's widget is added; copy reviews exactly as published.
+{%- endcomment -%}
+{%- assign s = section.settings -%}
+{%- capture star -%}<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="m10 1.6 2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 15l-5.2 2.8 1-5.9L1.5 7.8l5.9-.8Z" fill="currentColor"/></svg>{%- endcapture -%}
+<div
+  class="pw-section pw-review-carousel color-scheme-{{ s.color_scheme }}"
+  style="--pw-pad-top: {{ s.padding_top }}px; --pw-pad-bottom: {{ s.padding_bottom }}px;"
+>
+  <div class="pw-container">
+    {%- if s.heading != blank -%}
+      <h2 class="pw-review-carousel__heading">{{ s.heading | escape }}</h2>
+    {%- endif -%}
+    <div class="pw-review-carousel__layout">
+      {%- if s.show_summary -%}
+        <div class="pw-review-carousel__summary color-scheme-{{ s.summary_scheme }}">
+          {%- if s.summary_label != blank -%}
+            <p class="pw-review-carousel__summary-label">{{ s.summary_label | escape }}</p>
+          {%- endif -%}
+          {%- assign avg = s.summary_average | plus: 0 -%}
+          <p class="pw-review-carousel__stars pw-review-carousel__stars--summary" aria-label="{{ s.summary_average | escape }} out of 5">
+            {%- for i in (1..5) -%}
+              {%- assign fill = avg | minus: forloop.index0 | at_most: 1 | at_least: 0 | times: 100 -%}
+              <span class="pw-review-carousel__star" style="--pw-fill: {{ fill }}%;">{{ star }}</span>
+            {%- endfor -%}
+          </p>
+          {%- if s.summary_average != blank -%}
+            <p class="pw-review-carousel__summary-meta">{{ s.summary_average | escape }} average</p>
+          {%- endif -%}
+          {%- if s.summary_count != blank -%}
+            <p class="pw-review-carousel__summary-meta">{{ s.summary_count | escape }} reviews</p>
+          {%- endif -%}
+          {%- if s.summary_source != blank -%}
+            {%- if s.summary_link != blank -%}
+              <a class="pw-review-carousel__source" href="{{ s.summary_link }}" target="_blank" rel="noopener">{{ s.summary_source | escape }}</a>
+            {%- else -%}
+              <p class="pw-review-carousel__source">{{ s.summary_source | escape }}</p>
+            {%- endif -%}
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+
+      <pw-review-carousel class="pw-review-carousel__track-wrap">
+        <button type="button" class="pw-review-carousel__nav pw-review-carousel__nav--prev" data-dir="-1" aria-label="Previous reviews">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
+        </button>
+        <ul class="pw-review-carousel__track list-unstyled" role="list" tabindex="0" aria-label="{{ s.heading | default: 'Customer reviews' | escape }}">
+          {%- for block in section.blocks -%}
+            <li class="pw-review-carousel__card" {{ block.shopify_attributes }}>
+              <div class="pw-review-carousel__card-head">
+                <span class="pw-review-carousel__name">{{ block.settings.name | escape }}</span>
+                <span class="pw-review-carousel__stars" aria-label="{{ block.settings.rating }} out of 5">
+                  {%- for i in (1..5) -%}
+                    <span class="pw-review-carousel__star" style="--pw-fill: {% if forloop.index <= block.settings.rating %}100{% else %}0{% endif %}%;">{{ star }}</span>
+                  {%- endfor -%}
+                </span>
+              </div>
+              {%- if block.settings.verified -%}
+                <p class="pw-review-carousel__verified">
+                  <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="currentColor"/><path d="m4.6 8.2 2.2 2.2 4.6-4.8" fill="none" stroke="var(--color-background)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  Verified customer
+                </p>
+              {%- endif -%}
+              <p class="pw-review-carousel__text">{{ block.settings.text | escape }}</p>
+              {%- if block.settings.date != blank -%}
+                <p class="pw-review-carousel__date">{{ block.settings.date | escape }}</p>
+              {%- endif -%}
+            </li>
+          {%- endfor -%}
+        </ul>
+        <button type="button" class="pw-review-carousel__nav pw-review-carousel__nav--next" data-dir="1" aria-label="Next reviews">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+        </button>
+      </pw-review-carousel>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+  if (!customElements.get('pw-review-carousel')) {
+    customElements.define(
+      'pw-review-carousel',
+      class extends HTMLElement {
+        connectedCallback() {
+          const track = this.querySelector('.pw-review-carousel__track');
+          this.querySelectorAll('[data-dir]').forEach((button) => {
+            button.addEventListener('click', () => {
+              const card = track.querySelector('.pw-review-carousel__card');
+              const step = card ? card.getBoundingClientRect().width + 16 : track.clientWidth;
+              const dir = Number(button.dataset.dir) * (document.dir === 'rtl' ? -1 : 1);
+              track.scrollBy({ left: dir * step, behavior: 'smooth' });
+            });
+          });
+        }
+      }
+    );
+  }
+</script>
+
+{% stylesheet %}
+  .pw-review-carousel__heading {
+    margin: 0 0 24px;
+    text-align: center;
+  }
+
+  .pw-review-carousel__layout {
+    display: grid;
+    grid-template-columns: minmax(200px, 260px) minmax(0, 1fr);
+    gap: 24px;
+    align-items: stretch;
+  }
+
+  .pw-review-carousel__layout:not(:has(.pw-review-carousel__summary)) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pw-review-carousel__summary {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 28px 20px;
+    text-align: center;
+    background: var(--color-background);
+    color: var(--color-foreground);
+  }
+
+  .pw-review-carousel__summary p {
+    margin: 0;
+  }
+
+  .pw-review-carousel__summary-label {
+    font-family: var(--font-h4--family);
+    font-weight: var(--font-h4--weight);
+    font-size: var(--font-h4--size);
+  }
+
+  .pw-review-carousel__summary-meta {
+    font-size: var(--pw-text-xs);
+    opacity: 0.85;
+  }
+
+  .pw-review-carousel__source {
+    margin-top: 6px;
+    font-size: var(--pw-text-2xs);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: inherit;
+  }
+
+  .pw-review-carousel__stars {
+    display: inline-flex;
+    gap: 2px;
+    color: var(--pw-gold);
+  }
+
+  .pw-review-carousel__stars--summary {
+    gap: 4px;
+  }
+
+  .pw-review-carousel__star {
+    position: relative;
+    display: inline-block;
+    width: 15px;
+    height: 15px;
+    color: color-mix(in srgb, currentColor 25%, transparent);
+  }
+
+  .pw-review-carousel__stars--summary .pw-review-carousel__star {
+    width: 22px;
+    height: 22px;
+  }
+
+  .pw-review-carousel__star svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .pw-review-carousel__star::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--pw-gold);
+    clip-path: inset(0 calc(100% - var(--pw-fill, 100%)) 0 0);
+    mask: var(--pw-star-mask) center / contain no-repeat;
+  }
+
+  .pw-review-carousel {
+    --pw-star-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='m10 1.6 2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 15l-5.2 2.8 1-5.9L1.5 7.8l5.9-.8Z'/%3E%3C/svg%3E");
+  }
+
+  .pw-review-carousel__track-wrap {
+    position: relative;
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr) 40px;
+    align-items: center;
+    min-width: 0;
+  }
+
+  .pw-review-carousel__track {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - 48px) / 4);
+    gap: 16px;
+    margin: 0;
+    padding: 4px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .pw-review-carousel__track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .pw-review-carousel__card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 20px;
+    scroll-snap-align: start;
+    border: 1px solid color-mix(in srgb, var(--pw-silver) 60%, transparent);
+    background: var(--color-background);
+  }
+
+  .pw-review-carousel__card p {
+    margin: 0;
+  }
+
+  .pw-review-carousel__card-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .pw-review-carousel__name {
+    font-weight: 600;
+    font-size: var(--pw-text-sm);
+  }
+
+  .pw-review-carousel__verified {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: var(--pw-text-2xs);
+    opacity: 0.85;
+  }
+
+  .pw-review-carousel__verified svg {
+    width: 14px;
+    height: 14px;
+    color: var(--color-foreground);
+  }
+
+  .pw-review-carousel__text {
+    flex: 1;
+    font-size: var(--pw-text-sm);
+    line-height: var(--font-paragraph--line-height);
+  }
+
+  .pw-review-carousel__date {
+    align-self: flex-end;
+    font-size: var(--pw-text-2xs);
+    opacity: 0.7;
+  }
+
+  .pw-review-carousel__nav {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  .pw-review-carousel__nav svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  @media screen and (max-width: 989px) {
+    .pw-review-carousel__track {
+      grid-auto-columns: calc((100% - 16px) / 2);
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+    .pw-review-carousel__layout {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .pw-review-carousel__track-wrap {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .pw-review-carousel__nav {
+      display: none;
+    }
+
+    .pw-review-carousel__track {
+      grid-auto-columns: 85%;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Review carousel",
+  "tag": "section",
+  "class": "pw-review-carousel-section",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading" },
+    { "type": "header", "content": "Rating summary" },
+    { "type": "checkbox", "id": "show_summary", "label": "Show rating summary", "default": true },
+    { "type": "text", "id": "summary_label", "label": "Rating label", "default": "Excellent" },
+    { "type": "text", "id": "summary_average", "label": "Average rating", "info": "For example 4.79. Copy it from your reviews provider." },
+    { "type": "text", "id": "summary_count", "label": "Number of reviews", "info": "For example 3,748." },
+    { "type": "text", "id": "summary_source", "label": "Reviews provider", "default": "REVIEWS.io" },
+    { "type": "url", "id": "summary_link", "label": "Provider link" },
+    { "type": "select", "id": "summary_scheme", "label": "Summary colour scheme", "options": [{ "value": "scheme-white", "label": "White" }, { "value": "scheme-ivory", "label": "Ivory" }, { "value": "scheme-sangria", "label": "Sangria" }, { "value": "scheme-olive", "label": "Olive" }], "default": "scheme-olive" },
+    { "type": "header", "content": "Section" },
+    { "type": "select", "id": "color_scheme", "label": "Colour scheme", "options": [{ "value": "scheme-white", "label": "White" }, { "value": "scheme-ivory", "label": "Ivory" }, { "value": "scheme-sangria", "label": "Sangria" }, { "value": "scheme-olive", "label": "Olive" }], "default": "scheme-white" },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 48 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 48 }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Review",
+      "settings": [
+        { "type": "text", "id": "name", "label": "Reviewer name" },
+        { "type": "range", "id": "rating", "label": "Rating", "min": 1, "max": 5, "step": 1, "default": 5 },
+        { "type": "checkbox", "id": "verified", "label": "Verified customer", "default": true },
+        { "type": "textarea", "id": "text", "label": "Review" },
+        { "type": "text", "id": "date", "label": "Date", "info": "As shown by your reviews provider, for example 2 months ago." }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Review carousel" }]
+}
+{% endschema %}
