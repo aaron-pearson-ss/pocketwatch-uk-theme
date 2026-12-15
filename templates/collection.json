@@ -123,6 +123,7 @@
             },
             "pw_wishlist": {
               "type": "pw-card-wishlist",
+              "disabled": true,
               "settings": {
                 "position": "price"
               },
