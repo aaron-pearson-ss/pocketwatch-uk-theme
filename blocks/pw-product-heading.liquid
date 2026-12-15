@@ -64,16 +64,18 @@
   .product-details .pw-product-heading .pw-product-title,
   .pw-product-heading .pw-product-title {
     margin: 0;
-    font-family: var(--font-heading--family);
-    font-weight: 400;
-    font-size: clamp(1.625rem, 1.1rem + 1.1vw, 2.125rem);
-    line-height: 1.2;
+    font-family: var(--font-h2--family);
+    font-style: var(--font-h2--style);
+    font-weight: var(--font-h2--weight);
+    font-size: var(--font-h2--size);
+    line-height: var(--font-h2--line-height);
+    letter-spacing: var(--font-h2--letter-spacing);
+    text-transform: none;
   }
 
   .product-details .pw-product-heading .pw-product-title--long,
   .pw-product-title--long {
-    font-size: clamp(1.5rem, 1.05rem + 0.9vw, 1.75rem);
-    letter-spacing: 0.01em;
+    font-size: calc(var(--font-h2--size) * 0.85);
   }
 
   .pw-rating {
@@ -83,14 +85,14 @@
     gap: 4px 10px;
     min-height: 44px;
     color: var(--pw-charcoal);
-    font-size: 15px;
+    font-size: var(--pw-text-sm);
     text-decoration: none;
   }
 
   .pw-rating__stars {
     position: relative;
     display: inline-block;
-    font-size: 17px;
+    font-size: var(--pw-text-lg);
     letter-spacing: 0.08em;
     line-height: 1;
   }

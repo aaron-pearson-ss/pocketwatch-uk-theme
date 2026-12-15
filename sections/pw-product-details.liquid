@@ -119,7 +119,6 @@
 
   .pw-product-details h2 {
     margin: 0 0 20px;
-    text-transform: uppercase;
     scroll-margin-top: calc(var(--header-height, 120px) + 16px);
   }
 
@@ -131,7 +130,7 @@
     width: 100%;
     border-collapse: collapse;
     table-layout: fixed;
-    font-size: 15px;
+    font-size: var(--pw-text-sm);
   }
 
   .pw-spec-table th,
@@ -164,17 +163,19 @@
   }
 
   .pw-disclosure summary {
+    font-family: var(--font-h6--family);
+    font-style: var(--font-h6--style);
+    font-weight: var(--font-h6--weight);
+    font-size: var(--font-h6--size);
+    line-height: var(--font-h6--line-height);
+    letter-spacing: var(--font-h6--letter-spacing);
+    text-transform: var(--font-h6--case);
     display: flex;
     justify-content: space-between;
     align-items: center;
     min-height: 52px;
     cursor: pointer;
     list-style: none;
-    font-family: var(--font-subheading--family);
-    font-weight: 500;
-    font-size: 13px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
   }
 
   .pw-disclosure summary::after {
