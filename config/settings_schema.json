@@ -255,10 +255,11 @@
         "id": "pw_badge_layout",
         "label": "Product card badges",
         "options": [
-          { "value": "row", "label": "Centred row under the image" },
-          { "value": "overlay", "label": "Over the image" }
+          { "value": "image", "label": "Top left of the image" },
+          { "value": "row", "label": "Row under the image" },
+          { "value": "overlay", "label": "Over the image (Horizon style)" }
         ],
-        "default": "row",
+        "default": "image",
         "info": "Shows Sold out, Sale, Engravable and any product tag starting with the badge tag prefix."
       },
       {
@@ -271,7 +272,7 @@
         "unit": "px",
         "default": 6,
         "info": "Space above and below the badge row, and between badges.",
-        "visible_if": "{{ settings.pw_badge_layout == 'row' }}"
+        "visible_if": "{{ settings.pw_badge_layout != 'overlay' }}"
       },
       {
         "type": "text",

@@ -9,10 +9,22 @@
   endif
   assign wrap_variant = wrap.selected_or_first_available_variant
 -%}
-{%- if wrap != blank and wrap_variant.available and closest.product.id != wrap.id -%}
+{%- if wrap != blank and wrap.available and closest.product.id != wrap.id -%}
   {%- assign wrap_price = wrap_variant.price | money_without_trailing_zeros -%}
-  <pw-gift-wrap class="pw-gift-wrap" data-variant-id="{{ wrap_variant.id }}" {{ block.shopify_attributes }}>
-    <button type="button" class="pw-gift-wrap__button">
+  {%- assign has_choices = false -%}
+  {%- unless wrap.has_only_default_variant -%}{%- assign has_choices = true -%}{%- endunless -%}
+  <pw-gift-wrap
+    class="pw-gift-wrap"
+    data-variant-id="{{ wrap_variant.id }}"
+    data-has-choices="{{ has_choices }}"
+    {{ block.shopify_attributes }}
+  >
+    <button
+      type="button"
+      class="pw-gift-wrap__button"
+      data-pw-gift-toggle
+      {% if has_choices %}aria-expanded="false" aria-controls="PwGiftChoices-{{ block.id }}"{% endif %}
+    >
       <span class="pw-gift-wrap__icon" aria-hidden="true">{% render 'pw-icon', icon: 'gift' %}</span>
       <span class="pw-gift-wrap__label" data-pw-gift-label>{{ block.settings.label | replace: '[price]', wrap_price | escape }}</span>
       <span class="pw-gift-wrap__added" data-pw-gift-added hidden>
@@ -20,11 +32,70 @@
         {{ block.settings.added_label | escape }}
       </span>
     </button>
-    <p class="pw-gift-wrap__error" data-pw-gift-error role="alert" hidden>{{ block.settings.error_label | escape }}</p>
+
+    {%- if has_choices -%}
+      <div class="pw-gift-wrap__choices" id="PwGiftChoices-{{ block.id }}" data-pw-gift-choices hidden>
+        {%- for option in wrap.options_with_values -%}
+          <fieldset class="pw-gift-wrap__group">
+            <legend class="pw-gift-wrap__legend">{{ option.name | escape }}</legend>
+            <div class="pw-gift-wrap__swatches">
+              {%- for value in option.values -%}
+                {%- liquid
+                  assign v = value | downcase
+                  assign swatch = ''
+                  if value.swatch.color
+                    assign swatch = value.swatch.color
+                  elsif v contains 'ivory' or v contains 'cream'
+                    assign swatch = '#f4efe4'
+                  elsif v contains 'olive' or v contains 'green'
+                    assign swatch = '#5b6141'
+                  elsif v contains 'burgundy' or v contains 'sangria' or v contains 'red'
+                    assign swatch = '#6d1f2b'
+                  elsif v contains 'black'
+                    assign swatch = '#151515'
+                  elsif v contains 'gold'
+                    assign swatch = '#b8955a'
+                  elsif v contains 'silver'
+                    assign swatch = '#c0c0c0'
+                  elsif v contains 'white'
+                    assign swatch = '#ffffff'
+                  elsif v contains 'navy' or v contains 'blue'
+                    assign swatch = '#1f2a44'
+                  endif
+                -%}
+                <label class="pw-gift-wrap__choice">
+                  <input
+                    type="radio"
+                    name="pw-gift-{{ block.id }}-{{ option.position }}"
+                    value="{{ value | escape }}"
+                    data-pw-gift-option="{{ option.position | minus: 1 }}"
+                    {% if forloop.first %}checked{% endif %}
+                  >
+                  <span class="pw-gift-wrap__pill">
+                    {%- if swatch != '' -%}<span class="pw-gift-wrap__swatch" style="background: {{ swatch }};" aria-hidden="true"></span>{%- endif -%}
+                    {{ value | escape }}
+                  </span>
+                </label>
+              {%- endfor -%}
+            </div>
+          </fieldset>
+        {%- endfor -%}
+        <button type="button" class="pw-button pw-gift-wrap__confirm" data-pw-gift-add>
+          {{ block.settings.confirm_label | replace: '[price]', wrap_price | escape }}
+        </button>
+        <script type="application/json" data-pw-gift-variants>
+          [{%- for variant in wrap.variants -%}{"id":{{ variant.id }},"options":{{ variant.options | json }},"available":{{ variant.available }}}{% unless forloop.last %},{% endunless %}{%- endfor -%}]
+        </script>
+      </div>
+    {%- endif -%}
+
+    <p class="pw-gift-wrap__error" data-pw-gift-error role="alert" hidden></p>
+    <template data-pw-gift-msg="error">{{ block.settings.error_label | escape }}</template>
+    <template data-pw-gift-msg="sold-out">{{ block.settings.sold_out_label | escape }}</template>
   </pw-gift-wrap>
   <script src="{{ 'pw-gift-wrap.js' | asset_url }}" type="module" fetchpriority="low"></script>
 {%- elsif request.design_mode -%}
-  <p class="pw-gift-wrap__setup" {{ block.shopify_attributes }}>Gift wrap: create an active product with the handle "gift-wrap", or pick one in this block's settings.</p>
+  <p class="pw-gift-wrap__setup" {{ block.shopify_attributes }}>Gift wrap: create an active product with the handle "gift-wrap", or pick one in this block's settings. It is hidden while the gift wrap is out of stock.</p>
 {%- endif -%}
 
 {% stylesheet %}
@@ -82,6 +153,84 @@
     display: none;
   }
 
+  .pw-gift-wrap__choices {
+    margin-top: 10px;
+    padding: 16px;
+    border: 1px solid color-mix(in srgb, var(--pw-gold) 45%, transparent);
+    background: color-mix(in srgb, var(--pw-gold) 5%, transparent);
+  }
+
+  .pw-gift-wrap__group {
+    margin: 0 0 14px;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+  }
+
+  .pw-gift-wrap__legend {
+    margin-bottom: 8px;
+    padding: 0;
+    font-size: var(--pw-text-xs, 14px);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .pw-gift-wrap__swatches {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .pw-gift-wrap__choice {
+    position: relative;
+    cursor: pointer;
+  }
+
+  .pw-gift-wrap__choice input {
+    position: absolute;
+    opacity: 0;
+    inset: 0;
+    margin: 0;
+    cursor: pointer;
+  }
+
+  .pw-gift-wrap__pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 6px 14px 6px 8px;
+    border: 1px solid color-mix(in srgb, var(--color-foreground) 25%, transparent);
+    background: var(--color-background);
+    font-size: var(--pw-text-sm, 15px);
+  }
+
+  .pw-gift-wrap__choice input:checked + .pw-gift-wrap__pill {
+    border-color: var(--color-foreground);
+    box-shadow: inset 0 0 0 1px var(--color-foreground);
+  }
+
+  .pw-gift-wrap__choice input:focus-visible + .pw-gift-wrap__pill {
+    outline: 2px solid var(--pw-focus, currentColor);
+    outline-offset: 2px;
+  }
+
+  .pw-gift-wrap__swatch {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 1px solid rgb(0 0 0 / 0.15);
+  }
+
+  .pw-gift-wrap__confirm {
+    width: 100%;
+    margin-top: 4px;
+  }
+
+  .pw-gift-wrap__confirm[aria-busy='true'] {
+    opacity: 0.6;
+  }
+
   .pw-gift-wrap__error {
     margin: 6px 0 0;
     font-size: var(--pw-text-xs, 14px);
@@ -112,6 +261,18 @@
       "id": "added_label",
       "label": "Text once added",
       "default": "Gift wrap added to your basket"
+    },
+    {
+      "type": "text",
+      "id": "confirm_label",
+      "label": "Add button text (with paper and bow choices)",
+      "default": "Add gift wrap · [price]"
+    },
+    {
+      "type": "text",
+      "id": "sold_out_label",
+      "label": "Text if gift wrap is out of stock",
+      "default": "Sorry, that gift wrap is out of stock."
     },
     {
       "type": "text",
