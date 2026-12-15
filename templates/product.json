@@ -12,6 +12,7 @@
     "breadcrumbs": {
       "type": "pw-breadcrumbs",
       "settings": {
+        "fallback_collection": "",
         "padding_top": 16,
         "padding_bottom": 4
       }
@@ -32,6 +33,7 @@
             "slideshow_mobile_controls_style": "counter",
             "thumbnail_position": "bottom",
             "thumbnail_width": 44,
+            "thumbnail_radius": 0,
             "aspect_ratio": "1",
             "constrain_to_viewport": false,
             "media_fit": "contain",
@@ -60,11 +62,13 @@
             "gap": 20,
             "sticky_details_desktop": true,
             "background_media": "none",
+            "background_color": "",
             "video_position": "cover",
             "background_image_position": "cover",
             "border": "none",
             "border_width": 1,
             "border_opacity": 100,
+            "border_color": "",
             "border_radius": 0,
             "padding-block-start": 8,
             "padding-block-end": 24,
@@ -96,6 +100,7 @@
                 "line_height": "normal",
                 "letter_spacing": "normal",
                 "case": "none",
+                "text_color": "",
                 "padding-block-start": 0,
                 "padding-block-end": 0,
                 "padding-inline-start": 0,
@@ -108,6 +113,15 @@
               "settings": {
                 "variant_style": "dropdowns",
                 "show_swatches": false,
+                "option_label_text_color": "",
+                "variant_style_class": "default",
+                "custom_variant_background": "{{ settings.color_palette.background }}",
+                "custom_variant_text": "{{ settings.color_palette.foreground }}",
+                "custom_variant_border": "{{ settings.color_palette.foreground }}",
+                "selected_variant_style_class": "default",
+                "custom_selected_variant_background": "{{ settings.color_palette.foreground }}",
+                "custom_selected_variant_text": "{{ settings.color_palette.background }}",
+                "custom_selected_variant_border": "{{ settings.color_palette.foreground }}",
                 "alignment": "left",
                 "padding-block-start": 0,
                 "padding-block-end": 0,
@@ -118,15 +132,57 @@
             },
             "pw_engraving": {
               "type": "pw-engraving",
-              "settings": {},
+              "settings": {
+                "fallback_tag": "",
+                "heading": "Free diamond engraving",
+                "supporting_copy": "A name, a date or a few words, engraved on the polished case back.",
+                "supporting_copy_front_back": "A name, a date or a few words, engraved on the case front or back.",
+                "line_limits": "8,14,19,19,14,8",
+                "allowed_punctuation": ".,'’&-!?/:()\"“”+#",
+                "text_x": 48,
+                "text_y": 61,
+                "text_width": 60,
+                "preview_caption": "Illustrative preview · Text is centred on the case back",
+                "proof_caption": "Text proof · Your message is centred on the engraving area",
+                "font_1_label": "Classic serif",
+                "font_1_production": "Classic serif",
+                "font_1_preview": "serif",
+                "font_2_label": "Script",
+                "font_2_production": "Script",
+                "font_2_preview": "script",
+                "occasion_1_name": "Wedding",
+                "occasion_1_lines": "My best man\nThen, now,\nalways",
+                "occasion_2_name": "Graduation",
+                "occasion_2_lines": "For Ella\nYour next chapter\nstarts here",
+                "occasion_3_name": "Retirement",
+                "occasion_3_lines": "For Brian\nYour time is\nyour own",
+                "occasion_4_name": "Birthday",
+                "occasion_4_lines": "Happy 21st\nAll our love\nMum & Dad"
+              },
               "blocks": {}
             },
             "buy_buttons_eYQEYi": {
               "type": "buy-buttons",
               "settings": {
                 "stacking": true,
+                "text_color": "",
                 "show_pickup_availability": false,
+                "show_physical_stores": true,
                 "gift_card_form": true,
+                "recipient_button_style": "default",
+                "recipient_button_background": "{{ settings.color_palette.background }}",
+                "recipient_button_text": "{{ settings.color_palette.foreground }}",
+                "recipient_button_border": "{{ settings.color_palette.foreground }}",
+                "selected_recipient_button_style": "default",
+                "selected_recipient_button_background": "{{ settings.color_palette.foreground }}",
+                "selected_recipient_button_text": "{{ settings.color_palette.background }}",
+                "selected_recipient_button_border": "{{ settings.color_palette.foreground }}",
+                "input_style": "default",
+                "input_background_color": "{{ settings.color_palette.background }}",
+                "input_text_color": "{{ settings.color_palette.foreground }}",
+                "input_border_color": "{{ settings.color_palette.foreground }}",
+                "border_width": 1,
+                "border_radius": 0,
                 "padding-block-start": 0,
                 "padding-block-end": 0,
                 "padding-inline-start": 0,
@@ -136,14 +192,24 @@
                 "quantity": {
                   "type": "quantity",
                   "static": true,
-                  "settings": {},
+                  "settings": {
+                    "input_style": "default",
+                    "input_background_color": "{{ settings.color_palette.background }}",
+                    "input_text_color": "{{ settings.color_palette.foreground }}",
+                    "input_border_color": "{{ settings.color_palette.foreground }}",
+                    "border_width": 1,
+                    "border_radius": 0
+                  },
                   "blocks": {}
                 },
                 "add-to-cart": {
                   "type": "add-to-cart",
                   "static": true,
                   "settings": {
-                    "style_class": "button"
+                    "style_class": "button",
+                    "custom_button_background": "{{ settings.color_palette.foreground }}",
+                    "custom_button_text": "{{ settings.color_palette.background }}",
+                    "custom_button_border": "{{ settings.color_palette.background }}"
                   },
                   "blocks": {}
                 },
@@ -168,7 +234,17 @@
             },
             "pw_services": {
               "type": "pw-service-list",
-              "settings": {},
+              "settings": {
+                "item_1_icon": "truck",
+                "item_1_title": "Free UK delivery",
+                "item_1_text": "Standard service",
+                "item_2_icon": "gift",
+                "item_2_title": "Gift box included",
+                "item_2_text": "Presentation box",
+                "item_3_icon": "shield",
+                "item_3_title": "Guarantee",
+                "item_3_text": "Manufacturer-backed"
+              },
               "blocks": {}
             },
             "pw_jump": {
@@ -192,16 +268,16 @@
           ]
         }
       },
-      "block_order": [],
       "settings": {
         "content_width": "content-center-aligned",
         "desktop_media_position": "left",
         "equal_columns": true,
         "limit_details_width": false,
         "gap": 48,
-        "padding-block-start": 0,
-        "padding-block-end": 0,
-        "enable_sticky_add_to_cart": false
+        "enable_sticky_add_to_cart": true,
+        "background_color": "#FFF8F2",
+        "padding-block-start": 20,
+        "padding-block-end": 20
       }
     },
     "details": {
@@ -211,14 +287,16 @@
           "type": "disclosure",
           "settings": {
             "heading": "Delivery and returns",
-            "text": "<p>Placeholder: add your agreed delivery and returns wording, or choose your Delivery page here.</p>"
+            "text": "<p>Placeholder: add your agreed delivery and returns wording, or choose your Delivery page here.</p>",
+            "page": ""
           }
         },
         "guarantee": {
           "type": "disclosure",
           "settings": {
             "heading": "Guarantee",
-            "text": ""
+            "text": "",
+            "page": ""
           }
         }
       },
@@ -228,6 +306,7 @@
       ],
       "settings": {
         "description_heading": "The finer details",
+        "engraving_value": "free diamond engraving",
         "show_rrp": false,
         "color_scheme": "scheme-white",
         "padding_top": 48,
@@ -236,8 +315,6 @@
     },
     "reviews": {
       "type": "pw-reviews",
-      "blocks": {},
-      "block_order": [],
       "settings": {
         "heading": "Customer reviews",
         "color_scheme": "scheme-white",
@@ -263,6 +340,7 @@
             "letter_spacing": "normal",
             "case": "none",
             "wrap": "pretty",
+            "text_color": "",
             "background": false,
             "background_color": "#00000026",
             "corner_radius": 0,
@@ -279,9 +357,11 @@
           "static": true,
           "settings": {
             "product_card_gap": 8,
+            "background_color": "",
             "border": "none",
             "border_width": 1,
             "border_opacity": 100,
+            "border_color": "",
             "border_radius": 0,
             "padding-block-start": 0,
             "padding-block-end": 8,
@@ -297,6 +377,7 @@
                 "border": "none",
                 "border_width": 1,
                 "border_opacity": 100,
+                "border_color": "",
                 "border_radius": 0,
                 "padding-block-start": 0,
                 "padding-block-end": 0,
@@ -319,6 +400,7 @@
                 "letter_spacing": "normal",
                 "case": "none",
                 "wrap": "pretty",
+                "text_color": "",
                 "background": false,
                 "background_color": "#00000026",
                 "corner_radius": 0,
@@ -343,6 +425,7 @@
                 "line_height": "normal",
                 "letter_spacing": "normal",
                 "case": "none",
+                "text_color": "",
                 "padding-block-start": 0,
                 "padding-block-end": 0,
                 "padding-inline-start": 0,
@@ -376,6 +459,7 @@
         "icons_shape": "none",
         "section_width": "page-width",
         "gap": 28,
+        "background_color": "",
         "padding-block-start": 48,
         "padding-block-end": 48
       }
@@ -398,6 +482,7 @@
             "letter_spacing": "normal",
             "case": "none",
             "wrap": "pretty",
+            "text_color": "",
             "background": false,
             "background_color": "#00000026",
             "corner_radius": 0,
@@ -414,9 +499,11 @@
           "static": true,
           "settings": {
             "product_card_gap": 8,
+            "background_color": "",
             "border": "none",
             "border_width": 1,
             "border_opacity": 100,
+            "border_color": "",
             "border_radius": 0,
             "padding-block-start": 0,
             "padding-block-end": 8,
@@ -432,6 +519,7 @@
                 "border": "none",
                 "border_width": 1,
                 "border_opacity": 100,
+                "border_color": "",
                 "border_radius": 0,
                 "padding-block-start": 0,
                 "padding-block-end": 0,
@@ -454,6 +542,7 @@
                 "letter_spacing": "normal",
                 "case": "none",
                 "wrap": "pretty",
+                "text_color": "",
                 "background": false,
                 "background_color": "#00000026",
                 "corner_radius": 0,
@@ -478,6 +567,7 @@
                 "line_height": "normal",
                 "letter_spacing": "normal",
                 "case": "none",
+                "text_color": "",
                 "padding-block-start": 0,
                 "padding-block-end": 0,
                 "padding-inline-start": 0,
@@ -511,6 +601,7 @@
         "icons_shape": "none",
         "section_width": "page-width",
         "gap": 28,
+        "background_color": "",
         "padding-block-start": 48,
         "padding-block-end": 48
       }

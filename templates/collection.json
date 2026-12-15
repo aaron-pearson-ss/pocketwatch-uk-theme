@@ -40,7 +40,7 @@
             "text_position": "bottom",
             "text_tone": "light",
             "overlay": 35,
-            "desktop_span": "1",
+            "desktop_span": "2",
             "mobile_span": "1"
           },
           "blocks": {}
