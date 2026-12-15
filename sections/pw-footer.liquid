@@ -110,7 +110,7 @@
 {% stylesheet %}
   .pw-footer {
     padding-block: var(--pw-pad-top, 56px) var(--pw-pad-bottom, 32px);
-    font-size: 15px;
+    font-size: var(--pw-text-sm);
   }
 
   .pw-footer a {
@@ -136,13 +136,14 @@
   }
 
   .pw-footer__heading {
+    font-family: var(--font-h6--family);
+    font-style: var(--font-h6--style);
+    font-weight: var(--font-h6--weight);
+    font-size: var(--font-h6--size);
+    line-height: var(--font-h6--line-height);
+    letter-spacing: var(--font-h6--letter-spacing);
+    text-transform: var(--font-h6--case);
     margin: 0 0 14px;
-    font-family: var(--font-subheading--family);
-    font-weight: 500;
-    font-size: 13px;
-    line-height: 1.4;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
   }
 
   .pw-footer__menus {
@@ -211,7 +212,7 @@
     margin-block-start: 48px;
     padding-block-start: 24px;
     border-block-start: 1px solid rgb(185 190 193 / 0.45);
-    font-size: 13px;
+    font-size: var(--pw-text-2xs);
   }
 
   .pw-footer__localization {

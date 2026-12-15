@@ -47,20 +47,21 @@
 }
 
 .pw-engrave__heading {
+  font-family: var(--font-h3--family);
+  font-style: var(--font-h3--style);
+  font-weight: var(--font-h3--weight);
+  font-size: var(--font-h3--size);
+  line-height: var(--font-h3--line-height);
+  letter-spacing: var(--font-h3--letter-spacing);
+  text-transform: var(--font-h3--case);
   margin: 0;
-  font-family: var(--font-subheading--family);
-  font-weight: 500;
-  font-size: 22px;
-  line-height: 1.3;
-  letter-spacing: 0.01em;
-  text-transform: none;
   color: var(--pw-olive, #2c2f26);
 }
 
 .pw-engrave__copy {
   margin: 6px 0 16px;
-  font-size: 16px;
-  line-height: 1.6;
+  font-size: var(--font-paragraph--size);
+  line-height: var(--font-paragraph--line-height);
 }
 
 .pw-engrave__actions {
@@ -92,12 +93,14 @@
 }
 
 .pw-engrave__saved-label {
+  font-family: var(--font-h6--family);
+  font-style: var(--font-h6--style);
+  font-weight: var(--font-h6--weight);
+  font-size: var(--font-h6--size);
+  line-height: var(--font-h6--line-height);
+  letter-spacing: var(--font-h6--letter-spacing);
+  text-transform: var(--font-h6--case);
   margin: 0 0 6px;
-  font-family: var(--font-subheading--family);
-  font-weight: 500;
-  font-size: 12px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
 }
 
 .pw-engrave__saved-text {
@@ -120,7 +123,7 @@
   padding: 10px 12px;
   background: #fff;
   border-inline-start: 2px solid var(--pw-sangria);
-  font-size: 15px;
+  font-size: var(--pw-text-sm);
 }
 
 .pw-engrave--unavailable .pw-engrave__open {
@@ -160,7 +163,7 @@
   color: var(--pw-olive);
   font-family: var(--font-subheading--family);
   font-weight: 500;
-  font-size: 14px;
+  font-size: var(--pw-text-xs);
   text-decoration: underline;
   text-underline-offset: 4px;
   cursor: pointer;
@@ -224,13 +227,14 @@ html.pw-scroll-locked {
 }
 
 .pw-engrave-dialog__title {
-  margin: 4px 0 20px;
-  font-family: var(--font-subheading--family);
-  font-weight: 500;
+  font-family: var(--font-h2--family);
+  font-style: var(--font-h2--style);
+  font-weight: var(--font-h2--weight);
   font-size: var(--font-h2--size);
-  line-height: 1.3;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  line-height: var(--font-h2--line-height);
+  letter-spacing: var(--font-h2--letter-spacing);
+  text-transform: var(--font-h2--case);
+  margin: 4px 0 20px;
 }
 
 .pw-engrave-dialog__grid {
@@ -342,7 +346,7 @@ html.pw-scroll-locked {
 
 .pw-engrave-preview__caption {
   margin: 8px 0 0;
-  font-size: 13px;
+  font-size: var(--pw-text-2xs);
   line-height: 1.4;
   color: rgb(var(--pw-charcoal-rgb) / 0.8);
 }
@@ -358,7 +362,7 @@ html.pw-scroll-locked {
   margin-block-end: 6px;
   font-family: var(--font-subheading--family);
   font-weight: 500;
-  font-size: 13px;
+  font-size: var(--pw-text-2xs);
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
@@ -413,7 +417,7 @@ html.pw-scroll-locked {
   justify-content: space-between;
   gap: 6px;
   margin-block-end: 4px;
-  font-size: 13px;
+  font-size: var(--pw-text-2xs);
 }
 
 .pw-engrave-line__label {
@@ -433,14 +437,14 @@ html.pw-scroll-locked {
 .pw-engrave-line__error,
 .pw-engrave-dialog__error {
   margin: 4px 0 0;
-  font-size: 13px;
+  font-size: var(--pw-text-2xs);
   line-height: 1.4;
   color: var(--pw-sangria);
 }
 
 .pw-engrave-dialog__error {
   margin-block-end: 12px;
-  font-size: 14px;
+  font-size: var(--pw-text-xs);
 }
 
 .pw-engrave-dialog__save {

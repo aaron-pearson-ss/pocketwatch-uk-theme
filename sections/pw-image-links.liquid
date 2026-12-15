@@ -115,12 +115,14 @@
   }
 
   .pw-image-links__label {
+    font-family: var(--font-h5--family);
+    font-style: var(--font-h5--style);
+    font-weight: var(--font-h5--weight);
+    font-size: var(--font-h5--size);
+    line-height: var(--font-h5--line-height);
+    letter-spacing: var(--font-h5--letter-spacing);
+    text-transform: var(--font-h5--case);
     margin-block-start: 8px;
-    font-family: var(--font-subheading--family);
-    font-weight: 500;
-    font-size: 14px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
   }
 
   .pw-image-links__link:hover .pw-image-links__label {
@@ -129,7 +131,7 @@
   }
 
   .pw-image-links__caption {
-    font-size: 15px;
+    font-size: var(--pw-text-sm);
     line-height: 1.5;
   }
 {% endstylesheet %}
