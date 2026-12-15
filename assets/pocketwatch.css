@@ -982,3 +982,60 @@ body #header-group:has(> .header-section > #header-component[transparent])
 .pw-atc-price__sep {
   opacity: 0.6;
 }
+
+/* Product card badges: centred row between the image and the brand
+   (Theme settings > Pocketwatch brand > Product card badges) */
+.pw-card-badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 6px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pw-collection-align-center .pw-card-badges {
+  justify-content: center;
+}
+
+.pw-card-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 22px;
+  padding: 3px 9px;
+  border: 1px solid transparent;
+  border-radius: var(--style-border-radius-buttons-secondary, 0);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.pw-card-badge--engravable {
+  background: rgb(from var(--pw-gold) r g b / var(--pw-badge-engravable-opacity, 0.85));
+  color: #ffffff;
+}
+
+.pw-card-badge--soldout {
+  border-color: rgb(var(--color-foreground-rgb) / 0.35);
+  color: rgb(var(--color-foreground-rgb) / 0.75);
+}
+
+.pw-card-badge--sale {
+  background: var(--pw-olive, #3d4a35);
+  color: #ffffff;
+}
+
+.pw-card-badge--tag {
+  border-color: var(--pw-gold);
+  color: var(--color-foreground);
+}
+
+@media screen and (min-width: 750px) {
+  ul[product-grid-view='zoom-out'] .pw-card-badges {
+    display: none;
+  }
+}

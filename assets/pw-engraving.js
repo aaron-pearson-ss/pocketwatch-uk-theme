@@ -1,5 +1,5 @@
 /**
- * Pocketwatch free engraving editor.
+ * Pocketwatch engraving editor.
  *
  * <pw-engraving> owns three things:
  *  1. The always-visible offer panel in the buy column.
@@ -10,6 +10,9 @@
  * Draft and saved state are kept separate. Closing or Escape discards the draft only.
  * Messages live in memory for this page view; they are never written to URLs, storage or analytics.
  */
+
+/** Shopify's storefront events, loaded lazily so the editor still works if they fail to load. */
+const shopifyEvents = import('@shopify/events').catch(() => null);
 
 const EVENT_PRODUCT_SELECT = 'shopify:product:select';
 /** Smallest lettering scale before a line is reported as not fitting. */
@@ -97,6 +100,12 @@ class PwEngraving extends HTMLElement {
     document.addEventListener(EVENT_PRODUCT_SELECT, (event) => this.#onProductSelect(event), { capture: true, signal });
     // Final guard: never submit an engraving that is invalid for the selected variant.
     document.addEventListener('submit', (event) => this.#onSubmit(event), { capture: true, signal });
+    // Engraving charge: once the watch is in the basket with an engraving, add the charge line.
+    shopifyEvents.then((events) => {
+      if (events && !signal.aborted) {
+        document.addEventListener(events.StandardEvents.cartLinesUpdate, this.#onCartLinesUpdate, { signal });
+      }
+    });
 
     this.#insertMobileLink(signal);
     this.#syncVariant();
@@ -183,6 +192,72 @@ class PwEngraving extends HTMLElement {
     this.#announce(this.strings.fixBeforeAdding);
     this.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     this.openButton?.focus({ preventScroll: true });
+  }
+
+  /* ---------- Engraving charge ---------- */
+
+  #addingFee = false;
+
+  /** @param {Event & {promise?: Promise<any>, action?: string, lines?: Array<{quantity: number}>, detail?: any}} event */
+  #onCartLinesUpdate = (event) => {
+    const feeVariantId = this.dataset.feeVariantId;
+    if (!feeVariantId || !this.#saved || this.#addingFee) return;
+
+    const target = event.target;
+    const form = this.form;
+    if (!(target instanceof Element) || !form || !target.contains(form)) return;
+
+    const action = event.action ?? event.detail?.action;
+    if (action && action !== 'add') return;
+
+    const lines = event.lines ?? event.detail?.lines;
+    const quantity = Math.max(1, Number(lines?.[0]?.quantity) || 1);
+
+    event.promise
+      ?.then((result) => {
+        if (result?.detail?.didError) return;
+        return this.#addFee(feeVariantId, quantity);
+      })
+      .catch(() => {});
+  };
+
+  /** @param {string} variantId @param {number} quantity */
+  async #addFee(variantId, quantity) {
+    const events = await shopifyEvents;
+    if (!events) return;
+    const { CartLinesUpdateEvent } = events;
+    this.#addingFee = true;
+    const deferred = CartLinesUpdateEvent.createPromise();
+    this.dispatchEvent(
+      new CartLinesUpdateEvent({
+        action: 'add',
+        context: 'product',
+        lines: [{ merchandiseId: variantId, quantity }],
+        promise: deferred.promise,
+      })
+    );
+
+    try {
+      const response = await fetch(window.Theme.routes.cart_add_url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          items: [{ id: Number(variantId), quantity, properties: { 'Engraving for': this.dataset.productTitle || '' } }],
+        }),
+      });
+      if (!response.ok) throw new Error(`Engraving charge could not be added (${response.status})`);
+
+      const cart = await (await fetch(`${window.Theme.routes.cart_url}.js`, { headers: { Accept: 'application/json' } })).json();
+      deferred.resolve({
+        cart: CartLinesUpdateEvent.createCartFromAjaxResponse(cart),
+        detail: { items: cart.items, source: 'pw-engraving', itemCount: quantity },
+      });
+    } catch (error) {
+      console.error(error);
+      deferred.reject(error);
+    } finally {
+      this.#addingFee = false;
+    }
   }
 
   /* ---------- Editor ---------- */

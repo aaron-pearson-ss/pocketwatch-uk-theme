@@ -35,7 +35,7 @@
 
 /* ---------- A · Offer panel ---------- */
 .pw-engrave__panel {
-  background: var(--pw-ivory, #f8f6f0);
+  background: var(--pw-engrave-bg, var(--pw-ivory, #f8f6f0));
   border-inline-start: 2px solid var(--pw-olive, #2c2f26);
   border-radius: 0;
   padding: 20px 22px;

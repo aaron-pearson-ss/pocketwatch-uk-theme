@@ -1,0 +1,38 @@
+{%- doc -%}
+  Centred row of product card badges, between the image and the brand.
+  Order: Sold out, Sale, Engravable, then tag badges ("Badge: New" with the default prefix).
+  Renders nothing when a product has no badges, so cards without badges keep their spacing.
+
+  @param {object} product - The product
+{%- enddoc -%}
+{%- liquid
+  assign prefix = settings.pw_badge_tag_prefix | strip
+  assign prefix_size = prefix | size
+  capture badges
+    if product.available == false
+      assign badge_text = 'content.product_badge_sold_out' | t
+      echo '<li class="pw-card-badge pw-card-badge--soldout">' | append: badge_text | append: '</li>'
+    elsif product.compare_at_price > product.price
+      assign badge_text = 'content.product_badge_sale' | t
+      echo '<li class="pw-card-badge pw-card-badge--sale">' | append: badge_text | append: '</li>'
+    endif
+    if settings.pw_badge_engravable and product.metafields.custom.engraving_enabled.value == true
+      assign engravable_text = settings.pw_badge_engravable_text | default: 'Engravable' | escape
+      echo '<li class="pw-card-badge pw-card-badge--engravable">' | append: engravable_text | append: '</li>'
+    endif
+    if prefix_size > 0
+      for tag in product.tags
+        assign tag_start = tag | slice: 0, prefix_size
+        if tag_start == prefix
+          assign tag_label = tag | remove_first: prefix | strip | escape
+          if tag_label != blank
+            echo '<li class="pw-card-badge pw-card-badge--tag">' | append: tag_label | append: '</li>'
+          endif
+        endif
+      endfor
+    endif
+  endcapture
+-%}
+{%- if badges != blank -%}
+  <ul class="pw-card-badges" role="list">{{ badges }}</ul>
+{%- endif -%}

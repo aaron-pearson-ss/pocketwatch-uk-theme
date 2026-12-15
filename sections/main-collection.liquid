@@ -168,6 +168,20 @@
     },
     {
       "type": "select",
+      "id": "pw_columns",
+      "label": "Products per row on desktop",
+      "options": [
+        { "value": "auto", "label": "Automatic (by card size)" },
+        { "value": "3", "label": "3" },
+        { "value": "4", "label": "4" },
+        { "value": "5", "label": "5" }
+      ],
+      "default": "4",
+      "info": "The smaller grid button adds one more product per row.",
+      "visible_if": "{{ section.settings.layout_type == 'grid' }}"
+    },
+    {
+      "type": "select",
       "id": "mobile_product_card_size",
       "label": "t:settings.mobile_card_size",
       "options": [

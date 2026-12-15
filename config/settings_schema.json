@@ -251,6 +251,25 @@
         "info": "Shows the product's Short title (custom.short_title) when filled in, otherwise the full title."
       },
       {
+        "type": "select",
+        "id": "pw_badge_layout",
+        "label": "Product card badges",
+        "options": [
+          { "value": "row", "label": "Centred row under the image" },
+          { "value": "overlay", "label": "Over the image" }
+        ],
+        "default": "row",
+        "info": "Shows Sold out, Sale, Engravable and any product tag starting with the badge tag prefix."
+      },
+      {
+        "type": "text",
+        "id": "pw_badge_tag_prefix",
+        "label": "Badge tag prefix",
+        "default": "Badge:",
+        "info": "A product tagged \"Badge: New\" shows a New badge. Leave empty to turn tag badges off.",
+        "visible_if": "{{ settings.pw_badge_layout == 'row' }}"
+      },
+      {
         "type": "checkbox",
         "id": "pw_badge_engravable",
         "label": "Show Engravable badge",

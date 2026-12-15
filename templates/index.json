@@ -416,8 +416,8 @@
           "type": "point",
           "settings": {
             "icon": "engrave",
-            "title": "Free on eligible watches:",
-            "text": "Look for the Free diamond engraving panel."
+            "title": "On eligible watches:",
+            "text": "Look for the Diamond engraving panel."
           }
         },
         "p2": {
