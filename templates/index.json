@@ -72,10 +72,10 @@
       ],
       "settings": {
         "layout": "inline",
-        "icon_size": 32,
+        "icon_size": 26,
         "color_scheme": "scheme-ivory",
-        "padding_top": 20,
-        "padding_bottom": 20
+        "padding_top": 12,
+        "padding_bottom": 12
       }
     },
     "styles": {
