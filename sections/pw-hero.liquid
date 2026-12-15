@@ -25,8 +25,8 @@
   endcase
 -%}
 <div
-  class="pw-hero pw-hero--align-{{ s.alignment }} pw-hero--mobile-{{ s.mobile_copy }} pw-hero--text-{{ s.text_tone }} color-scheme-{{ s.color_scheme }}"
-  style="--pw-hero-ratio: {{ desktop_ratio }}; --pw-hero-ratio-mobile: {{ s.mobile_ratio }}; --pw-hero-overlay: {{ s.overlay | divided_by: 100.0 }}; --pw-focal-desktop: {{ pw_focal }}; --pw-focal-mobile: {{ pw_focal_mobile }}; --pw-hero-max: {{ s.max_height | default: 90 }}vh;{% if s.min_height > 0 %} --pw-hero-min: {{ s.min_height }}vh;{% endif %}"
+  class="pw-hero pw-hero--fit-{{ s.image_fit | default: 'whole' }}{% if s.below_header %} pw-hero--below-header{% endif %} pw-hero--align-{{ s.alignment }} pw-hero--mobile-{{ s.mobile_copy }} pw-hero--text-{{ s.text_tone }} color-scheme-{{ s.color_scheme }}"
+  style="--pw-hero-ratio: {{ desktop_ratio }}; --pw-hero-ratio-mobile: {{ s.mobile_ratio }}; --pw-hero-overlay: {{ s.overlay | divided_by: 100.0 }}; --pw-focal-desktop: {{ pw_focal }}; --pw-focal-mobile: {{ pw_focal_mobile }}; --pw-hero-max: {{ s.max_height | default: 90 }}vh;{% if s.min_height > 0 %} --pw-hero-min: {{ s.min_height }}vh;{% endif %}{% if s.background != blank %} --pw-hero-bg: {{ s.background }};{% endif %}"
 >
   <div class="pw-hero__media">
     {%- if s.image != blank -%}
@@ -74,7 +74,7 @@
     position: relative;
     display: grid;
     overflow: hidden;
-    background: var(--color-background);
+    background: var(--pw-hero-bg, var(--color-background));
   }
 
   .pw-hero__media,
@@ -173,6 +173,29 @@
     font-size: var(--pw-text-lg);
   }
 
+  /* Show the whole photo: the hero takes the photo's own shape, nothing is cropped. */
+  @media screen and (min-width: 750px) {
+    .pw-hero--fit-whole .pw-hero__media {
+      aspect-ratio: auto;
+      max-height: none;
+      min-height: 0;
+    }
+
+    .pw-hero--fit-whole .pw-hero__img {
+      height: auto;
+      object-fit: contain;
+    }
+
+    /* Start the photo below a transparent header, so the header never covers the top of it. */
+    main > .shopify-section:first-child .pw-hero--below-header {
+      padding-block-start: calc(var(--header-height, 0px) * var(--transparent-header-offset-boolean, 0));
+    }
+
+    main > .shopify-section:first-child .pw-hero--below-header .pw-hero__content {
+      padding-block-start: 0;
+    }
+  }
+
   @media screen and (max-width: 749px) {
     .pw-hero__media {
       aspect-ratio: var(--pw-hero-ratio-mobile);
@@ -225,10 +248,13 @@
     { "type": "header", "content": "Photography" },
     { "type": "image_picker", "id": "image", "label": "Desktop image", "info": "A macro shot of a real pocket watch. Around 2.4:1, focal detail to the right with calm space on the left. Set the focal point on the image." },
     { "type": "image_picker", "id": "image_mobile", "label": "Mobile image", "info": "Independent crop, around 4:5. Keep hands and engraving clear of the copy." },
-    { "type": "range", "id": "desktop_ratio", "label": "Desktop shape (width ÷ height)", "min": 1.6, "max": 3, "step": 0.1, "default": 2.4 },
-    { "type": "range", "id": "max_height", "label": "Maximum height on desktop", "min": 50, "max": 100, "step": 5, "unit": "%", "default": 90, "info": "Percentage of the screen height. If the image is cut off, increase this." },
-    { "type": "range", "id": "min_height", "label": "Minimum height on desktop", "min": 0, "max": 100, "step": 5, "unit": "%", "default": 0, "info": "Percentage of the screen height. 0 follows the desktop shape. A taller hero shows the full height of the photo and trims the sides." },
-    { "type": "select", "id": "image_anchor", "label": "When the image is cropped, keep", "options": [{ "value": "top", "label": "Top" }, { "value": "top-right", "label": "Top right" }, { "value": "center", "label": "Centre" }, { "value": "bottom", "label": "Bottom" }, { "value": "focal", "label": "Image focal point" }], "default": "top" },
+    { "type": "select", "id": "image_fit", "label": "Desktop photo fit", "options": [{ "value": "whole", "label": "Show the whole photo" }, { "value": "fill", "label": "Fill a set shape (crops)" }], "default": "whole", "info": "Show the whole photo uses the photo's own shape, so nothing is cut off." },
+    { "type": "checkbox", "id": "below_header", "label": "Start the photo below the header", "default": true, "info": "With a transparent header, keeps the header from covering the top of the photo." },
+    { "type": "color", "id": "background", "label": "Background behind the header", "default": "#030303", "visible_if": "{{ section.settings.below_header }}" },
+    { "type": "range", "id": "desktop_ratio", "label": "Desktop shape (width ÷ height)", "min": 1.6, "max": 3, "step": 0.1, "visible_if": "{{ section.settings.image_fit == 'fill' }}", "default": 2.4 },
+    { "type": "range", "id": "max_height", "label": "Maximum height on desktop", "min": 50, "max": 100, "step": 5, "unit": "%", "visible_if": "{{ section.settings.image_fit == 'fill' }}", "default": 90, "info": "Percentage of the screen height. If the image is cut off, increase this." },
+    { "type": "range", "id": "min_height", "label": "Minimum height on desktop", "min": 0, "max": 100, "step": 5, "unit": "%", "visible_if": "{{ section.settings.image_fit == 'fill' }}", "default": 0, "info": "Percentage of the screen height. 0 follows the desktop shape. A taller hero shows the full height of the photo and trims the sides." },
+    { "type": "select", "id": "image_anchor", "label": "When the image is cropped, keep", "options": [{ "value": "top", "label": "Top" }, { "value": "top-right", "label": "Top right" }, { "value": "center", "label": "Centre" }, { "value": "bottom", "label": "Bottom" }, { "value": "focal", "label": "Image focal point" }], "visible_if": "{{ section.settings.image_fit == 'fill' }}", "default": "top" },
     { "type": "select", "id": "mobile_ratio", "label": "Mobile shape", "options": [{ "value": "0.8", "label": "4:5" }, { "value": "1", "label": "Square" }, { "value": "1.333", "label": "4:3" }], "default": "0.8" },
     { "type": "range", "id": "overlay", "label": "Overlay strength", "min": 0, "max": 70, "step": 5, "unit": "%", "default": 35 },
     { "type": "header", "content": "Copy" },

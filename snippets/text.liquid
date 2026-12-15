@@ -34,6 +34,8 @@
       if block_settings.max_width == 'none'
         echo ' text-block--full-width '
       endif
+    elsif block.type == 'product-title' and block_settings.alignment != blank and block_settings.alignment != 'left'
+      echo ' pw-text-self-' | append: block_settings.alignment
     endif
     if block_settings.type_preset == 'custom'
       echo ' custom-typography '
@@ -68,7 +70,7 @@
 
     --width: {{ text_width }};
     --max-width: var(--max-width--{{ type }}-{{ block_settings.max_width }});
-    {% if text_width == "100%" %}
+    {% if text_width == "100%" or block.type == 'product-title' %}
       --text-align: {{ block_settings.alignment | replace: 'left', 'start' | replace: 'right', 'end' }};
     {% endif %}
     {% if block_settings.background %}

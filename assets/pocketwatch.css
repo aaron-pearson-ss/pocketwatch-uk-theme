@@ -915,6 +915,19 @@ body:not(.pw-collection-align-center) .product-card:has(.pw-card-wishlist--price
   --text-align: center;
   text-align: center;
   justify-content: center;
+  margin-inline: auto;
+}
+
+/* Product title Alignment also works when the title Width is Fit
+   (short titles are narrower than the card, so the block itself moves). */
+.text-block.pw-text-self-center {
+  margin-inline: auto;
+  text-align: center;
+}
+
+.text-block.pw-text-self-right {
+  margin-inline-start: auto;
+  text-align: end;
 }
 
 .pw-collection-align-center .product-card .price {
