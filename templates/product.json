@@ -135,7 +135,7 @@
               "type": "pw-engraving",
               "settings": {
                 "fallback_tag": "",
-                "heading": "Free diamond engraving",
+                "heading": "Diamond engraving",
                 "supporting_copy": "A name, a date or a few words, engraved on the polished case back.",
                 "supporting_copy_front_back": "A name, a date or a few words, engraved on the case front or back.",
                 "line_limits": "8,14,19,19,14,8",
@@ -316,7 +316,7 @@
       ],
       "settings": {
         "description_heading": "The finer details",
-        "engraving_value": "free diamond engraving",
+        "engraving_value": "diamond engraving, £5",
         "show_rrp": false,
         "color_scheme": "scheme-white",
         "padding_top": 48,

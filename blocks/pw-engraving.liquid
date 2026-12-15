@@ -1,5 +1,5 @@
 {%- comment -%}
-  Free diamond engraving: always-visible offer panel and accessible message editor.
+  Diamond engraving: always-visible offer panel and accessible message editor.
 
   Place directly beneath the price and essential variant pickers, above chain selection,
   quantity and Add to basket. Writes line item properties into the main product form
@@ -74,6 +74,22 @@
   assign dialog_id = 'PwEngraving-' | append: block.id
   assign heading_id = 'PwEngravingHeading-' | append: block.id
   assign selected_variant = product.selected_or_first_available_variant
+
+  # Engraving charge: a separate product added as its own basket line once the watch is added
+  assign fee_product = bs.fee_product
+  if fee_product == blank
+    assign fee_product = all_products['diamond-engraving']
+  endif
+  assign fee_variant = fee_product.selected_or_first_available_variant
+  assign add_label = 'pocketwatch.engraving.add' | t
+  assign fee_variant_id = ''
+  if fee_product != blank and fee_variant.available and fee_variant.price > 0
+    assign fee_variant_id = fee_variant.id
+    assign fee_price = fee_variant.price | money_without_trailing_zeros
+    if bs.add_label != blank
+      assign add_label = bs.add_label | replace: '[price]', fee_price
+    endif
+  endif
 -%}
 
 {%- if product_eligible -%}
@@ -85,6 +101,9 @@
     data-keep-label="{{ 'pocketwatch.engraving.keep_message' | t | escape }}"
     data-remove-label="{{ 'pocketwatch.engraving.remove_confirm' | t | escape }}"
     data-keep-engraving-label="{{ 'pocketwatch.engraving.keep_engraving' | t | escape }}"
+    data-fee-variant-id="{{ fee_variant_id }}"
+    data-product-title="{{ product.title | escape }}"
+    {% if bs.panel_background != blank %}style="--pw-engrave-bg: {{ bs.panel_background }};"{% endif %}
     {{ block.shopify_attributes }}
   >
     {%- capture pw_default_punct %} .,'’&-!?/:(){% endcapture -%}
@@ -122,7 +141,7 @@
           {%- endfor -%}
         ],
         "strings": {
-          "add": {{ 'pocketwatch.engraving.add' | t | json }},
+          "add": {{ add_label | json }},
           "edit": {{ 'pocketwatch.engraving.edit' | t | json }},
           "lineLabel": {{ 'pocketwatch.engraving.line_label' | t | json }},
           "count": {{ 'pocketwatch.engraving.count' | t | json }},
@@ -164,7 +183,7 @@
           aria-controls="{{ dialog_id }}"
           data-open
         >
-          {{ 'pocketwatch.engraving.add' | t }}
+          {{ add_label | escape }}
         </button>
         <button type="button" class="pw-text-button pw-engrave__remove" data-remove hidden>
           {{ 'pocketwatch.engraving.remove' | t }}
@@ -289,7 +308,7 @@
 
 {% schema %}
 {
-  "name": "Free engraving",
+  "name": "Engraving",
   "tag": null,
   "settings": [
     {
@@ -307,10 +326,29 @@
       "content": "Offer panel"
     },
     {
+      "type": "color",
+      "id": "panel_background",
+      "label": "Panel background colour",
+      "info": "Leave empty for the brand ivory."
+    },
+    {
+      "type": "product",
+      "id": "fee_product",
+      "label": "Engraving charge product",
+      "info": "Added to the basket as its own line when a watch with an engraving is added. Leave empty to use the product with the handle diamond-engraving. With no charge product, engraving is free."
+    },
+    {
+      "type": "text",
+      "id": "add_label",
+      "label": "Button text",
+      "default": "Add for [price]",
+      "info": "[price] shows the engraving charge. Only used when a charge product is set up."
+    },
+    {
       "type": "text",
       "id": "heading",
       "label": "Heading",
-      "default": "Free diamond engraving"
+      "default": "Diamond engraving"
     },
     {
       "type": "text",
@@ -458,7 +496,7 @@
   ],
   "presets": [
     {
-      "name": "Free engraving"
+      "name": "Engraving"
     }
   ]
 }
