@@ -33,9 +33,10 @@
           "type": "_pw-collection-tile",
           "settings": {
             "position": 5,
+            "image": "shopify://shop_images/engraving-templeton-silver.webp",
             "heading": "Diamond engraving available",
-            "text": "On eligible watches",
-            "link_label": "How it works",
+            "text": "On eligible pocket watches",
+            "link_label": "Shop Engravable Collection",
             "link": "shopify://pages/engraving-guide",
             "collections": [],
             "text_position": "bottom",
