@@ -291,7 +291,7 @@
             <p class="pw-engrave-dialog__error" data-form-error role="alert" hidden></p>
 
             <button type="button" class="pw-button pw-button--full pw-engrave-dialog__save" data-save disabled>
-              {{ 'pocketwatch.engraving.save' | t }}
+              {{ 'pocketwatch.engraving.save' | t }}{% if fee_price %} · {{ fee_price }}{% endif %}
             </button>
             <button type="button" class="pw-text-button pw-engrave-dialog__skip" data-skip>
               {{ 'pocketwatch.engraving.skip' | t }}

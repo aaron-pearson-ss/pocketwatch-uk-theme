@@ -14,6 +14,22 @@
 /** Shopify's storefront events, loaded lazily so the editor still works if they fail to load. */
 const shopifyEvents = import('@shopify/events').catch(() => null);
 
+/** @param {string} text */
+function decodeEntities(text) {
+  if (!text.includes('&')) return text;
+  const area = document.createElement('textarea');
+  area.innerHTML = text;
+  return area.value;
+}
+
+/** Cart routes. Horizon declares `const Theme` in a classic script, so it is a global binding, not window.Theme. */
+function pwRoutes() {
+  // eslint-disable-next-line no-undef
+  const routes = typeof Theme !== 'undefined' ? Theme.routes : window.Theme?.routes;
+  const root = window.Shopify?.routes?.root || '/';
+  return { add: routes?.cart_add_url || `${root}cart/add.js`, cart: routes?.cart_url || `${root}cart` };
+}
+
 const EVENT_PRODUCT_SELECT = 'shopify:product:select';
 /** Smallest lettering scale before a line is reported as not fitting. */
 const MIN_FIT_SCALE = 0.6;
@@ -54,7 +70,10 @@ class PwEngraving extends HTMLElement {
       return;
     }
 
-    this.strings = this.config.strings || {};
+    // Liquid's `t` filter HTML-escapes text (can't becomes can&#39;t); decode it once for textContent use.
+    this.strings = Object.fromEntries(
+      Object.entries(this.config.strings || {}).map(([key, value]) => [key, decodeEntities(String(value))])
+    );
     this.dialog = /** @type {HTMLDialogElement} */ (this.querySelector('[data-dialog]'));
     this.linesWrap = this.querySelector('[data-lines]');
     this.inscription = this.querySelector('[data-inscription]');
@@ -238,7 +257,7 @@ class PwEngraving extends HTMLElement {
     );
 
     try {
-      const response = await fetch(window.Theme.routes.cart_add_url, {
+      const response = await fetch(pwRoutes().add, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
@@ -247,7 +266,7 @@ class PwEngraving extends HTMLElement {
       });
       if (!response.ok) throw new Error(`Engraving charge could not be added (${response.status})`);
 
-      const cart = await (await fetch(`${window.Theme.routes.cart_url}.js`, { headers: { Accept: 'application/json' } })).json();
+      const cart = await (await fetch(`${pwRoutes().cart}.js`, { headers: { Accept: 'application/json' } })).json();
       deferred.resolve({
         cart: CartLinesUpdateEvent.createCartFromAjaxResponse(cart),
         detail: { items: cart.items, source: 'pw-engraving', itemCount: quantity },
@@ -360,7 +379,7 @@ class PwEngraving extends HTMLElement {
    */
   #validate(lines) {
     const limits = this.limits;
-    const allowed = new Set([...(this.config.punctuation || '')]);
+    const allowed = new Set([' ', ...(this.config.punctuation || '')]);
     return limits.map((limit, index) => {
       const value = lines[index] || '';
       const chars = [...value];
@@ -459,13 +478,27 @@ class PwEngraving extends HTMLElement {
     return result;
   }
 
+  /**
+   * Places an idea's lines in the line boxes where each one fits, as close to the centre as possible.
+   * @param {string[]} ideaLines
+   */
+  #fitIdea(ideaLines) {
+    const limits = this.limits;
+    const lines = (ideaLines || []).map((line) => String(line).replace(/\r/g, '').trim()).filter(Boolean).slice(0, limits.length);
+    const slots = limits.length - lines.length;
+    const centre = slots / 2;
+    const starts = Array.from({ length: slots + 1 }, (_, i) => i).sort((a, b) => Math.abs(a - centre) - Math.abs(b - centre));
+    const start = starts.find((s) => lines.every((line, i) => [...line].length <= limits[s + i])) ?? Math.floor(centre);
+    return limits.map((_, index) => lines[index - start] || '');
+  }
+
   #onIdea() {
     const name = this.ideaSelect?.value;
     if (!name) return;
     const idea = (this.config.occasions || []).find((item) => item.name === name);
     if (!idea) return;
     const current = this.#readDraft();
-    const proposed = this.limits.map((_, index) => (idea.lines[index] || '').replace(/\r/g, ''));
+    const proposed = this.#fitIdea(idea.lines);
     const hasDraft = current.some((line) => line.trim());
     const differs = current.join('\n') !== proposed.join('\n');
     if (hasDraft && differs) {
@@ -496,7 +529,7 @@ class PwEngraving extends HTMLElement {
     no.textContent = this.dataset.keepLabel || 'Keep my message';
     yes.addEventListener('click', () => {
       const idea = (this.config.occasions || []).find((item) => item.name === this.#pendingIdea);
-      if (idea) this.#writeDraft(this.limits.map((_, index) => idea.lines[index] || ''));
+      if (idea) this.#writeDraft(this.#fitIdea(idea.lines));
       this.#pendingIdea = '';
       this.#onDraftChange();
       this.lineInputs?.[0]?.focus();

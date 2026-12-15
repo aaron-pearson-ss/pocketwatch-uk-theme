@@ -1117,6 +1117,28 @@ body #header-group:has(> .header-section > #header-component[transparent])
   }
 }
 
-.product-card .product-card__content:has(.pw-card-badges) .pw-card-vendor {
+/* Top left of the image: inside the Product image padding, so badges sit on the photo, not the panel */
+.pw-card-badges.pw-card-badges--image {
+  position: absolute;
+  z-index: 2;
+  top: calc(var(--padding-block-start, 0px) + var(--pw-badge-space, 6px));
+  inset-inline-start: calc(var(--padding-inline-start, 0px) + var(--pw-badge-space, 6px));
+  max-width: calc(100% - var(--padding-inline-start, 0px) - var(--padding-inline-end, 0px) - 2 * var(--pw-badge-space, 6px));
+  flex-direction: column;
+  align-items: flex-start;
+  margin: 0;
+  pointer-events: none;
+}
+
+.pw-collection-align-center .pw-card-badges.pw-card-badges--image {
+  justify-content: flex-start;
+}
+
+.pw-card-badges--image .pw-card-badge--soldout,
+.pw-card-badges--image .pw-card-badge--tag {
+  background: rgb(255 255 255 / 0.9);
+}
+
+.product-card .product-card__content:has(.pw-card-badges:not(.pw-card-badges--image)) .pw-card-vendor {
   margin-block-start: var(--pw-badge-space, 6px);
 }

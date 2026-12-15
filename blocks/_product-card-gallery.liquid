@@ -3,7 +3,9 @@
 {% capture children %}
   {% unless product == blank %}
     {%- assign pw_badges_in_row = false -%}
-    {%- if settings.pw_badge_layout == 'row' -%}{%- assign pw_badges_in_row = true -%}{%- endif -%}
+    {%- assign pw_badge_layout = settings.pw_badge_layout | default: 'image' -%}
+    {%- if pw_badge_layout == 'row' or pw_badge_layout == 'image' -%}{%- assign pw_badges_in_row = true -%}{%- endif -%}
+    {%- if pw_badge_layout == 'image' -%}{% render 'pw-card-badges', product: product, class: 'pw-card-badges--image' %}{%- endif -%}
     {%- if pw_badges_in_row == false and product.available == false or pw_badges_in_row == false and product.compare_at_price > product.price -%}
       <div
         class="product-badges product-badges--{{ settings.badge_position }}"

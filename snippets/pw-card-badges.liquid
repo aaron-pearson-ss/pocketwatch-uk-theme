@@ -1,9 +1,10 @@
 {%- doc -%}
-  Centred row of product card badges, between the image and the brand.
+  Product card badges: a row between the image and the brand, or stacked at the top left of the image.
   Order: Sold out, Sale, Engravable, then tag badges ("Badge: New" with the default prefix).
   Renders nothing when a product has no badges, so cards without badges keep their spacing.
 
   @param {object} product - The product
+  @param {string} [class] - Extra class, e.g. pw-card-badges--image for the top left of the image
 {%- enddoc -%}
 {%- liquid
   assign prefix = settings.pw_badge_tag_prefix | strip
@@ -34,5 +35,5 @@
   endcapture
 -%}
 {%- if badges != blank -%}
-  <ul class="pw-card-badges" role="list">{{ badges }}</ul>
+  <ul class="pw-card-badges {{ class }}" role="list">{{ badges }}</ul>
 {%- endif -%}
