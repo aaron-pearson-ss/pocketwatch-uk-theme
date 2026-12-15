@@ -84,37 +84,39 @@
         "open": {
           "type": "link",
           "settings": {
-            "collection": "open-face-pocket-watches",
-            "label": "Open Face",
+            "collection": "silver-pocket-watches",
+            "label": "Silver",
             "caption": "No lid: the dial is always on show.",
-            "link": ""
+            "link": "shopify://collections/silver-pocket-watches"
           }
         },
         "half": {
           "type": "link",
           "settings": {
-            "collection": "half-hunter-pocket-watches",
-            "label": "Half Hunter",
+            "collection": "gold-pocket-watches",
+            "label": "Gold",
             "caption": "A window in the lid to read the time.",
-            "link": ""
+            "link": "shopify://collections/gold-pocket-watches"
           }
         },
         "full": {
           "type": "link",
           "settings": {
-            "collection": "full-hunter-pocket-watches",
-            "label": "Full Hunter",
+            "image": "shopify://shop_images/engraving-templeton-silver.webp",
+            "collection": "engraved-pocket-watches",
+            "label": "Engraved",
             "caption": "A solid lid that protects the dial.",
-            "link": ""
+            "link": "shopify://collections/engraved-pocket-watches"
           }
         },
         "double": {
           "type": "link",
           "settings": {
-            "collection": "double-hunter-pocket-watches",
-            "label": "Double Hunter",
+            "image": "shopify://shop_images/Screenshot_2026-12-14_at_17.57.45.png",
+            "collection": "wedding-gifts",
+            "label": "Wedding",
             "caption": "Lids front and back, opening on the movement.",
-            "link": ""
+            "link": "shopify://collections/wedding-gifts"
           }
         }
       },
