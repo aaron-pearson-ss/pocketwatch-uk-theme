@@ -1,0 +1,182 @@
+{%- comment -%}
+  Row of confidence builders (icon, title, optional text). Sits under the hero.
+{%- endcomment -%}
+{%- assign s = section.settings -%}
+<div
+  class="pw-section pw-confidence pw-confidence--{{ s.layout }} color-scheme-{{ s.color_scheme }}"
+  style="--pw-pad-top: {{ s.padding_top }}px; --pw-pad-bottom: {{ s.padding_bottom }}px; --pw-confidence-icon: {{ s.icon_size }}px;"
+>
+  <div class="pw-container">
+    <ul class="pw-confidence__list list-unstyled" role="list">
+      {%- for block in section.blocks -%}
+        <li class="pw-confidence__item" {{ block.shopify_attributes }}>
+          <span class="pw-confidence__icon">
+            {%- if block.settings.custom_icon != blank -%}
+              {{ block.settings.custom_icon | image_url: width: 160 | image_tag: alt: '', loading: 'lazy', width: s.icon_size, height: s.icon_size }}
+            {%- else -%}
+              {% render 'pw-confidence-icon', icon: block.settings.icon %}
+            {%- endif -%}
+          </span>
+          <span class="pw-confidence__copy">
+            {%- if block.settings.link != blank -%}
+              <a class="pw-confidence__title" href="{{ block.settings.link }}">{{ block.settings.title | escape }}</a>
+            {%- else -%}
+              <span class="pw-confidence__title">{{ block.settings.title | escape }}</span>
+            {%- endif -%}
+            {%- if block.settings.text != blank -%}
+              <span class="pw-confidence__text">{{ block.settings.text | escape }}</span>
+            {%- endif -%}
+          </span>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</div>
+
+{% stylesheet %}
+  .pw-confidence__list {
+    display: grid;
+    grid-template-columns: repeat(var(--pw-confidence-count, 3), minmax(0, 1fr));
+    gap: 24px;
+    margin: 0;
+    padding: 0;
+  }
+
+  .pw-confidence__list:has(> :nth-child(4)) {
+    --pw-confidence-count: 4;
+  }
+
+  .pw-confidence__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    text-align: center;
+  }
+
+  .pw-confidence--inline .pw-confidence__item {
+    flex-direction: row;
+    justify-content: center;
+    text-align: start;
+  }
+
+  .pw-confidence__item + .pw-confidence__item {
+    border-inline-start: 1px solid color-mix(in srgb, var(--pw-silver) 70%, transparent);
+  }
+
+  .pw-confidence__icon {
+    display: inline-flex;
+    flex: 0 0 auto;
+    width: var(--pw-confidence-icon, 44px);
+    height: var(--pw-confidence-icon, 44px);
+    color: var(--pw-accent, var(--pw-gold));
+  }
+
+  .pw-confidence__icon svg,
+  .pw-confidence__icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .pw-confidence__copy {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .pw-confidence__title {
+    font-family: var(--font-h6--family);
+    font-style: var(--font-h6--style);
+    font-weight: var(--font-h6--weight);
+    font-size: var(--font-h6--size);
+    line-height: var(--font-h6--line-height);
+    letter-spacing: var(--font-h6--letter-spacing);
+    text-transform: var(--font-h6--case);
+    color: inherit;
+    text-decoration: none;
+  }
+
+  a.pw-confidence__title:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .pw-confidence__text {
+    font-size: var(--pw-text-xs);
+    opacity: 0.8;
+  }
+
+  @media screen and (max-width: 749px) {
+    .pw-confidence__list {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+
+    .pw-confidence__item {
+      flex-direction: row;
+      justify-content: flex-start;
+      text-align: start;
+      padding-block: 12px;
+    }
+
+    .pw-confidence__item + .pw-confidence__item {
+      border-inline-start: 0;
+      border-block-start: 1px solid color-mix(in srgb, var(--pw-silver) 70%, transparent);
+    }
+
+    .pw-confidence__icon {
+      width: calc(var(--pw-confidence-icon, 44px) * 0.8);
+      height: calc(var(--pw-confidence-icon, 44px) * 0.8);
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Confidence row",
+  "tag": "section",
+  "class": "pw-confidence-section",
+  "max_blocks": 4,
+  "settings": [
+    { "type": "select", "id": "layout", "label": "Desktop layout", "options": [{ "value": "stacked", "label": "Icon above text" }, { "value": "inline", "label": "Icon beside text" }], "default": "inline" },
+    { "type": "range", "id": "icon_size", "label": "Icon size", "min": 24, "max": 72, "step": 2, "unit": "px", "default": 44 },
+    { "type": "select", "id": "color_scheme", "label": "Colour scheme", "options": [{ "value": "scheme-white", "label": "White" }, { "value": "scheme-ivory", "label": "Ivory" }, { "value": "scheme-sangria", "label": "Sangria" }, { "value": "scheme-olive", "label": "Olive" }], "default": "scheme-ivory" },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 80, "step": 4, "unit": "px", "default": 28 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 80, "step": 4, "unit": "px", "default": 28 }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Confidence point",
+      "settings": [
+        { "type": "select", "id": "icon", "label": "Icon", "options": [
+          { "value": "pocket-watch", "label": "Pocket watch" },
+          { "value": "crown", "label": "Crown" },
+          { "value": "laurel", "label": "Laurel" },
+          { "value": "calendar", "label": "Hourglass" },
+          { "value": "diamond", "label": "Diamond" },
+          { "value": "engraving", "label": "Engraving tool" },
+          { "value": "delivery", "label": "Delivery" },
+          { "value": "gift", "label": "Gift" },
+          { "value": "shield", "label": "Shield" }
+        ], "default": "pocket-watch" },
+        { "type": "image_picker", "id": "custom_icon", "label": "Custom icon", "info": "Replaces the icon above. Use a square SVG or PNG." },
+        { "type": "text", "id": "title", "label": "Title", "default": "Confidence point" },
+        { "type": "text", "id": "text", "label": "Supporting text" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Confidence row",
+      "blocks": [
+        { "type": "item", "settings": { "icon": "crown", "title": "UK's No.1 Pocket Watch Specialist" } },
+        { "type": "item", "settings": { "icon": "laurel", "title": "Over 45 Years' Experience" } },
+        { "type": "item", "settings": { "icon": "diamond", "title": "Same Day Diamond Engraving Service" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

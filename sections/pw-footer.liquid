@@ -2,17 +2,26 @@
   Pocketwatch footer: Shopify menus, optional newsletter, contact details,
   localisation (when more than one country or language is configured), policies and payment icons.
 {%- endcomment -%}
+{%- liquid
+  assign social_keys = 'facebook_url,instagram_url,pinterest_url,youtube_url,tiktok_url,twitter_url' | split: ','
+  assign has_social = false
+  for key in social_keys
+    if section.settings[key] != blank
+      assign has_social = true
+    endif
+  endfor
+-%}
 <div
   class="pw-footer color-scheme-{{ section.settings.color_scheme }}"
   style="--pw-pad-top: {{ section.settings.padding_top }}px; --pw-pad-bottom: {{ section.settings.padding_bottom }}px;"
 >
-  <div class="pw-container">
-    <div class="pw-footer__top">
-      {%- if section.settings.show_newsletter -%}
+  {%- if section.settings.show_newsletter -%}
+    <div class="pw-footer__signup">
+      <div class="pw-container">
         <div class="pw-footer__newsletter">
-          <h2 class="pw-footer__heading">{{ section.settings.newsletter_heading | escape }}</h2>
+          <h2 class="pw-footer__signup-heading">{{ section.settings.newsletter_heading | escape }}</h2>
           {%- if section.settings.newsletter_text != blank -%}
-            <div class="pw-footer__text">{{ section.settings.newsletter_text }}</div>
+            <div class="pw-footer__signup-text">{{ section.settings.newsletter_text }}</div>
           {%- endif -%}
           {%- form 'customer', id: 'PwFooterNewsletter', class: 'pw-footer__form' -%}
             <input type="hidden" name="contact[tags]" value="newsletter">
@@ -33,7 +42,7 @@
                   aria-describedby="PwFooterNewsletterSuccess"
                 {% endif %}
               >
-              <button type="submit" class="pw-button">{{ section.settings.newsletter_button | escape }}</button>
+              <button type="submit" class="pw-footer__submit">{{ section.settings.newsletter_button | escape }}</button>
             </div>
             {%- if form.errors -%}
               <p id="PwFooterNewsletterError" class="pw-footer__message" role="alert">{{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}</p>
@@ -42,34 +51,62 @@
             {%- endif -%}
           {%- endform -%}
         </div>
-      {%- endif -%}
-
-      <div class="pw-footer__menus">
-        {%- for block in section.blocks -%}
-          {%- case block.type -%}
-            {%- when 'menu' -%}
-              {%- assign menu = block.settings.menu -%}
-              <nav class="pw-footer__menu" aria-label="{{ block.settings.heading | default: menu.title | escape }}" {{ block.shopify_attributes }}>
-                <h2 class="pw-footer__heading">{{ block.settings.heading | default: menu.title | escape }}</h2>
-                {%- if menu.links.size > 0 -%}
-                  <ul role="list">
-                    {%- for link in menu.links -%}
-                      <li><a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a></li>
-                    {%- endfor -%}
-                  </ul>
-                {%- endif -%}
-              </nav>
-            {%- when 'text' -%}
-              <div class="pw-footer__menu" {{ block.shopify_attributes }}>
-                <h2 class="pw-footer__heading">{{ block.settings.heading | escape }}</h2>
-                <div class="pw-footer__text">{{ block.settings.text }}</div>
-              </div>
-          {%- endcase -%}
-        {%- endfor -%}
       </div>
+    </div>
+  {%- endif -%}
+
+  <div class="pw-container pw-footer__main">
+    {%- if has_social -%}
+      <ul class="pw-footer__social" role="list">
+        {%- for key in social_keys -%}
+          {%- assign url = section.settings[key] -%}
+          {%- if url != blank -%}
+            {%- assign platform = key | remove: '_url' -%}
+            <li>
+              <a href="{{ url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ platform | capitalize }}">
+                <svg class="pw-footer__social-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
+                  {%- render 'icon', icon: platform -%}
+                </svg>
+              </a>
+            </li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+
+    <div class="pw-footer__menus">
+      {%- for block in section.blocks -%}
+        {%- case block.type -%}
+          {%- when 'menu' -%}
+            {%- assign menu = block.settings.menu -%}
+            <nav class="pw-footer__menu" aria-label="{{ block.settings.heading | default: menu.title | escape }}" {{ block.shopify_attributes }}>
+              <h2 class="pw-footer__heading">{{ block.settings.heading | default: menu.title | escape }}</h2>
+              {%- if menu.links.size > 0 -%}
+                <ul role="list">
+                  {%- for link in menu.links -%}
+                    <li><a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a></li>
+                  {%- endfor -%}
+                </ul>
+              {%- endif -%}
+            </nav>
+          {%- when 'text' -%}
+            <div class="pw-footer__menu" {{ block.shopify_attributes }}>
+              <h2 class="pw-footer__heading">{{ block.settings.heading | escape }}</h2>
+              <div class="pw-footer__text">{{ block.settings.text }}</div>
+            </div>
+        {%- endcase -%}
+      {%- endfor -%}
     </div>
 
     <div class="pw-footer__bottom">
+      {%- if section.settings.show_payment_icons and shop.enabled_payment_types.size > 0 -%}
+        <ul class="pw-footer__payments" role="list" aria-label="{{ 'pocketwatch.footer.payment_methods' | t }}">
+          {%- for type in shop.enabled_payment_types -%}
+            <li>{{ type | payment_type_svg_tag: class: 'pw-footer__payment-icon' }}</li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+
       {%- if section.settings.show_localization and localization.available_countries.size > 1 -%}
         {%- form 'localization', id: 'PwFooterLocalization', class: 'pw-footer__localization' -%}
           <label for="PwFooterCountry">{{ 'pocketwatch.footer.country_label' | t }}</label>
@@ -92,14 +129,6 @@
         </ul>
       {%- endif -%}
 
-      {%- if section.settings.show_payment_icons and shop.enabled_payment_types.size > 0 -%}
-        <ul class="pw-footer__payments" role="list" aria-label="{{ 'pocketwatch.footer.payment_methods' | t }}">
-          {%- for type in shop.enabled_payment_types -%}
-            <li>{{ type | payment_type_svg_tag: class: 'pw-footer__payment-icon' }}</li>
-          {%- endfor -%}
-        </ul>
-      {%- endif -%}
-
       <p class="pw-footer__copyright">
         &copy; {{ 'now' | date: '%Y' }} {{ section.settings.copyright | default: shop.name | escape }}
       </p>
@@ -109,8 +138,9 @@
 
 {% stylesheet %}
   .pw-footer {
-    padding-block: var(--pw-pad-top, 56px) var(--pw-pad-bottom, 32px);
+    padding-block-end: var(--pw-pad-bottom, 32px);
     font-size: var(--pw-text-sm);
+    text-align: center;
   }
 
   .pw-footer a {
@@ -123,15 +153,132 @@
     text-underline-offset: 3px;
   }
 
-  .pw-footer__top {
-    display: grid;
-    gap: 40px;
+  /* Newsletter band: a slightly lighter tone of the footer colour, framed by fine rules. */
+  .pw-footer__signup {
+    padding-block: 44px;
+    background: color-mix(in srgb, var(--color-background) 92%, #fff);
+    border-block-end: 1px solid rgb(255 255 255 / 0.12);
   }
 
-  @media screen and (min-width: 990px) {
-    .pw-footer__top {
-      grid-template-columns: minmax(260px, 1fr) 2fr;
-      gap: 64px;
+  .pw-footer__newsletter {
+    max-width: 960px;
+    margin-inline: auto;
+  }
+
+  .pw-footer__signup-heading {
+    margin: 0 0 6px;
+    font-family: var(--font-paragraph--family);
+    font-weight: 400;
+    font-size: var(--pw-text-lg);
+    line-height: 1.4;
+    letter-spacing: 0.01em;
+    text-transform: none;
+  }
+
+  .pw-footer__signup-text {
+    font-size: var(--pw-text-xs);
+    opacity: 0.8;
+  }
+
+  .pw-footer__signup-text p {
+    margin: 0;
+  }
+
+  .pw-footer__field {
+    display: flex;
+    align-items: stretch;
+    margin-block-start: 18px;
+    border: 1px solid var(--pw-gold);
+    background: rgb(255 255 255 / 0.04);
+  }
+
+  .pw-footer__field:focus-within {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+  }
+
+  .pw-footer__field input {
+    flex: 1;
+    min-width: 0;
+    min-height: 52px;
+    padding: 10px 18px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: inherit;
+    font-size: 16px;
+    outline: none;
+  }
+
+  .pw-footer__field input::placeholder {
+    color: rgb(255 255 255 / 0.7);
+  }
+
+  .pw-footer__submit {
+    flex: none;
+    padding: 0 22px;
+    border: 0;
+    background: none;
+    color: var(--pw-gold);
+    font-family: var(--button-font-family-primary);
+    font-size: var(--pw-text-xs);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  .pw-footer__submit:hover {
+    color: #fff;
+  }
+
+  .pw-footer__message {
+    margin: 10px 0 0;
+  }
+
+  .pw-footer__main {
+    padding-block-start: var(--pw-pad-top, 56px);
+  }
+
+  .pw-footer__social {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin: 0 0 40px;
+    padding: 0;
+    list-style: none;
+  }
+
+  .pw-footer__social a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    opacity: 0.85;
+  }
+
+  .pw-footer__social a:hover {
+    opacity: 1;
+  }
+
+  .pw-footer__social-icon {
+    width: 20px;
+    height: 20px;
+    fill: currentColor;
+  }
+
+  .pw-footer__menus {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px 24px;
+    max-width: 960px;
+    margin-inline: auto;
+    text-align: start;
+  }
+
+  @media screen and (min-width: 750px) {
+    .pw-footer__menus {
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
     }
   }
 
@@ -143,19 +290,7 @@
     line-height: var(--font-h6--line-height);
     letter-spacing: var(--font-h6--letter-spacing);
     text-transform: var(--font-h6--case);
-    margin: 0 0 14px;
-  }
-
-  .pw-footer__menus {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 32px 24px;
-  }
-
-  @media screen and (min-width: 750px) {
-    .pw-footer__menus {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
+    margin: 0 0 12px;
   }
 
   .pw-footer__menu ul {
@@ -167,51 +302,33 @@
   .pw-footer__menu li a {
     display: inline-flex;
     align-items: center;
-    min-height: 36px;
+    min-height: 32px;
+    font-size: var(--pw-text-xs);
+    opacity: 0.85;
+  }
+
+  .pw-footer__menu li a:hover {
+    opacity: 1;
+  }
+
+  .pw-footer__text {
+    font-size: var(--pw-text-xs);
+    opacity: 0.85;
   }
 
   .pw-footer__text p {
     margin: 0 0 8px;
   }
 
-  .pw-footer__field {
-    display: flex;
-    gap: 0;
-    margin-block-start: 12px;
-  }
-
-  .pw-footer__field input {
-    flex: 1;
-    min-width: 0;
-    min-height: 48px;
-    padding: 10px 14px;
-    border: 1px solid rgb(255 255 255 / 0.6);
-    border-radius: 0;
-    background: transparent;
-    color: inherit;
-    font-size: 16px;
-  }
-
-  .pw-footer__field input::placeholder {
-    color: rgb(255 255 255 / 0.75);
-  }
-
-  .pw-footer__field .pw-button {
-    flex: none;
-  }
-
-  .pw-footer__message {
-    margin: 8px 0 0;
-  }
-
   .pw-footer__bottom {
     display: flex;
-    flex-wrap: wrap;
+    flex-direction: column;
     align-items: center;
-    gap: 16px 32px;
-    margin-block-start: 48px;
+    gap: 16px;
+    max-width: 960px;
+    margin: 48px auto 0;
     padding-block-start: 24px;
-    border-block-start: 1px solid rgb(185 190 193 / 0.45);
+    border-block-start: 1px solid rgb(185 190 193 / 0.35);
     font-size: var(--pw-text-2xs);
   }
 
@@ -238,6 +355,7 @@
   .pw-footer__payments {
     display: flex;
     flex-wrap: wrap;
+    justify-content: center;
     gap: 8px 20px;
     margin: 0;
     padding: 0;
@@ -254,7 +372,18 @@
   }
 
   .pw-footer__copyright {
-    margin: 0 0 0 auto;
+    margin: 0;
+    opacity: 0.8;
+  }
+
+  @media screen and (max-width: 749px) {
+    .pw-footer__signup {
+      padding-block: 32px;
+    }
+
+    .pw-footer__submit {
+      padding: 0 14px;
+    }
   }
 {% endstylesheet %}
 
@@ -268,11 +397,18 @@
     { "type": "select", "id": "color_scheme", "label": "Colour scheme", "options": [{ "value": "scheme-white", "label": "White" }, { "value": "scheme-ivory", "label": "Ivory" }, { "value": "scheme-sangria", "label": "Sangria" }, { "value": "scheme-olive", "label": "Olive" }], "default": "scheme-olive" },
     { "type": "header", "content": "Newsletter" },
     { "type": "checkbox", "id": "show_newsletter", "label": "Show newsletter sign-up", "default": true, "info": "Adds subscribers as Shopify customers who accept marketing." },
-    { "type": "text", "id": "newsletter_heading", "label": "Heading", "default": "Letters from Pocketwatch" },
+    { "type": "text", "id": "newsletter_heading", "label": "Heading", "default": "Be the first to hear about new arrivals and gift ideas" },
     { "type": "richtext", "id": "newsletter_text", "label": "Text", "default": "<p>New arrivals, gift ideas and engraving inspiration. Unsubscribe at any time.</p>" },
     { "type": "text", "id": "newsletter_placeholder", "label": "Placeholder", "default": "Email address" },
     { "type": "text", "id": "newsletter_button", "label": "Button label", "default": "Sign up" },
     { "type": "text", "id": "newsletter_success", "label": "Success message", "default": "Thank you for signing up." },
+    { "type": "header", "content": "Social links" },
+    { "type": "url", "id": "facebook_url", "label": "Facebook" },
+    { "type": "url", "id": "instagram_url", "label": "Instagram" },
+    { "type": "url", "id": "pinterest_url", "label": "Pinterest" },
+    { "type": "url", "id": "youtube_url", "label": "YouTube" },
+    { "type": "url", "id": "tiktok_url", "label": "TikTok" },
+    { "type": "url", "id": "twitter_url", "label": "X (Twitter)" },
     { "type": "header", "content": "Bottom row" },
     { "type": "checkbox", "id": "show_localization", "label": "Show country selector", "default": true, "info": "Appears only when more than one market is configured." },
     { "type": "checkbox", "id": "show_policies", "label": "Show policy links", "default": true },

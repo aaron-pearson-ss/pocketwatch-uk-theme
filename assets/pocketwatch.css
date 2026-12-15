@@ -259,6 +259,70 @@ h1,
   letter-spacing: 0.08em;
 }
 
+/* Header search box (Header > Search style on desktop). Opens the same predictive search as the icon. */
+@media screen and (min-width: 750px) {
+  #header-component .pw-search-box .header-actions__action {
+    display: inline-flex;
+    flex-direction: row-reverse;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: clamp(220px, 22vw, 320px);
+    min-height: 40px;
+    padding: 0 14px;
+    border: 1px solid var(--pw-silver);
+    background: var(--color-background);
+    color: var(--color-foreground);
+    font-size: var(--pw-text-xs);
+    text-align: start;
+    cursor: text;
+  }
+
+  #header-component .pw-search-box .svg-wrapper {
+    display: inline-flex;
+  }
+
+  #header-component .pw-search-box__text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: rgb(var(--color-foreground-rgb) / 0.65);
+  }
+
+  #header-component .pw-search-box .header-actions__action:hover {
+    border-color: var(--color-foreground);
+  }
+
+  [data-menu-style='menu'] .header__column--left .pw-search-box {
+    margin-inline: 0;
+  }
+}
+
+/* Mobile header: menu and search left, logo centred, wishlist and basket right.
+   The account icon moves into the menu drawer. */
+@media screen and (max-width: 749px) {
+  #header-component .header__columns header-actions {
+    grid-column: 4 / 6;
+    justify-self: end;
+    gap: 0;
+  }
+
+  #header-component header-actions .account-button {
+    display: none;
+  }
+
+  #header-component .header-logo {
+    justify-self: center;
+    min-width: 0;
+  }
+}
+
+@media screen and (min-width: 750px) {
+  .pw-drawer-account {
+    display: none;
+  }
+}
+
 .pw-header-wishlist {
   position: relative;
   display: inline-flex;

@@ -400,12 +400,122 @@
         "padding_top": 48,
         "padding_bottom": 72
       }
+    },
+    "confidence": {
+      "type": "pw-confidence",
+      "blocks": {
+        "c1": {
+          "type": "item",
+          "settings": {
+            "icon": "crown",
+            "title": "UK's No.1 Pocket Watch Specialist",
+            "text": "",
+            "link": ""
+          }
+        },
+        "c2": {
+          "type": "item",
+          "settings": {
+            "icon": "laurel",
+            "title": "Over 45 Years' Experience",
+            "text": "",
+            "link": ""
+          }
+        },
+        "c3": {
+          "type": "item",
+          "settings": {
+            "icon": "diamond",
+            "title": "Same Day Diamond Engraving Service",
+            "text": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2",
+        "c3"
+      ],
+      "settings": {
+        "layout": "inline",
+        "icon_size": 44,
+        "color_scheme": "scheme-ivory",
+        "padding_top": 28,
+        "padding_bottom": 28
+      }
+    },
+    "review_carousel": {
+      "type": "pw-review-carousel",
+      "blocks": {
+        "r1": {
+          "type": "review",
+          "settings": {
+            "name": "S. Jones",
+            "rating": 5,
+            "verified": true,
+            "text": "My first order, needed to make a change to my order the staff were friendly and helpful. The quality of the watch is outstanding and a very quick delivery!",
+            "date": "2 months ago"
+          }
+        },
+        "r2": {
+          "type": "review",
+          "settings": {
+            "name": "Paul Simpson",
+            "rating": 5,
+            "verified": true,
+            "text": "So pleased with the watches 5* service thank you,I will recommend and will definitely buy again",
+            "date": "3 months ago"
+          }
+        },
+        "r3": {
+          "type": "review",
+          "settings": {
+            "name": "Alan Kearvell",
+            "rating": 5,
+            "verified": true,
+            "text": "Ordered 2 engraved pocket watches, as gifts for my 2 adult sons as a gift to remember me by. Came quickly, and at a good price. Well packed and well presented. Very happy with them.",
+            "date": "3 months ago"
+          }
+        },
+        "r4": {
+          "type": "review",
+          "settings": {
+            "name": "Anonymous",
+            "rating": 5,
+            "verified": true,
+            "text": "Very nice pocket watch. Bought for our son in law for his wedding. They even engraved it which added a lovely personal touch. Making it feel like a special and meaningful gift. I would recommend this to anyone looking for a uniqu…",
+            "date": "3 months ago"
+          }
+        }
+      },
+      "block_order": [
+        "r1",
+        "r2",
+        "r3",
+        "r4"
+      ],
+      "settings": {
+        "heading": "What our customers say",
+        "show_summary": true,
+        "summary_label": "Excellent",
+        "summary_average": "4.79",
+        "summary_count": "3,748",
+        "summary_source": "REVIEWS.io",
+        "summary_link": "",
+        "summary_scheme": "scheme-olive",
+        "color_scheme": "scheme-white",
+        "padding_top": 48,
+        "padding_bottom": 48
+      }
     }
   },
   "order": [
     "hero",
+    "confidence",
     "styles",
     "best_sellers",
+    "review_carousel",
     "engraving",
     "occasions",
     "heritage"

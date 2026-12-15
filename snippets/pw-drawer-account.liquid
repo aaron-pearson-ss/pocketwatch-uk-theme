@@ -1,0 +1,17 @@
+{% doc %}
+  Account link at the foot of the mobile menu drawer (the header account icon is hidden on mobile).
+{% enddoc %}
+{%- if shop.customer_accounts_enabled -%}
+  {%- comment -%} Pocketwatch: account lives in the menu on mobile, where the header icon is hidden. {%- endcomment -%}
+  <a
+    class="menu-drawer__account pw-drawer-account"
+    href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}"
+  >
+    <span class="svg-wrapper" aria-hidden="true">{{ 'icon-account.svg' | inline_asset_content }}</span>
+    {%- if customer -%}
+      {{ 'content.account_title' | t }}
+    {%- else -%}
+      {{ 'actions.log_in' | t }}
+    {%- endif -%}
+  </a>
+{%- endif -%}

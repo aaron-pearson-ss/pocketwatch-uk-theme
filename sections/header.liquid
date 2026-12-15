@@ -132,7 +132,11 @@
     endif
   endif
   capture search
-    render 'search', style: search_style, class: search_class, display_style: section.settings.actions_display_style
+    assign pw_search_box_text = blank
+    if section.settings.pw_search_display == 'box'
+      assign pw_search_box_text = section.settings.pw_search_placeholder | default: 'content.search_input_placeholder' | t
+    endif
+    render 'search', style: search_style, class: search_class, display_style: section.settings.actions_display_style, box_text: pw_search_box_text
   endcapture
 
   # Skip drawer search under specific conditions:
@@ -1400,6 +1404,25 @@
       ],
       "default": "top",
       "visible_if": "{{ section.settings.show_search }}"
+    },
+    {
+      "type": "select",
+      "id": "pw_search_display",
+      "label": "Search style on desktop",
+      "options": [
+        { "value": "box", "label": "Search box" },
+        { "value": "icon", "label": "Icon only" }
+      ],
+      "default": "box",
+      "info": "Mobile always shows the search icon.",
+      "visible_if": "{{ section.settings.show_search }}"
+    },
+    {
+      "type": "text",
+      "id": "pw_search_placeholder",
+      "label": "Search box text",
+      "default": "Let's find the perfect pocket watch...",
+      "visible_if": "{{ section.settings.show_search and section.settings.pw_search_display == 'box' }}"
     },
     {
       "type": "header",
