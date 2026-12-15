@@ -140,7 +140,7 @@
                 "pw_use_short_title": true,
                 "width": "100%",
                 "max_width": "normal",
-                "alignment": "left",
+                "alignment": "center",
                 "type_preset": "h5",
                 "font": "var(--font-body--family)",
                 "font_size": "1rem",
