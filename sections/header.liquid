@@ -134,7 +134,10 @@
   capture search
     assign pw_search_box_text = blank
     if section.settings.pw_search_display == 'box'
-      assign pw_search_box_text = section.settings.pw_search_placeholder | default: 'content.search_input_placeholder' | t
+      assign pw_search_box_text = section.settings.pw_search_placeholder
+      if pw_search_box_text == blank
+        assign pw_search_box_text = 'content.search_input_placeholder' | t
+      endif
     endif
     render 'search', style: search_style, class: search_class, display_style: section.settings.actions_display_style, box_text: pw_search_box_text
   endcapture
