@@ -896,7 +896,21 @@ body:not(.pw-collection-align-center) .product-card:has(.pw-card-wishlist--price
 
 .pw-card-style-panel .product-card .product-card__content {
   background: var(--pw-card-panel, #f7f6f3);
-  padding: var(--pw-card-pad-y) var(--pw-card-pad-x);
+  padding: 0 0 var(--pw-card-pad-y);
+}
+
+/* The image runs to the panel edge (use the Product image block's Padding to inset it);
+   the details below get the side padding. */
+.pw-card-style-panel .product-card .product-card__content > :not(.card-gallery, .pw-card-wishlist) {
+  padding-inline: var(--pw-card-pad-x);
+}
+
+.pw-card-style-panel .product-card:has(.pw-card-wishlist--price) .product-card__content > product-price {
+  padding-inline: calc(var(--pw-card-pad-x) + 36px);
+}
+
+body.pw-card-style-panel:not(.pw-collection-align-center) .product-card:has(.pw-card-wishlist--price) .product-card__content > product-price {
+  padding-inline-start: var(--pw-card-pad-x);
 }
 
 .pw-card-style-panel .pw-card-wishlist--price {
@@ -989,8 +1003,8 @@ body #header-group:has(> .header-section > #header-component[transparent])
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-start;
-  gap: 6px;
-  margin: 10px 0 0;
+  gap: var(--pw-badge-space, 6px);
+  margin: var(--pw-badge-space, 6px) 0 0;
   padding: 0;
   list-style: none;
 }
@@ -1038,4 +1052,8 @@ body #header-group:has(> .header-section > #header-component[transparent])
   ul[product-grid-view='zoom-out'] .pw-card-badges {
     display: none;
   }
+}
+
+.product-card .product-card__content:has(.pw-card-badges) .pw-card-vendor {
+  margin-block-start: var(--pw-badge-space, 6px);
 }

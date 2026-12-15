@@ -213,7 +213,7 @@
       {
         "type": "range",
         "id": "pw_card_padding_x",
-        "label": "Card padding, sides",
+        "label": "Text padding, sides",
         "min": 0,
         "max": 40,
         "step": 2,
@@ -224,7 +224,7 @@
       {
         "type": "range",
         "id": "pw_card_padding_y",
-        "label": "Card padding, top and bottom",
+        "label": "Space below the price",
         "min": 0,
         "max": 40,
         "step": 2,
@@ -235,12 +235,12 @@
       {
         "type": "range",
         "id": "pw_card_image_inset",
-        "label": "Space around the watch image",
+        "label": "Shrink the watch inside its image",
         "min": 0,
         "max": 20,
         "step": 1,
         "unit": "%",
-        "default": 7,
+        "default": 0,
         "visible_if": "{{ settings.pw_card_style != 'minimal' }}"
       },
       {
@@ -260,6 +260,18 @@
         ],
         "default": "row",
         "info": "Shows Sold out, Sale, Engravable and any product tag starting with the badge tag prefix."
+      },
+      {
+        "type": "range",
+        "id": "pw_badge_spacing",
+        "label": "Badge spacing",
+        "min": 0,
+        "max": 24,
+        "step": 1,
+        "unit": "px",
+        "default": 6,
+        "info": "Space above and below the badge row, and between badges.",
+        "visible_if": "{{ settings.pw_badge_layout == 'row' }}"
       },
       {
         "type": "text",
