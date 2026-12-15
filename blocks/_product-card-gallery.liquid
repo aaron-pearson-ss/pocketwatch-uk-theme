@@ -24,6 +24,16 @@
         </div>
       </div>
     {%- endif -%}
+    {%- if settings.pw_badge_engravable and product.metafields.custom.engraving_enabled.value == true -%}
+      <div
+        class="product-badges product-badges--top-right pw-badge-engravable-wrap"
+        style="--badge-border-radius: {{ settings.badge_corner_radius }}px; --badge-font-family: var(--font-{{ settings.badge_font_family }}--family); --badge-font-weight: var(--font-{{ settings.badge_font_family }}--weight); --badge-text-transform: {{ settings.badge_text_transform }};"
+      >
+        <div class="product-badges__badge product-badges__badge--rectangle pw-badge-engravable">
+          {{- settings.pw_badge_engravable_text | default: 'Engravable' | escape -}}
+        </div>
+      </div>
+    {%- endif -%}
     {% if product.available and settings.quick_add or settings.mobile_quick_add %}
       {% render 'quick-add', product: product, section_id: section.id %}
     {% endif %}

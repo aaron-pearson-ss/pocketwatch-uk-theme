@@ -156,6 +156,90 @@
       },
       {
         "type": "header",
+        "content": "Collection pages and product cards"
+      },
+      {
+        "type": "select",
+        "id": "pw_collection_alignment",
+        "label": "Collection page alignment",
+        "options": [
+          {
+            "value": "left",
+            "label": "Left"
+          },
+          {
+            "value": "center",
+            "label": "Centre"
+          }
+        ],
+        "default": "center",
+        "info": "Aligns the collection title and summary, the filter bar and the text on product cards."
+      },
+      {
+        "type": "select",
+        "id": "pw_card_style",
+        "label": "Product card style",
+        "options": [
+          {
+            "value": "minimal",
+            "label": "Minimal"
+          },
+          {
+            "value": "panel",
+            "label": "Tinted panel"
+          }
+        ],
+        "default": "panel",
+        "info": "Tinted panel places each product on a soft background with the details below, like a gallery."
+      },
+      {
+        "type": "color",
+        "id": "pw_card_panel_color",
+        "label": "Panel colour",
+        "default": "#F7F6F3",
+        "visible_if": "{{ settings.pw_card_style == 'panel' }}"
+      },
+      {
+        "type": "checkbox",
+        "id": "pw_card_blend_images",
+        "label": "Blend white image backgrounds into the panel",
+        "default": true,
+        "visible_if": "{{ settings.pw_card_style == 'panel' }}"
+      },
+      {
+        "type": "checkbox",
+        "id": "pw_card_short_title",
+        "label": "Use short titles on product cards",
+        "default": true,
+        "info": "Shows the product's Short title (custom.short_title) when filled in, otherwise the full title."
+      },
+      {
+        "type": "checkbox",
+        "id": "pw_badge_engravable",
+        "label": "Show Engravable badge",
+        "default": true,
+        "info": "On products where Engraving enabled (custom.engraving_enabled) is true."
+      },
+      {
+        "type": "text",
+        "id": "pw_badge_engravable_text",
+        "label": "Engravable badge text",
+        "default": "Engravable",
+        "visible_if": "{{ settings.pw_badge_engravable }}"
+      },
+      {
+        "type": "range",
+        "id": "pw_badge_engravable_opacity",
+        "label": "Engravable badge opacity",
+        "min": 50,
+        "max": 100,
+        "step": 5,
+        "unit": "%",
+        "default": 85,
+        "visible_if": "{{ settings.pw_badge_engravable }}"
+      },
+      {
+        "type": "header",
         "content": "Colour schemes"
       },
       {

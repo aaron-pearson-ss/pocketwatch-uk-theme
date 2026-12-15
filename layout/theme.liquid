@@ -35,7 +35,7 @@
     {{ content_for_header }}
   </head>
 
-  <body class="page-width-{{ settings.page_width }} card-hover-effect-{{ settings.card_hover_effect }}">
+  <body class="page-width-{{ settings.page_width }} card-hover-effect-{{ settings.card_hover_effect }} pw-collection-align-{{ settings.pw_collection_alignment | default: 'left' }} pw-card-style-{{ settings.pw_card_style | default: 'minimal' }}{% if settings.pw_card_blend_images %} pw-card-blend{% endif %}">
     {% render 'skip-to-content-link', href: '#MainContent', text: 'accessibility.skip_to_text' %}
 
     {% render 'chat-drawer' %}

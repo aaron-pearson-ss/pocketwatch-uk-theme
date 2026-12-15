@@ -704,13 +704,44 @@ product-card,
 
 .pw-card-wishlist {
   position: absolute;
-  inset-block-start: 4px;
-  inset-inline-end: 4px;
   z-index: 3;
 }
 
 .pw-card-wishlist .pw-wishlist-button--overlay {
   position: static;
+}
+
+/* Over the image (optional) */
+.pw-card-wishlist--image {
+  inset-block-start: 4px;
+  inset-inline-end: 4px;
+}
+
+.product-card:has(.pw-card-wishlist--image) .pw-badge-engravable-wrap {
+  inset-inline-end: 52px;
+}
+
+/* Beside the price (default): sits on the price line, outside the image */
+.pw-card-wishlist--price {
+  inset-block-end: -12px;
+  inset-inline-end: -10px;
+}
+
+.pw-card-wishlist--price .pw-wishlist-button--overlay {
+  background: transparent;
+}
+
+.pw-card-wishlist--price .pw-wishlist-button svg {
+  width: 19px;
+  height: 19px;
+}
+
+.product-card:has(.pw-card-wishlist--price) product-price {
+  padding-inline: 36px;
+}
+
+body:not(.pw-collection-align-center) .product-card:has(.pw-card-wishlist--price) product-price {
+  padding-inline-start: 0;
 }
 
 .product-card .pw-card-vendor {
@@ -727,3 +758,148 @@ product-card,
   font-size: calc(var(--font-paragraph--size) * 1.375);
 }
 
+
+/* =========================================================
+   Collection pages: filters, alignment, cards, badges
+   ========================================================= */
+
+/* Filter bar: size, tracking and spacing come from the Filters block ("Filter text") */
+@media screen and (min-width: 750px) {
+  .facets--horizontal {
+    border-block: 1px solid rgb(var(--color-foreground-rgb) / 0.12);
+    margin-block-end: var(--padding-lg, 24px);
+  }
+
+  .facets--horizontal .facets__filters-wrapper {
+    column-gap: var(--facets-form-horizontal-gap);
+  }
+
+  .facets--horizontal .facets__summary,
+  .facets--horizontal .sorting-filter .facets__summary,
+  .facets--horizontal .products-count-wrapper {
+    font-size: var(--pw-filter-size, 13px);
+    letter-spacing: var(--pw-filter-tracking, 0.08em);
+    color: var(--color-foreground);
+  }
+
+  .facets--horizontal .facets__label {
+    color: inherit;
+  }
+
+  .facets--horizontal .facets__summary .icon-caret {
+    width: 10px;
+    height: 10px;
+    margin-inline-start: 6px;
+    transition: transform 0.2s ease;
+  }
+
+  .facets--horizontal details[open] > .facets__summary .icon-caret {
+    transform: rotate(180deg);
+  }
+
+  /* Dropdown panels */
+  .facets--horizontal .facets__panel-content,
+  .facets--horizontal .sorting-filter__options {
+    border: 1px solid var(--pw-silver);
+    border-radius: 0;
+    box-shadow: 0 12px 28px rgb(0 0 0 / 0.08);
+    margin-block-start: 6px;
+  }
+
+  .facets--horizontal .facets__panel-content .facets__inputs-wrapper,
+  .facets--horizontal .sorting-filter__options-inner {
+    padding: 18px 20px;
+  }
+
+  .facets--horizontal .facets__panel-content,
+  .facets--horizontal .sorting-filter__option {
+    font-size: var(--pw-filter-size, 13px);
+    letter-spacing: calc(var(--pw-filter-tracking, 0.08em) / 2);
+  }
+
+  .facets--horizontal .sorting-filter__options-inner {
+    gap: 10px;
+  }
+
+  .facets--horizontal .facets__panel-content .checkbox__label-text {
+    font-size: var(--pw-filter-size, 13px);
+  }
+}
+
+/* Centre alignment (Theme settings > Pocketwatch brand) */
+.pw-collection-align-center .pw-collection-header {
+  text-align: center;
+}
+
+.pw-collection-align-center .pw-collection-header__intro {
+  margin-inline: auto;
+}
+
+@media screen and (min-width: 750px) {
+  .pw-collection-align-center .facets--horizontal .facets__form {
+    justify-content: center;
+  }
+
+  .pw-collection-align-center .facets--horizontal .facets__filters-wrapper {
+    justify-content: center;
+    max-width: none;
+  }
+
+  .pw-collection-align-center .facets--horizontal .products-count-wrapper {
+    margin-inline-start: 0;
+  }
+}
+
+.pw-collection-align-center .product-card .text-block,
+.pw-collection-align-center .product-card .pw-card-vendor {
+  --text-align: center;
+  text-align: center;
+  justify-content: center;
+}
+
+.pw-collection-align-center .product-card .price {
+  justify-content: center;
+}
+
+/* Panel card style: light panel behind each watch, details below */
+.pw-card-style-panel .product-card .card-gallery,
+.pw-card-style-panel .product-card .product-media-container {
+  background: var(--pw-card-panel, #f7f6f3);
+}
+
+.pw-card-style-panel .product-card .card-gallery img {
+  transform: scale(0.86);
+}
+
+.pw-card-blend .product-card .card-gallery img,
+.pw-card-blend .product-card .product-media-container img {
+  mix-blend-mode: multiply;
+}
+
+.pw-card-style-panel .product-card .pw-card-vendor {
+  font-size: var(--pw-text-3xs, 12px);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgb(var(--color-foreground-rgb) / 0.6);
+  margin-block-start: 14px;
+}
+
+.pw-card-style-panel .product-card product-price {
+  color: rgb(var(--color-foreground-rgb) / 0.8);
+}
+
+/* Engravable badge: semi-transparent brand gold, same size as Sold out */
+.pw-badge-engravable-wrap {
+  z-index: 2;
+}
+
+.product-badges__badge.pw-badge-engravable {
+  background: rgb(from var(--pw-gold) r g b / var(--pw-badge-engravable-opacity, 0.85));
+  color: #ffffff;
+}
+
+@supports not (color: rgb(from red r g b)) {
+  .product-badges__badge.pw-badge-engravable {
+    background: color-mix(in srgb, var(--pw-gold) calc(var(--pw-badge-engravable-opacity, 0.85) * 100%), transparent);
+  }
+}

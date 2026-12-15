@@ -1,5 +1,5 @@
-{%- doc -%} Wishlist heart over the product card image. {%- enddoc -%}
-<div class="pw-card-wishlist" {{ block.shopify_attributes }}>
+{%- doc -%} Wishlist heart on product cards: beside the price (default) or over the image. {%- enddoc -%}
+<div class="pw-card-wishlist pw-card-wishlist--{{ block.settings.position | default: 'price' }}" {{ block.shopify_attributes }}>
   {% render 'pw-wishlist-button', product: closest.product, style: 'overlay' %}
 </div>
 
@@ -7,7 +7,19 @@
 {
   "name": "Wishlist heart",
   "tag": null,
-  "settings": [],
+  "settings": [
+    {
+      "type": "select",
+      "id": "position",
+      "label": "Position",
+      "options": [
+        { "value": "price", "label": "Beside the price" },
+        { "value": "image", "label": "Over the image" }
+      ],
+      "default": "price",
+      "info": "To hide the heart, remove or hide this block."
+    }
+  ],
   "presets": [{ "name": "Wishlist heart" }]
 }
 {% endschema %}
