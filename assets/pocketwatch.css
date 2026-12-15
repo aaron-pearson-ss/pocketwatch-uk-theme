@@ -111,7 +111,13 @@ h1,
   min-height: 48px;
 }
 
+/* Pocketwatch buttons follow Theme settings > Buttons (font, case, corner radius). */
 .pw-button {
+  font-family: var(--button-font-family-primary);
+  font-style: var(--button-font-style-primary);
+  font-weight: var(--button-font-weight-primary);
+  text-transform: var(--button-text-case-primary);
+  border-radius: var(--style-border-radius-buttons-primary);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -131,6 +137,11 @@ h1,
 }
 
 .pw-button--secondary {
+  font-family: var(--button-font-family-secondary);
+  font-style: var(--button-font-style-secondary);
+  font-weight: var(--button-font-weight-secondary);
+  text-transform: var(--button-text-case-secondary);
+  border-radius: var(--style-border-radius-buttons-secondary);
   background: transparent;
   color: var(--color-secondary-button-text, var(--pw-olive));
   border-color: var(--color-secondary-button-border, var(--pw-olive));
