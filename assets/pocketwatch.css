@@ -271,11 +271,11 @@ h1,
     height: var(--pw-search-height, 36px);
     min-height: 0;
     padding: 0 12px;
-    border: 1px solid color-mix(in srgb, currentColor 45%, transparent);
+    border: 1px solid color-mix(in srgb, var(--color-foreground) 70%, transparent);
     border-radius: 0;
     background: transparent;
     box-shadow: none;
-    color: inherit;
+    color: var(--color-foreground);
     font-size: var(--pw-search-text, 12px);
     text-align: start;
     cursor: text;
@@ -283,7 +283,7 @@ h1,
 
   #header-component .pw-search-box .header-actions__action:is(:hover, :focus, :focus-visible, :active) {
     background: transparent;
-    border-color: currentColor;
+    border-color: var(--color-foreground);
     opacity: 1;
   }
 
@@ -302,7 +302,7 @@ h1,
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-    opacity: 0.75;
+    opacity: 0.9;
   }
 
   [data-menu-style='menu'] .header__column--left .pw-search-box {
