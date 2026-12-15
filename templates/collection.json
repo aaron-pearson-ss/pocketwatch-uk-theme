@@ -21,6 +21,7 @@
       "type": "pw-collection-header",
       "settings": {
         "use_description": true,
+        "intro_width": 680,
         "padding_top": 8,
         "padding_bottom": 16
       }
@@ -82,6 +83,7 @@
             "padding-inline-end": 0,
             "facets_margin_bottom": 8,
             "facets_margin_right": 20,
+            "pw_bar_layout": "split",
             "pw_filter_font_size": 11,
             "pw_filter_letter_spacing": 8,
             "pw_filter_gap": 28
