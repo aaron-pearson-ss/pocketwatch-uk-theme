@@ -16,7 +16,7 @@
 <div class="pw-collection-header pw-container" style="padding-block: {{ section.settings.padding_top }}px {{ section.settings.padding_bottom }}px;">
   <h1 class="pw-collection-header__title">{{ title | escape }}</h1>
   {%- if intro != blank -%}
-    <p class="pw-collection-header__intro">{{ intro | escape | newline_to_br }}</p>
+    <p class="pw-collection-header__intro" style="max-width: {{ section.settings.intro_width | default: 680 }}px;">{{ intro | escape | newline_to_br }}</p>
   {%- endif -%}
 </div>
 
@@ -39,6 +39,7 @@
   "enabled_on": { "templates": ["collection"] },
   "settings": [
     { "type": "checkbox", "id": "use_description", "label": "Fall back to the collection description", "default": true, "info": "Used when custom.short_intro is empty. Trimmed to 50 words." },
+    { "type": "range", "id": "intro_width", "label": "Description width", "min": 400, "max": 1200, "step": 20, "unit": "px", "default": 680 },
     { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 64, "step": 4, "unit": "px", "default": 8 },
     { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 64, "step": 4, "unit": "px", "default": 16 }
   ],
