@@ -12,6 +12,7 @@
     "breadcrumbs": {
       "type": "pw-breadcrumbs",
       "settings": {
+        "fallback_collection": "",
         "padding_top": 16,
         "padding_bottom": 4
       }
@@ -27,6 +28,40 @@
     "main": {
       "type": "main-collection",
       "blocks": {
+        "tile_engraving": {
+          "type": "_pw-collection-tile",
+          "settings": {
+            "position": 5,
+            "heading": "Free engraving included",
+            "text": "On eligible watches",
+            "link_label": "How it works",
+            "link": "shopify://pages/engraving-guide",
+            "collections": [],
+            "text_position": "bottom",
+            "text_tone": "light",
+            "overlay": 35,
+            "desktop_span": "1",
+            "mobile_span": "1"
+          },
+          "blocks": {}
+        },
+        "tile_gifts": {
+          "type": "_pw-collection-tile",
+          "settings": {
+            "position": 14,
+            "heading": "Gift ideas",
+            "text": "",
+            "link_label": "Explore gifts",
+            "link": "shopify://collections/gifts",
+            "collections": [],
+            "text_position": "bottom",
+            "text_tone": "light",
+            "overlay": 35,
+            "desktop_span": "1",
+            "mobile_span": "1"
+          },
+          "blocks": {}
+        },
         "filters": {
           "type": "filters",
           "static": true,
@@ -39,6 +74,8 @@
             "show_filter_label": true,
             "enable_sorting": true,
             "enable_grid_density": false,
+            "background_color": "",
+            "text_color": "",
             "padding-block-start": 8,
             "padding-block-end": 8,
             "padding-inline-start": 0,
@@ -53,9 +90,11 @@
           "static": true,
           "settings": {
             "product_card_gap": 4,
+            "background_color": "",
             "border": "none",
             "border_width": 1,
             "border_opacity": 100,
+            "border_color": "",
             "border_radius": 0,
             "padding-block-start": 0,
             "padding-block-end": 0,
@@ -70,12 +109,23 @@
                 "border": "none",
                 "border_width": 1,
                 "border_opacity": 100,
+                "border_color": "",
                 "border_radius": 0,
                 "padding-block-start": 0,
                 "padding-block-end": 0,
                 "padding-inline-start": 0,
                 "padding-inline-end": 0
               },
+              "blocks": {}
+            },
+            "pw_wishlist": {
+              "type": "pw-card-wishlist",
+              "settings": {},
+              "blocks": {}
+            },
+            "pw_vendor": {
+              "type": "pw-card-vendor",
+              "settings": {},
               "blocks": {}
             },
             "product_title_4nY4eT": {
@@ -92,6 +142,7 @@
                 "letter_spacing": "normal",
                 "case": "none",
                 "wrap": "pretty",
+                "text_color": "",
                 "background": false,
                 "background_color": "#00000026",
                 "corner_radius": 0,
@@ -116,21 +167,12 @@
                 "line_height": "normal",
                 "letter_spacing": "normal",
                 "case": "none",
+                "text_color": "",
                 "padding-block-start": 0,
                 "padding-block-end": 0,
                 "padding-inline-start": 0,
                 "padding-inline-end": 0
               },
-              "blocks": {}
-            },
-            "pw_wishlist": {
-              "type": "pw-card-wishlist",
-              "settings": {},
-              "blocks": {}
-            },
-            "pw_vendor": {
-              "type": "pw-card-vendor",
-              "settings": {},
               "blocks": {}
             }
           },
@@ -141,65 +183,37 @@
             "product_title_4nY4eT",
             "price_EzJzMm"
           ]
-        },
-        "tile_engraving": {
-          "type": "_pw-collection-tile",
-          "settings": {
-            "position": 5,
-            "heading": "Free engraving included",
-            "text": "On eligible watches",
-            "link_label": "How it works",
-            "link": "shopify://pages/engraving-guide",
-            "text_position": "bottom",
-            "text_tone": "light",
-            "overlay": 35,
-            "desktop_span": "1",
-            "mobile_span": "1"
-          }
-        },
-        "tile_gifts": {
-          "type": "_pw-collection-tile",
-          "settings": {
-            "position": 14,
-            "heading": "Gift ideas",
-            "text": "",
-            "link_label": "Explore gifts",
-            "link": "shopify://collections/gifts",
-            "text_position": "bottom",
-            "text_tone": "light",
-            "overlay": 35,
-            "desktop_span": "1",
-            "mobile_span": "1"
-          }
         }
-      },
-      "settings": {
-        "layout_type": "grid",
-        "product_card_size": "medium",
-        "mobile_product_card_size": "small",
-        "product_grid_width": "centered",
-        "full_width_on_mobile": true,
-        "columns_gap_horizontal": 24,
-        "columns_gap_vertical": 40,
-        "padding-inline-start": 0,
-        "padding-inline-end": 0,
-        "padding-block-start": 0,
-        "padding-block-end": 48,
-        "enable_infinite_scroll": false,
-        "products_per_page": 24
       },
       "block_order": [
         "tile_engraving",
         "tile_gifts"
-      ]
+      ],
+      "settings": {
+        "layout_type": "grid",
+        "product_card_size": "large",
+        "mobile_product_card_size": "small",
+        "enable_infinite_scroll": false,
+        "products_per_page": 24,
+        "product_grid_width": "centered",
+        "full_width_on_mobile": false,
+        "columns_gap_horizontal": 24,
+        "columns_gap_vertical": 40,
+        "padding-inline-start": 0,
+        "padding-inline-end": 0,
+        "background_color": "",
+        "padding-block-start": 0,
+        "padding-block-end": 48
+      }
     },
     "guide": {
       "type": "pw-rich-text",
-      "blocks": {},
-      "block_order": [],
       "settings": {
         "source": "collection_guide",
+        "eyebrow": "",
         "heading": "",
+        "heading_is_h1": false,
+        "text": "",
         "alignment": "left",
         "color_scheme": "scheme-white",
         "padding_top": 32,
