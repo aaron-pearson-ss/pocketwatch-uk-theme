@@ -345,7 +345,7 @@
         "section_width": "page-width",
         "horizontal_alignment": "flex-start",
         "gap": 27,
-        "background_color": "",
+        "background_color": "{{ settings.color_palette.background }}",
         "padding-block-start": 48,
         "padding-block-end": 56
       }
