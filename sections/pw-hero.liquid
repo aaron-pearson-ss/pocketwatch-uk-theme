@@ -10,6 +10,9 @@
     when 'focal'
       assign pw_focal = s.image.presentation.focal_point | default: '50% 50%'
       assign pw_focal_mobile = s.image_mobile.presentation.focal_point | default: pw_focal
+    when 'top-right'
+      assign pw_focal = '80% 0%'
+      assign pw_focal_mobile = pw_focal
     when 'center'
       assign pw_focal = '50% 50%'
       assign pw_focal_mobile = pw_focal
@@ -23,7 +26,7 @@
 -%}
 <div
   class="pw-hero pw-hero--align-{{ s.alignment }} pw-hero--mobile-{{ s.mobile_copy }} pw-hero--text-{{ s.text_tone }} color-scheme-{{ s.color_scheme }}"
-  style="--pw-hero-ratio: {{ desktop_ratio }}; --pw-hero-ratio-mobile: {{ s.mobile_ratio }}; --pw-hero-overlay: {{ s.overlay | divided_by: 100.0 }}; --pw-focal-desktop: {{ pw_focal }}; --pw-focal-mobile: {{ pw_focal_mobile }}; --pw-hero-max: {{ s.max_height | default: 90 }}vh;"
+  style="--pw-hero-ratio: {{ desktop_ratio }}; --pw-hero-ratio-mobile: {{ s.mobile_ratio }}; --pw-hero-overlay: {{ s.overlay | divided_by: 100.0 }}; --pw-focal-desktop: {{ pw_focal }}; --pw-focal-mobile: {{ pw_focal_mobile }}; --pw-hero-max: {{ s.max_height | default: 90 }}vh;{% if s.min_height > 0 %} --pw-hero-min: {{ s.min_height }}vh;{% endif %}"
 >
   <div class="pw-hero__media">
     {%- if s.image != blank -%}
@@ -82,7 +85,8 @@
   .pw-hero__media {
     position: relative;
     aspect-ratio: var(--pw-hero-ratio);
-    max-height: var(--pw-hero-max, 90vh);
+    max-height: max(var(--pw-hero-max, 90vh), var(--pw-hero-min, 0vh));
+    min-height: var(--pw-hero-min, 0);
     width: 100%;
   }
 
@@ -173,6 +177,7 @@
     .pw-hero__media {
       aspect-ratio: var(--pw-hero-ratio-mobile);
       max-height: 72vh;
+      min-height: 0;
     }
 
     .pw-hero__img {
@@ -222,7 +227,8 @@
     { "type": "image_picker", "id": "image_mobile", "label": "Mobile image", "info": "Independent crop, around 4:5. Keep hands and engraving clear of the copy." },
     { "type": "range", "id": "desktop_ratio", "label": "Desktop shape (width ÷ height)", "min": 1.6, "max": 3, "step": 0.1, "default": 2.4 },
     { "type": "range", "id": "max_height", "label": "Maximum height on desktop", "min": 50, "max": 100, "step": 5, "unit": "%", "default": 90, "info": "Percentage of the screen height. If the image is cut off, increase this." },
-    { "type": "select", "id": "image_anchor", "label": "When the image is cropped, keep", "options": [{ "value": "top", "label": "Top" }, { "value": "center", "label": "Centre" }, { "value": "bottom", "label": "Bottom" }, { "value": "focal", "label": "Image focal point" }], "default": "top" },
+    { "type": "range", "id": "min_height", "label": "Minimum height on desktop", "min": 0, "max": 100, "step": 5, "unit": "%", "default": 0, "info": "Percentage of the screen height. 0 follows the desktop shape. A taller hero shows the full height of the photo and trims the sides." },
+    { "type": "select", "id": "image_anchor", "label": "When the image is cropped, keep", "options": [{ "value": "top", "label": "Top" }, { "value": "top-right", "label": "Top right" }, { "value": "center", "label": "Centre" }, { "value": "bottom", "label": "Bottom" }, { "value": "focal", "label": "Image focal point" }], "default": "top" },
     { "type": "select", "id": "mobile_ratio", "label": "Mobile shape", "options": [{ "value": "0.8", "label": "4:5" }, { "value": "1", "label": "Square" }, { "value": "1.333", "label": "4:3" }], "default": "0.8" },
     { "type": "range", "id": "overlay", "label": "Overlay strength", "min": 0, "max": 70, "step": 5, "unit": "%", "default": 35 },
     { "type": "header", "content": "Copy" },

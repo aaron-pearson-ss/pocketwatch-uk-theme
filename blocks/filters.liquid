@@ -170,7 +170,7 @@
     {{ block.shopify_attributes }}
   >
     <div
-      class="facets facets--{{ block_settings.filter_style }} spacing-style"
+      class="facets facets--{{ block_settings.filter_style }} pw-facets--{{ block_settings.pw_bar_layout | default: 'split' }} spacing-style"
       style="{% render 'spacing-style', settings: block_settings %}{% if block_settings.text_label_case == 'uppercase' %} --facet-label-transform: uppercase;{% endif %} --pw-filter-size: {{ block_settings.pw_filter_font_size | default: 13 }}px; --pw-filter-tracking: {{ block_settings.pw_filter_letter_spacing | default: 0 | times: 0.01 }}em; --facets-form-horizontal-gap: {{ block_settings.pw_filter_gap | default: 28 }}px;"
       aria-label="{{ 'accessibility.filters' | t }}"
     >
@@ -277,6 +277,7 @@
               {% endif %}
             {% endif %}
             {% if block_settings.filter_style == 'horizontal' %}
+              <div class="pw-facets-tools">
               <div
                 class="products-count-wrapper"
                 data-testid="products-count"
@@ -305,6 +306,7 @@
               {% if block_settings.enable_grid_density %}
                 {% render 'grid-density-controls', viewport: 'desktop' %}
               {% endif %}
+              </div>
             {% endif %}
           {% endif %}
         </form>
@@ -1478,6 +1480,18 @@
     {
       "type": "header",
       "content": "Filter text"
+    },
+    {
+      "type": "select",
+      "id": "pw_bar_layout",
+      "label": "Filter bar layout",
+      "options": [
+        { "value": "split", "label": "Filters centred, count and sort on the right" },
+        { "value": "center", "label": "Everything centred" },
+        { "value": "left", "label": "Everything from the left" }
+      ],
+      "default": "split",
+      "visible_if": "{{ block.settings.filter_style == 'horizontal' }}"
     },
     {
       "type": "range",

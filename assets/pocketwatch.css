@@ -846,16 +846,66 @@ body:not(.pw-collection-align-center) .product-card:has(.pw-card-wishlist--price
 }
 
 @media screen and (min-width: 750px) {
-  .pw-collection-align-center .facets--horizontal .facets__form {
+  /* Filter bar layout (Filters block > Filter bar layout) */
+  .facets--horizontal .pw-facets-tools {
+    display: flex;
+    align-items: center;
+    gap: 0 var(--facets-form-horizontal-gap);
+    margin-inline-start: auto;
+    flex-shrink: 0;
+  }
+
+  .facets--horizontal .pw-facets-tools .products-count-wrapper {
+    margin-inline-start: 0;
+  }
+
+  /* Split: filters centred on the page, count, sort and grid pinned right */
+  body .facets.pw-facets--split .facets__form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    column-gap: var(--facets-form-horizontal-gap);
+  }
+
+  body .facets.pw-facets--split .facets__form > * {
+    grid-row: 1;
+  }
+
+  body .facets.pw-facets--split .facets__form > .facets__filters-wrapper {
+    grid-column: 2;
+    max-width: none;
     justify-content: center;
   }
 
-  .pw-collection-align-center .facets--horizontal .facets__filters-wrapper {
+  body .facets.pw-facets--split .facets__form > facet-remove-component,
+  body .facets.pw-facets--split .facets__form > .facets-horizontal-remove {
+    grid-column: 1;
+    justify-self: start;
+  }
+
+  body .facets.pw-facets--split .facets__form > .pw-facets-tools {
+    grid-column: 3;
+    justify-self: end;
+    margin-inline-start: 0;
+  }
+
+  body .facets.pw-facets--split .facets__form > .filter-remove-buttons,
+  body .facets.pw-facets--split .facets__form > .facets-remove {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  /* Everything centred */
+  body .facets.pw-facets--center .facets__form {
+    justify-content: center;
+  }
+
+  body .facets.pw-facets--center .facets__filters-wrapper {
     justify-content: center;
     max-width: none;
   }
 
-  .pw-collection-align-center .facets--horizontal .products-count-wrapper {
+  body .facets.pw-facets--center .pw-facets-tools {
     margin-inline-start: 0;
   }
 }
