@@ -1,0 +1,125 @@
+{%- doc -%}
+  "Add gift wrap for £5" button on the product page. Adds the Gift wrap product (handle gift-wrap,
+  or the product picked in the block settings) to the basket as its own line.
+{%- enddoc -%}
+{%- liquid
+  assign wrap = block.settings.wrap_product
+  if wrap == blank
+    assign wrap = all_products['gift-wrap']
+  endif
+  assign wrap_variant = wrap.selected_or_first_available_variant
+-%}
+{%- if wrap != blank and wrap_variant.available and closest.product.id != wrap.id -%}
+  {%- assign wrap_price = wrap_variant.price | money_without_trailing_zeros -%}
+  <pw-gift-wrap class="pw-gift-wrap" data-variant-id="{{ wrap_variant.id }}" {{ block.shopify_attributes }}>
+    <button type="button" class="pw-gift-wrap__button">
+      <span class="pw-gift-wrap__icon" aria-hidden="true">{% render 'pw-icon', icon: 'gift' %}</span>
+      <span class="pw-gift-wrap__label" data-pw-gift-label>{{ block.settings.label | replace: '[price]', wrap_price | escape }}</span>
+      <span class="pw-gift-wrap__added" data-pw-gift-added hidden>
+        {% render 'pw-icon', icon: 'tick' %}
+        {{ block.settings.added_label | escape }}
+      </span>
+    </button>
+    <p class="pw-gift-wrap__error" data-pw-gift-error role="alert" hidden>{{ block.settings.error_label | escape }}</p>
+  </pw-gift-wrap>
+  <script src="{{ 'pw-gift-wrap.js' | asset_url }}" type="module" fetchpriority="low"></script>
+{%- elsif request.design_mode -%}
+  <p class="pw-gift-wrap__setup" {{ block.shopify_attributes }}>Gift wrap: create an active product with the handle "gift-wrap", or pick one in this block's settings.</p>
+{%- endif -%}
+
+{% stylesheet %}
+  .pw-gift-wrap__button {
+    appearance: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 48px;
+    padding: 10px 16px;
+    border: 1px dashed var(--pw-gold);
+    border-radius: var(--style-border-radius-buttons-secondary, 0);
+    background: transparent;
+    color: var(--color-foreground);
+    font-family: var(--button-font-family-secondary, inherit);
+    font-size: var(--pw-text-sm, 15px);
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .pw-gift-wrap__button:hover {
+    background: color-mix(in srgb, var(--pw-gold) 8%, transparent);
+  }
+
+  .pw-gift-wrap[data-added='true'] .pw-gift-wrap__button {
+    border-style: solid;
+    cursor: default;
+  }
+
+  .pw-gift-wrap__button[aria-busy='true'] {
+    opacity: 0.6;
+  }
+
+  .pw-gift-wrap__icon,
+  .pw-gift-wrap__added {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--pw-gold);
+  }
+
+  .pw-gift-wrap__added {
+    color: var(--pw-olive, inherit);
+  }
+
+  .pw-gift-wrap svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .pw-gift-wrap [hidden] {
+    display: none;
+  }
+
+  .pw-gift-wrap__error {
+    margin: 6px 0 0;
+    font-size: var(--pw-text-xs, 14px);
+    color: var(--color-error, #8b1e1e);
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Gift wrap",
+  "tag": null,
+  "settings": [
+    {
+      "type": "product",
+      "id": "wrap_product",
+      "label": "Gift wrap product",
+      "info": "Leave empty to use the product with the handle gift-wrap."
+    },
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Button text",
+      "default": "Add gift wrap for [price]",
+      "info": "[price] shows the gift wrap price."
+    },
+    {
+      "type": "text",
+      "id": "added_label",
+      "label": "Text once added",
+      "default": "Gift wrap added to your basket"
+    },
+    {
+      "type": "text",
+      "id": "error_label",
+      "label": "Text if it can't be added",
+      "default": "Sorry, gift wrap couldn't be added. Please try again."
+    }
+  ],
+  "presets": [{ "name": "Gift wrap" }]
+}
+{% endschema %}

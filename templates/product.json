@@ -226,7 +226,7 @@
               "type": "pw-purchase-extras",
               "settings": {
                 "show_stock": true,
-                "show_wishlist": true,
+                "show_wishlist": false,
                 "delivery_text": "Delivery and engraving times",
                 "delivery_link": ""
               },
@@ -254,6 +254,14 @@
                 "target": "#description"
               },
               "blocks": {}
+            },
+            "pw_gift_wrap": {
+              "type": "pw-gift-wrap",
+              "settings": {
+                "label": "Add gift wrap for [price]",
+                "added_label": "Gift wrap added to your basket",
+            "error_label": "Sorry, gift wrap couldn't be added. Please try again."
+              }
             }
           },
           "block_order": [
@@ -262,6 +270,7 @@
             "variant_picker_R3rGDr",
             "pw_engraving",
             "buy_buttons_eYQEYi",
+            "pw_gift_wrap",
             "pw_extras",
             "pw_services",
             "pw_jump"

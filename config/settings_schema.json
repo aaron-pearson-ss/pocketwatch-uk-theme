@@ -185,26 +185,63 @@
             "label": "Minimal"
           },
           {
+            "value": "image",
+            "label": "Tinted panel behind image"
+          },
+          {
             "value": "panel",
-            "label": "Tinted panel"
+            "label": "Tinted panel across whole card"
           }
         ],
         "default": "panel",
-        "info": "Tinted panel places each product on a soft background with the details below, like a gallery."
+        "info": "Minimal turns the panel off."
       },
       {
         "type": "color",
         "id": "pw_card_panel_color",
         "label": "Panel colour",
         "default": "#F7F6F3",
-        "visible_if": "{{ settings.pw_card_style == 'panel' }}"
+        "visible_if": "{{ settings.pw_card_style != 'minimal' }}"
       },
       {
         "type": "checkbox",
         "id": "pw_card_blend_images",
         "label": "Blend white image backgrounds into the panel",
         "default": true,
+        "visible_if": "{{ settings.pw_card_style != 'minimal' }}"
+      },
+      {
+        "type": "range",
+        "id": "pw_card_padding_x",
+        "label": "Card padding, sides",
+        "min": 0,
+        "max": 40,
+        "step": 2,
+        "unit": "px",
+        "default": 16,
         "visible_if": "{{ settings.pw_card_style == 'panel' }}"
+      },
+      {
+        "type": "range",
+        "id": "pw_card_padding_y",
+        "label": "Card padding, top and bottom",
+        "min": 0,
+        "max": 40,
+        "step": 2,
+        "unit": "px",
+        "default": 16,
+        "visible_if": "{{ settings.pw_card_style == 'panel' }}"
+      },
+      {
+        "type": "range",
+        "id": "pw_card_image_inset",
+        "label": "Space around the watch image",
+        "min": 0,
+        "max": 20,
+        "step": 1,
+        "unit": "%",
+        "default": 7,
+        "visible_if": "{{ settings.pw_card_style != 'minimal' }}"
       },
       {
         "type": "checkbox",

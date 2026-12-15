@@ -366,6 +366,12 @@
   {% endif %}
   style="
     --pw-header-shade: {{ section.settings.pw_transparent_shade | default: 0 | divided_by: 100.0 }};
+    --pw-search-width: {{ section.settings.pw_search_width | default: 240 }}px;
+    {%- case section.settings.pw_search_size -%}
+      {%- when 'large' -%}--pw-search-height: 44px; --pw-search-text: 14px;
+      {%- when 'medium' -%}--pw-search-height: 38px; --pw-search-text: 13px;
+      {%- else -%}--pw-search-height: 32px; --pw-search-text: 12px;
+    {%- endcase %}
     --color-background-top-row: rgba({{ section.settings.background_color_top.rgba | default: settings.page_background_color.rgba }});
     --color-background-bottom-row: rgba({{ section.settings.background_color_bottom.rgba | default: settings.page_background_color.rgba }});
     {% if transparent and text_color_transparent != blank %}
@@ -1422,6 +1428,29 @@
       "id": "pw_search_placeholder",
       "label": "Search box text",
       "default": "Let's find the perfect pocket watch...",
+      "visible_if": "{{ section.settings.show_search and section.settings.pw_search_display == 'box' }}"
+    },
+    {
+      "type": "range",
+      "id": "pw_search_width",
+      "label": "Search box width",
+      "min": 160,
+      "max": 400,
+      "step": 10,
+      "unit": "px",
+      "default": 240,
+      "visible_if": "{{ section.settings.show_search and section.settings.pw_search_display == 'box' }}"
+    },
+    {
+      "type": "select",
+      "id": "pw_search_size",
+      "label": "Search box size",
+      "options": [
+        { "value": "small", "label": "Small" },
+        { "value": "medium", "label": "Medium" },
+        { "value": "large", "label": "Large" }
+      ],
+      "default": "small",
       "visible_if": "{{ section.settings.show_search and section.settings.pw_search_display == 'box' }}"
     },
     {

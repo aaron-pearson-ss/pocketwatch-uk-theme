@@ -13,7 +13,7 @@
 <div class="pw-product-heading" {{ block.shopify_attributes }}>
   {%- if block.settings.show_vendor and product.vendor != blank -%}
     {%- assign vendor_url = product.vendor | url_for_vendor -%}
-    <p class="pw-eyebrow pw-product-heading__vendor">
+    <p class="pw-eyebrow pw-product-heading__vendor{% if block.settings.vendor_uppercase %} pw-product-heading__vendor--upper{% endif %}">
       {%- if block.settings.link_vendor -%}
         <a href="{{ vendor_url }}">{{ product.vendor | escape }}</a>
       {%- else -%}
@@ -54,6 +54,11 @@
 
   .pw-product-heading__vendor {
     margin: 0;
+  }
+
+  .pw-product-heading__vendor--upper {
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
   }
 
   .pw-product-heading__vendor a {
@@ -127,6 +132,7 @@
   "settings": [
     { "type": "checkbox", "id": "show_vendor", "label": "Show brand", "default": true },
     { "type": "checkbox", "id": "link_vendor", "label": "Link brand to its products", "default": true },
+    { "type": "checkbox", "id": "vendor_uppercase", "label": "Show brand in capitals", "default": true },
     { "type": "checkbox", "id": "show_rating", "label": "Show review rating", "default": true, "info": "Needs a reviews app that writes Shopify's standard reviews metafields. Hidden when there are no reviews." },
     { "type": "text", "id": "reviews_anchor", "label": "Link to reviews", "default": "#reviews" }
   ],

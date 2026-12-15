@@ -15,7 +15,14 @@
 {% render 'add-to-cart-button-styles' %}
 {% render 'fly-to-cart-styles' %}
 
+{%- liquid
+  assign pw_atc_price = blank
+  if block.settings.pw_show_price and can_add_to_cart
+    assign pw_atc_price = closest.product.selected_or_first_available_variant.price | money
+  endif
+-%}
 <span
+  class="pw-atc{% if block.settings.pw_show_wishlist %} pw-atc--with-wishlist{% endif %}"
   {{ block.shopify_attributes }}
   style="--add-to-cart-font-case: {{ settings.button_text_case }};"
 >
@@ -26,15 +33,33 @@
     show_icon: can_add_to_cart,
     product: closest.product,
     add_to_cart_text: add_to_cart_text,
+    pw_price: pw_atc_price,
     data_testid: 'standalone-add-to-cart'
   %}
+  {%- if block.settings.pw_show_wishlist -%}
+    {% render 'pw-wishlist-button', product: closest.product, style: 'outlined' %}
+  {%- endif -%}
 </span>
+
 
 {% schema %}
 {
   "name": "t:names.add_to_cart",
   "tag": null,
   "settings": [
+    {
+      "type": "checkbox",
+      "id": "pw_show_price",
+      "label": "Show price on the button",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "pw_show_wishlist",
+      "label": "Show wishlist heart beside the button",
+      "default": true,
+      "info": "Turn off the heart in Purchase extras if you use this, so it only shows once."
+    },
     {
       "type": "select",
       "id": "style_class",
