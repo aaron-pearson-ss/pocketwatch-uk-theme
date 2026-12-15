@@ -266,31 +266,43 @@ h1,
     flex-direction: row-reverse;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
-    width: clamp(220px, 22vw, 320px);
-    min-height: 40px;
-    padding: 0 14px;
-    border: 1px solid var(--pw-silver);
-    background: var(--color-background);
-    color: var(--color-foreground);
-    font-size: var(--pw-text-xs);
+    gap: 10px;
+    width: var(--pw-search-width, 240px);
+    height: var(--pw-search-height, 36px);
+    min-height: 0;
+    padding: 0 12px;
+    border: 1px solid color-mix(in srgb, currentColor 45%, transparent);
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    color: inherit;
+    font-size: var(--pw-search-text, 12px);
     text-align: start;
     cursor: text;
   }
 
+  #header-component .pw-search-box .header-actions__action:is(:hover, :focus, :focus-visible, :active) {
+    background: transparent;
+    border-color: currentColor;
+    opacity: 1;
+  }
+
   #header-component .pw-search-box .svg-wrapper {
     display: inline-flex;
+    width: calc(var(--pw-search-text, 12px) + 4px);
+    height: calc(var(--pw-search-text, 12px) + 4px);
+  }
+
+  #header-component .pw-search-box .svg-wrapper svg {
+    width: 100%;
+    height: 100%;
   }
 
   #header-component .pw-search-box__text {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-    color: rgb(var(--color-foreground-rgb) / 0.65);
-  }
-
-  #header-component .pw-search-box .header-actions__action:hover {
-    border-color: var(--color-foreground);
+    opacity: 0.75;
   }
 
   [data-menu-style='menu'] .header__column--left .pw-search-box {
@@ -765,63 +777,61 @@ body:not(.pw-collection-align-center) .product-card:has(.pw-card-wishlist--price
 
 /* Filter bar: size, tracking and spacing come from the Filters block ("Filter text") */
 @media screen and (min-width: 750px) {
-  .facets--horizontal {
+  body .facets.facets--horizontal {
     border-block: 1px solid rgb(var(--color-foreground-rgb) / 0.12);
     margin-block-end: var(--padding-lg, 24px);
   }
 
-  .facets--horizontal .facets__filters-wrapper {
+  body .facets.facets--horizontal .facets__filters-wrapper {
     column-gap: var(--facets-form-horizontal-gap);
   }
 
-  .facets--horizontal .facets__summary,
-  .facets--horizontal .sorting-filter .facets__summary,
-  .facets--horizontal .products-count-wrapper {
+  body .facets.facets--horizontal :is(.facets__summary, .facets__label, .products-count-wrapper, .products-count-wrapper *, .facets__clear-all-link, .facets--filters-title) {
     font-size: var(--pw-filter-size, 13px);
     letter-spacing: var(--pw-filter-tracking, 0.08em);
     color: var(--color-foreground);
   }
 
-  .facets--horizontal .facets__label {
+  body .facets.facets--horizontal .facets__label {
     color: inherit;
   }
 
-  .facets--horizontal .facets__summary .icon-caret {
+  body .facets.facets--horizontal .facets__summary .icon-caret {
     width: 10px;
     height: 10px;
     margin-inline-start: 6px;
     transition: transform 0.2s ease;
   }
 
-  .facets--horizontal details[open] > .facets__summary .icon-caret {
+  body .facets.facets--horizontal details[open] > .facets__summary .icon-caret {
     transform: rotate(180deg);
   }
 
   /* Dropdown panels */
-  .facets--horizontal .facets__panel-content,
-  .facets--horizontal .sorting-filter__options {
+  body .facets.facets--horizontal .facets__panel-content,
+  body .facets.facets--horizontal .sorting-filter__options {
     border: 1px solid var(--pw-silver);
     border-radius: 0;
     box-shadow: 0 12px 28px rgb(0 0 0 / 0.08);
     margin-block-start: 6px;
   }
 
-  .facets--horizontal .facets__panel-content .facets__inputs-wrapper,
-  .facets--horizontal .sorting-filter__options-inner {
+  body .facets.facets--horizontal .facets__panel-content .facets__inputs-wrapper,
+  body .facets.facets--horizontal .sorting-filter__options-inner {
     padding: 18px 20px;
   }
 
-  .facets--horizontal .facets__panel-content,
-  .facets--horizontal .sorting-filter__option {
+  body .facets.facets--horizontal .facets__panel-content,
+  body .facets.facets--horizontal .sorting-filter__option {
     font-size: var(--pw-filter-size, 13px);
     letter-spacing: calc(var(--pw-filter-tracking, 0.08em) / 2);
   }
 
-  .facets--horizontal .sorting-filter__options-inner {
+  body .facets.facets--horizontal .sorting-filter__options-inner {
     gap: 10px;
   }
 
-  .facets--horizontal .facets__panel-content .checkbox__label-text {
+  body .facets.facets--horizontal .facets__panel-content .checkbox__label-text {
     font-size: var(--pw-filter-size, 13px);
   }
 }
@@ -861,14 +871,41 @@ body:not(.pw-collection-align-center) .product-card:has(.pw-card-wishlist--price
   justify-content: center;
 }
 
-/* Panel card style: light panel behind each watch, details below */
+/* Cards fill their grid cell and the price sits on the bottom line, so prices line up
+   across a row whatever the title length (the wishlist heart is anchored there too). */
+.product-grid product-card,
+.product-grid .product-card {
+  height: 100%;
+}
+
+.product-card .product-card__content {
+  height: 100%;
+}
+
+.product-card .product-card__content > product-price {
+  margin-block-start: auto;
+}
+
+/* Tinted panel (Theme settings > Pocketwatch brand > Product card style) */
+.pw-card-style-image .product-card .card-gallery,
+.pw-card-style-image .product-card .product-media-container,
 .pw-card-style-panel .product-card .card-gallery,
 .pw-card-style-panel .product-card .product-media-container {
   background: var(--pw-card-panel, #f7f6f3);
 }
 
-.pw-card-style-panel .product-card .card-gallery img {
-  transform: scale(0.86);
+.pw-card-style-panel .product-card .product-card__content {
+  background: var(--pw-card-panel, #f7f6f3);
+  padding: var(--pw-card-pad-y) var(--pw-card-pad-x);
+}
+
+.pw-card-style-panel .pw-card-wishlist--price {
+  inset-block-end: calc(var(--pw-card-pad-y) - 12px);
+  inset-inline-end: calc(var(--pw-card-pad-x) - 10px);
+}
+
+:is(.pw-card-style-image, .pw-card-style-panel) .product-card .card-gallery img {
+  transform: scale(var(--pw-card-image-scale, 0.93));
 }
 
 .pw-card-blend .product-card .card-gallery img,
@@ -876,7 +913,7 @@ body:not(.pw-collection-align-center) .product-card:has(.pw-card-wishlist--price
   mix-blend-mode: multiply;
 }
 
-.pw-card-style-panel .product-card .pw-card-vendor {
+:is(.pw-card-style-image, .pw-card-style-panel) .product-card .pw-card-vendor {
   font-size: var(--pw-text-3xs, 12px);
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -884,7 +921,7 @@ body:not(.pw-collection-align-center) .product-card:has(.pw-card-wishlist--price
   margin-block-start: 14px;
 }
 
-.pw-card-style-panel .product-card product-price {
+:is(.pw-card-style-image, .pw-card-style-panel) .product-card product-price {
   color: rgb(var(--color-foreground-rgb) / 0.8);
 }
 
@@ -902,4 +939,46 @@ body:not(.pw-collection-align-center) .product-card:has(.pw-card-wishlist--price
   .product-badges__badge.pw-badge-engravable {
     background: color-mix(in srgb, var(--pw-gold) calc(var(--pw-badge-engravable-opacity, 0.85) * 100%), transparent);
   }
+}
+
+/* Transparent header: pull the first section up by the header only, so the promo bar sits
+   above the hero instead of covering the top of the image. */
+body #header-group:has(> .header-section > #header-component[transparent])
+  ~ .content-for-layout
+  > .shopify-section:first-child {
+  margin-top: calc(var(--header-height) * -1);
+}
+
+/* Product page: Add to basket with the price inside and the wishlist heart beside it */
+.pw-atc--with-wishlist {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.pw-atc--with-wishlist add-to-cart-component {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.pw-atc pw-wishlist-button {
+  display: flex;
+  flex: 0 0 auto;
+}
+
+.product-form-buttons .pw-atc .pw-wishlist-button {
+  width: var(--height-buy-buttons, 56px);
+  min-height: var(--height-buy-buttons, 56px);
+  padding: 0;
+}
+
+.pw-atc-price {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  margin-inline-start: 0.6em;
+}
+
+.pw-atc-price__sep {
+  opacity: 0.6;
 }

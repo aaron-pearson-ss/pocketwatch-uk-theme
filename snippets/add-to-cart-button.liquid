@@ -3,6 +3,7 @@
 
   @param {boolean} can_add_to_cart - Whether the product can be added to the cart.
   @param {string} add_to_cart_text - The text to display on the button.
+  @param {string} [pw_price] - Pocketwatch: formatted price shown after the button text.
   @param {object} product - The product object to be added to the cart.
   @param {boolean} show_icon - Whether to render the cart icon.
   @param {string} [class] - Additional CSS classes to apply to the button.
@@ -48,6 +49,9 @@
       </span>
     {% endif %}
     {{- add_to_cart_text | default: default_add_to_cart_text -}}
+    {%- if pw_price != blank -%}
+      <span class="pw-atc-price"><span class="pw-atc-price__sep" aria-hidden="true">&middot;</span><span data-pw-atc-price>{{ pw_price }}</span></span>
+    {%- endif -%}
     {% comment %} checkmark burst markup {% endcomment %}
     <span class="add-to-cart__added">
       <span class="svg-wrapper add-to-cart__added-icon">
